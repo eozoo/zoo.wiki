@@ -40,7 +40,7 @@
    └─README.md
 ```
 
-## 1. pom.xml
+# 1. pom.xml
 
 - 坐标约定
 
@@ -82,7 +82,7 @@
 </dependency>
 ```
 
-## 2. 打包构建(jar/tar/deb/docker)
+# 2. 打包构建(jar/tar/deb/docker)
 
 针对springboot应用，在`commons-parent`中定义了四种打包方式：
 
@@ -138,7 +138,7 @@ maven clean install -Dbuild=docker
 docker镜像的内容也与tar包一致     
 构建行为定义在脚本docker.sh中（执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）
 
-## 3. bin脚本
+# 3. bin脚本
 
 bin目录是默认提供的一套脚本（同样的，执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）
 
@@ -218,4 +218,35 @@ jvm_option="$jvm_option -javaagent:$app_home/lib/$app_name-$app_version.jar"
 
 tar包的安装脚本，固定不需要修改
 
-## 4. src/main/resources/config
+# 4. src/main/resources/config
+
+配置文件的**格式约定：.yml**；     
+
+配置文件的**目录约定：/resources/config**；     
+
+如果启用profile，那么约定以dev和prod两个子目录进行区分，然后在`resources/config/application.yml`中引用，比如：
+
+```text
+## 避免单个配置文件中的配置过多而显得臃肿，建议使用多个文件来对不同领域的配置进行划分；
+spring:
+  config:
+    activate:
+      on-profile: dev
+    import:
+      - dev\application.yml     
+      - dev\application-datasource.yml
+      - dev\application-kafka.yml
+      - dev\application-redis.yml
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+    import:
+      - prod\application.yml
+      - prod\application-datasource.yml
+      - prod\application-kafka.yml
+      - prod\application-redis.yml
+```
+
+# 5. src/main/resources/logback-spring.xml
