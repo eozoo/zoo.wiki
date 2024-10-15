@@ -93,8 +93,8 @@ Response.msg(HttpCode code, String msg);  // status=200, code=#{code.code}, msg=
 Response.success();                   // status=200, code=200, msg="success", data=null
 Response.success(V data);             // status=200, code=200, msg="success", data=#{data}
 Response.success(V data, String msg); // status=200, code=200, msg=#{msg}, data=#{data}
-Response.error();            // status=200, code=500, msg="Internal Server Error", data=null
-Response.error(String msg);  // status=200, code=500, msg=#{msg}, data=null
+Response.error();                 // status=200, code=500, msg="Internal Server Error", data=null
+Response.error(String msg);       // status=200, code=500, msg=#{msg}, data=null
 Response.page(List<E> list);              // status=200, code=200, msg="success", data=#{page}
 Response.page(mybatisplus..Page<E> page); // status=200, code=200, msg="success", data=#{page}
 ```
@@ -234,7 +234,7 @@ public interface AccessExceptionHandler {
 }
 ```
 
-## 1.5. 国际化处理 Accept-Language
+## 1.5. 国际化 Accept-Language
 
 对于国际化参数，约定在Http Header中通过Accept-Language来传递，默认取值为：`Locale.CHINA`
 
@@ -472,3 +472,150 @@ public Response<Void> post(@RequestBody Oplog oplog) {
     return Response.success();
 }
 ```
+
+# 2. 数据库操作
+
+## 2.1. 依赖声明
+
+对于spring应用如果需要进行数据库操作，那么需要引入对应的数据库驱动，以及spring-jdbc依赖，：
+
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-jdbc</artifactId>
+</dependency>
+```
+
+- mybatis
+
+不过一般我们都是基于mybatis进行操作的，所以只需要引入mybatis，就间接引入了jdbc依赖
+
+```xml
+<dependency>
+    <groupId>org.mybatis.spring.boot</groupId>
+    <artifactId>mybatis-spring-boot-starter</artifactId>
+</dependency>
+```
+
+- pageHelper
+
+也可以引入pageHelper，其对mybatis分页操作进行了简化，只要检测到分页参数，就会自动进行分页查询
+
+```xml
+<dependency>
+    <groupId>com.github.pagehelper</groupId>
+    <artifactId>pagehelper-spring-boot-starter</artifactId>
+</dependency>
+```
+
+这样在Controller中进行分页查询时，可以如下：
+
+```java
+@PostMapping("/list")
+public Response<Response.Page<SysUser>> list(@RequestBody SysUser sysUser) {
+    return Response.page(sysUserService.list(sysUser));
+}
+```
+
+- mybatis-plus
+
+如果引入mybatis-plus，可以进一步简化sql操作，对于其分页操作，也可以通过Response.page构造响应
+
+```xml
+<dependency>
+    <groupId>com.baomidou</groupId>
+    <artifactId>mybatis-plus-boot-starter</artifactId>
+</dependency>
+```
+
+## 2.2. 多数据源配置
+
+对于单个数据源，按照默认的配置就行；如果有多个数据源，那么可以如下配置dynamic：（要求有且仅有一个primary数据源）
+
+```yaml
+spring:
+  datasource:
+    dynamic:
+      primary:
+        driverClassName: com.oscar.Driver
+        url: jdbc:oscar://10.64.193.52:2003/osrdb
+        username: db_xx1
+        password: 12345678
+      db_xx2:，
+        driverClassName: com.oscar.Driver
+        url: jdbc:oscar://10.64.193.52:2003/osrdb
+        username: db_xx2
+        password: 12345678
+```
+
+默认都是对primary数据源进行操作，如果想对指定的数据源进行操作，可以如下方式指定（不支持跨数据源的事务）：
+
+```java
+@DataSource("db_xx2")
+public SysConfig selectConfigById(Long configId){
+    return configMapper.selectConfig(config);
+}
+```
+
+spring默认使用的数据源是HikariDataSource，当然也可以使用阿里的DruidDataSource，多数据源也作了支持
+
+```xml
+<dependency>
+    <groupId>com.alibaba</groupId> 
+    <artifactId>druid-spring-boot-starter</artifactId>
+</dependency>
+```
+
+## 2.3. 数据库方言兼容
+
+可能存在这样的场景：同一个应用需要兼容不同数据库的sql，那么可以使用mybatis提供的databaseId来标记区分，
+
+```xml
+<update id="updateTransponderUsage" databaseId="mysql">
+    ...   
+</update>
+
+<update id="updateUpBeamUsage" databaseId="postgres">
+    ...
+</update>
+```
+
+提供了DatabaseIdProvider实现，约定了对以下4种系列的数据库支持
+
+```java
+// DB_PRODUCT.put("OSCAR", "oscar");
+// DB_PRODUCT.put("MySQL", "mysql");
+// DB_PRODUCT.put("Oracle", "oracle");
+// DB_PRODUCT.put("PostgreSQL", "postgres");
+        
+@Override
+public String getDatabaseId(DataSource dataSource) throws SQLException {
+    try(Connection connection = dataSource.getConnection()){
+        String product = connection.getMetaData().getDatabaseProductName();
+        return DB_PRODUCT.get(product);
+    }
+}
+```
+
+## 2.4. 数据库版本管理
+
+对于业务数据库的版本，约定使用liquibase来进行管理《工程构建》，方便以增量的形式来升级应用数据库，需要自行声明依赖：
+
+```xml
+<dependency>
+    <groupId>org.liquibase</groupId>
+    <artifactId>liquibase-core</artifactId>
+</dependency>
+```
+
+- 配置
+
+对于changelog.yml的文件路径，约定如下配置：
+
+```yaml
+spring:
+  liquibase:
+    enabled: true
+    change-log: sql/changelog.yml
+```
+
