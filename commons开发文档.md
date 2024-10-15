@@ -61,7 +61,7 @@ warn    只打印非200响应(附带请求信息)
 
 一般的响应结构：
 
-```json
+```text
 {
   "code": "",      // 响应码 
   "msg": "",       // 响应描述
@@ -72,7 +72,7 @@ warn    只打印非200响应(附带请求信息)
 
 分页请求的响应（关于分页参数的约定：页码可以使用`page`、`pageIndex`、`pageNum`，条目数使用`pageSize`）
 
-```json
+```text
 {
   "code": "",      // 响应码 
   "msg": "",       // 响应描述
@@ -86,7 +86,7 @@ warn    只打印非200响应(附带请求信息)
 
 为了方便，提供了对应的静态构造器：
 
-```java
+```text
 Response.code(HttpCode code);             // status=200, code=#{code.code}, msg=#{code.msg}, data=null   
 Response.data(HttpCode code, V data);     // status=200, code=#{code.code}, msg=#{code.msg}, data=#{data}
 Response.msg(HttpCode code, String msg);  // status=200, code=#{code.code}, msg=#{msg}, data=null
@@ -103,7 +103,7 @@ Response.page(mybatisplus..Page<E> page); // status=200, code=200, msg="success"
 
 可以看到，Response的HttpStatus和错误码code都固定为【200】，使用HttpResponse则可以具体指定
 
-```json
+```text
 HttpResponse.code(HttpCode httpCode);         // status=#{HttpCode.status}, body=#{HttpCode.msg}
 HttpResponse.body(HttpCode httpCode, V data); // status=#{HttpCode.status}, body=#{data}
 HttpResponse.success();       // status=200, body=null
