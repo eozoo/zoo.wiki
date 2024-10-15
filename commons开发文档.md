@@ -1002,7 +1002,7 @@ public class DemoExecutor {
 }
 ```
 
-如果确实需要使用多个线程池实例，可以使用dynamic-tp进行创建管理，默认已经引入了依赖，关于配置可以相关文档
+如果引入了dynamic-tp，可以通过配置进行创建管理，关于配置参考相关文档
 
 ```yaml
 spring:
