@@ -138,7 +138,7 @@ maven clean install -Dbuild=docker
 docker镜像的内容也与tar包一致     
 构建行为定义在脚本docker.sh中（执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）
 
-## bin脚本
+## 3. bin脚本
 
 bin目录是默认提供的一套脚本（同样的，执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）
 
@@ -177,3 +177,13 @@ app_version=
 ```
 
 好处是让开发可以将需要修改的配置项统一提取到env.properties中，让运维工程人员不再需要关心具体的配置文件；
+
+- setenv.sh
+
+setenv.sh中定义了一些方法行为，可以修改覆盖来改变安装或启动的行为，比如：
+
+```text
+config()方法，可以在启动前做一些操作，比如根据环境变量（包含env.properties中的定义），来修改配置文件；
+
+install_copy()方法，可以修改tar包安装时所拷贝的文件；
+```
