@@ -1284,6 +1284,6 @@ public static boolean containsArea(GeoArea src, GeoArea target);               /
 
 # 15. Commons-tools
 
-不建议随便定义各种util工具类，约定优先使用commons-tools中归纳的各种工具类，或者Hutool以及apacha commons中提供的；
+不要随意定义各种util工具类，优先使用commons-tools中归纳的各种工具类，或者Hutool以及apacha commons中提供的；
 
-如果确实要定义新的Util工具，可以评估下是否具备通用性，能够追加到commons-tools中，但是要避免引入不必要的依赖！
+如果确实定义了Util类，可以看下是否具备通用性，能够追加到commons-tools中，但是要避免引入不必要的依赖！
