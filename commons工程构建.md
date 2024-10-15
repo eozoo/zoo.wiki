@@ -57,7 +57,7 @@
 <parent>
     <groupId>com.cowave.commons</groupId>
     <artifactId>commons-parent</artifactId>
-    <version>2.8.2</version>
+    <version>2.7.1</version>
 </parent>
 ```
 
@@ -67,6 +67,55 @@
 <parent>
     <groupId>com.cowave.commons</groupId>
     <artifactId>commons-dependencies</artifactId>
-    <version>2.8.2</version>
+    <version>2.7.1</version>
 </parent>
+```
+
+- dependency约定：
+
+对于springboot项目应用，使用`commons-framework`作为依赖
+
+```xml
+<dependency>
+    <groupId>com.cowave.commons</groupId>
+    <artifactId>commons-framework</artifactId>
+</dependency>
+```
+
+## 2. 打包构建(jar/tar/deb/docker)
+
+针对springboot应用，在`commons-parent`中定义了四种打包方式：
+
+- jar包
+
+```text
+maven clean install -Dbuild=jar
+```
+
+springboot默认的打包方式，整个打成一个jar包，使用命令行自行启动；
+
+- tar包
+
+```text
+maven clean install -Dbuild=tar
+```
+
+针对Linux环境下的裸机安装，提供启动脚本，另外将config目录打在了jar包外面（方便手动修改） 
+构建行为定义在脚本tar.sh中（执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）        
+默认安装后的内容包括：
+
+```text
+{app_home}                               ## 默认：/opt/cowave/{app_name}
+   ├─bin                                      
+   │  ├─env.properties
+   │  ├─run.sh
+   │  └─setenv.sh
+   ├─lib                                      
+   │  └─{app_name}_{app_version}.jar
+   └─config
+   │  └─...
+   └─log                                 ## 运行日志
+      ├─boot.log
+      ├─root.log
+      └─access.log
 ```
