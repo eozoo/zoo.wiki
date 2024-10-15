@@ -250,3 +250,84 @@ spring:
 ```
 
 # 5. src/main/resources/logback-spring.xml
+
+commons-framework中默认对日志进行了配置（也可以自定义logback-spring.xml，进行覆盖）
+
+默认会打印三个日志文件：
+
+```text
+access.log  ## Restful接口日志，包括请求、响应、以及处理过程；
+root.log    ## 根日志，除去access之外的其它日志；
+boot.log    ## 控制台日志（docker启动不会打印）
+```
+
+# 6. src/main/resources/sql
+
+对于应用数据库的版本管理，约定使用liquibase（启动时检查更新数据库，不需要运维人工干预）
+
+约定配置（maven依赖需要自己引入）：
+
+```yaml
+spring:
+  liquibase:
+    enabled: true
+    change-log: sql/changelog.yml
+```
+
+参考示例：https://github.com/cowave5/sys/-/blob/master/sys-admin/src/main/resources/sql/changelog.yml
+
+# 7. src/main/resources/smart-doc.json
+
+对于Restful接口文档，约定使用smart-doc，基于注释进行生成；
+
+参考示例：https://github.com/cowave5/sys/-/blob/master/sys-admin/src/main/resources/smart-doc.json
+
+# 8. src/main/resources/META-INF/common.yml
+
+对于一些基本不用修改，但又需要显式配置的配置项，可以放到common.yml中，commons-framework会在应用启动时尝试加载；
+
+目的是让config下的配置文件显得更精简一点；
+
+# 9. src/main/resources/META-INF/i18n
+
+对于国际化资源文件目录，一般约定如下配置
+
+```yaml
+spring:
+  messages:
+    basename: META-INF/i18n/messages
+```
+
+# 10. src/main/java
+
+对于代码package结构，不做过多的要求限制，推荐两种常用的结构：
+
+- mvc
+
+如果项目结构比较简单清晰，可以简单沿用mvc的controller/service/mapper/entity来进行分包。如果想避免service层之间相互引用，可以在service与mapper之间再加一层manage，来作为service层中的公用处理。
+
+考虑到可能还有一些其他的package定义，比如util或者configuration之类，可以在mvc之上加一层api，与启动类保持同级。这样包结构看起来会更有层次一些，而且也对应我们的接口定义习惯: `http://{ip}:{port}/{cotext-path}/api/v1/xxx`
+
+- ddd
+
+在微服务项目中，一般多个服务之间会存在存在相互调用，依赖彼此的接口。对于这些Rpc接口的调用应该由提供方来定义，然后给各个调用方来作为依赖。而不应该在各个调用的服务中定义，容易造成重复和混乱（也不绝对，如果服务间的调用比较简单清晰，直接在调用方定义就行），所以一般会将代码拆成不同的module：
+
+```text
+{项目xx}-{服务xxx}
+   ├─xxx-api       ## 依赖xxx-core，对应controller层接口和service层的业务处理
+   ├─xxx-core      ## 依赖xxx-model，对应持久层、缓存、或消息中间件的处理，比如数据库mapper，redis或kafka之类的调用处理
+   ├─xxx-model     ## 应用模型定义，独立处理是考虑到remote与api可能存在共用的模型定义，如果不存在，那么也可以合并到core中
+   ├─xxx-remote    ## 对外提供的Rpc接口，如果复用模型定义，可以依赖xxx-model，也可以使用门面模式单独定义接口的输入输出模型
+   ├─xxx-starter   ## 依赖xxx-api，定义启动类及一些配置，独立出来是考虑到可能存在将多个springboot应用合并成一个程序启动的场景
+   └─pom.xml
+```
+
+# 11. src/test
+
+单元测试很多时候都需要依赖一些环境，比如各种数据库存储或消息中间件。推荐使用 [[testcontainers](https://java.testcontainers.org/)](https://java.testcontainers.org) ，它会基于docker拉起一个测试环境，并负责管理容器的生命周期，这样如果再使用liquibase管理数据库，那么每次测试都可以从零初始化一个环境。
+
+对于外部服务的Feign调用，可以手动创建接口实例，并声明为`@Primary`，这样就能在测试中构造接口响应了。
+
+参考示例：https://github.com/cowave5/-/blob/master/sys-admin
+
+# 附录：commons包说明
