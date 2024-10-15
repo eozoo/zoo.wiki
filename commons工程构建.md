@@ -100,7 +100,7 @@ springboot默认的打包方式，整个打成一个jar包，使用命令行自�
 maven clean install -Dbuild=tar
 ```
 
-针对Linux环境下的裸机安装，提供启动脚本，另外将config目录打在了jar包外面（方便手动修改） 
+针对Linux环境下的裸机安装，提供启动脚本，另外将config目录打在了jar包外面（方便手动修改）      
 构建行为定义在脚本tar.sh中（执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）        
 默认安装后的内容包括：
 
@@ -119,3 +119,21 @@ maven clean install -Dbuild=tar
       ├─root.log
       └─access.log
 ```
+
+- deb包
+
+```text
+maven clean install -Dbuild=deb
+```
+
+针对ubuntu环境下的裸机安装，内容与tar包一致，只是添加了systemctl管理；      
+类似的，构建行为定义在脚本deb.sh中（执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）
+
+- docker镜像
+
+```text
+maven clean install -Dbuild=docker
+```
+
+docker镜像的内容也与tar包一致     
+构建行为定义在脚本docker.sh中（执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）
