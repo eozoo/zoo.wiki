@@ -1,5 +1,9 @@
 > 基本目标是保证所有里程碑式的产物都能有对应的版本Tag跟踪，并且作为结果归档是不可改变的；
 
+# 示意图
+
+![branch](https://github.com/user-attachments/assets/9180fef5-2eeb-4384-a3a0-27ef9f6ac241)
+
 # 版本管理
 
 ## 发布版本[Tag]
@@ -243,7 +247,3 @@ prod:    生产环境分支，由运维负责；这一步可以是自动的，�
 
 至于版本获取，根据各语言默认的约定来，比如Java应用可以从pom文件中获取；
 ```
-
-# 附录：示意图
-
-![branch](https://github.com/user-attachments/assets/9180fef5-2eeb-4384-a3a0-27ef9f6ac241)
