@@ -40,7 +40,7 @@
    └─README.md
 ```
 
-# 1. pom.xml
+## 1. pom.xml
 
 - 坐标约定
 
@@ -82,7 +82,7 @@
 </dependency>
 ```
 
-# 2. 打包构建(jar/tar/deb/docker)
+## 2. 打包构建(jar/tar/deb/docker)
 
 针对springboot应用，在`commons-parent`中定义了四种打包方式：
 
@@ -138,7 +138,7 @@ maven clean install -Dbuild=docker
 docker镜像的内容也与tar包一致     
 构建行为定义在脚本docker.sh中（执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）
 
-# 3. bin脚本
+## 3. bin脚本
 
 bin目录是默认提供的一套脚本（同样的，执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）
 
@@ -218,7 +218,7 @@ jvm_option="$jvm_option -javaagent:$app_home/lib/$app_name-$app_version.jar"
 
 tar包的安装脚本，固定不需要修改
 
-# 4. src/main/resources/config
+## 4. src/main/resources/config
 
 配置文件的**格式约定：.yml**；     
 
@@ -249,7 +249,7 @@ spring:
       - prod\application-redis.yml
 ```
 
-# 5. src/main/resources/logback-spring.xml
+## 5. src/main/resources/logback-spring.xml
 
 commons-framework中默认对日志进行了配置（也可以自定义logback-spring.xml，进行覆盖）
 
@@ -261,7 +261,7 @@ root.log    ## 根日志，除去access之外的其它日志；
 boot.log    ## 控制台日志（docker启动不会打印）
 ```
 
-# 6. src/main/resources/sql
+## 6. src/main/resources/sql
 
 对于应用数据库的版本管理，约定使用liquibase（启动时检查更新数据库，不需要运维人工干预）
 
@@ -276,19 +276,19 @@ spring:
 
 参考示例：https://github.com/cowave5/sys/-/blob/master/sys-admin/src/main/resources/sql/changelog.yml
 
-# 7. src/main/resources/smart-doc.json
+## 7. src/main/resources/smart-doc.json
 
 对于Restful接口文档，约定使用smart-doc，基于注释进行生成；
 
 参考示例：https://github.com/cowave5/sys/-/blob/master/sys-admin/src/main/resources/smart-doc.json
 
-# 8. src/main/resources/META-INF/common.yml
+## 8. src/main/resources/META-INF/common.yml
 
 对于一些基本不用修改，但又需要显式配置的配置项，可以放到common.yml中，commons-framework会在应用启动时尝试加载；
 
 目的是让config下的配置文件显得更精简一点；
 
-# 9. src/main/resources/META-INF/i18n
+## 9. src/main/resources/META-INF/i18n
 
 对于国际化资源文件目录，一般约定如下配置
 
@@ -298,7 +298,7 @@ spring:
     basename: META-INF/i18n/messages
 ```
 
-# 10. src/main/java
+## 10. src/main/java
 
 对于代码package结构，不做过多的要求限制，推荐两种常用的结构：
 
@@ -322,9 +322,9 @@ spring:
    └─pom.xml
 ```
 
-# 11. src/test
+## 11. src/test
 
-单元测试很多时候都需要依赖一些环境，比如各种数据库存储或消息中间件。推荐使用 [[testcontainers](https://java.testcontainers.org/)](https://java.testcontainers.org) ，它会基于docker拉起一个测试环境，并负责管理容器的生命周期，这样如果再使用liquibase管理数据库，那么每次测试都可以从零初始化一个环境。
+单元测试很多时候都需要依赖一些环境，比如各种数据库存储或消息中间件。推荐使用[testcontainers](https://java.testcontainers.org/)，它会基于docker拉起一个测试环境，并负责管理容器的生命周期，这样如果再使用liquibase管理数据库，那么每次测试都可以从零初始化一个环境。
 
 对于外部服务的Feign调用，可以手动创建接口实例，并声明为`@Primary`，这样就能在测试中构造接口响应了。
 
