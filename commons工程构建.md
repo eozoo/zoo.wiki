@@ -187,3 +187,35 @@ config()方法，可以在启动前做一些操作，比如根据环境变量（
 
 install_copy()方法，可以修改tar包安装时所拷贝的文件；
 ```
+
+- run.sh
+
+启动脚本run.sh固定不需要修改，提供了一些常用方法：
+
+```text
+./run.sh version    ## 打印应用版本
+./run.sh status     ## 打印应用状态
+./run.sh config     ## 重新应用配置（比如修改了setenv.sh的config()方法，可以根据环境变量重新修改配置文件）
+./run.sh start      ## 启动应用（会尝试检测Http端口判断是否启动成功，端口见上面说明在env.properties中定义）
+./run.sh stop       ## 停止应用
+./run.sh restart    ## 重新启动（stop然后start）
+./run.sh up         ## 容器中启动使用
+```
+
+说明一下默认的启动参数：
+
+```text
+jvm_option="$jvm_option -Duser.dir=$app_home -Dspring.config.location=$app_home/config/"
+
+如果检测到${app_home}/config/prod 目录，则追加参数
+jvm_option="$jvm_option -Dspring.profiles.active=prod"
+
+如果java_agent设置为on（jar包加密），则追加参数
+jvm_option="$jvm_option -javaagent:$app_home/lib/$app_name-$app_version.jar"
+```
+
+- install.sh
+
+tar包的安装脚本，固定不需要修改
+
+## 4. src/main/resources/config
