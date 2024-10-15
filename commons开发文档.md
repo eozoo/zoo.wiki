@@ -1249,7 +1249,7 @@ public interface ConnectedHandler {
 }
 ```
 
-## 14. 地理区域关系
+# 14. 地理区域关系
 
 区域覆盖在我们的产品中是一个比较常见的场景，比如判断波束是否覆盖了某一指定区域
 
@@ -1282,7 +1282,7 @@ public static boolean containsPoint(GeoArea area, GeoPoint point);             /
 public static boolean containsArea(GeoArea src, GeoArea target);               // 区域是否包含区域
 ```
 
-## 15. Commons-tools
+# 15. Commons-tools
 
 不建议随便定义各种util工具类，约定优先使用commons-tools中归纳的各种工具类，或者Hutool以及apacha commons中提供的；
 
