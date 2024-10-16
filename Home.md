@@ -14,7 +14,7 @@
             <artifactId>maven-pmd-plugin</artifactId>
             <configuration>
                 <excludes>
-                    <exclude>**/access/AccessLogger.java</exclude>
+                    <exclude>**/logging/*.java</exclude>
                 </excludes>
             </configuration>
         </plugin>
