@@ -57,7 +57,7 @@
 <parent>
     <groupId>com.cowave.commons</groupId>
     <artifactId>commons-parent</artifactId>
-    <version>2.7.1</version>
+    <version>2.7.2</version>
 </parent>
 ```
 
@@ -67,7 +67,7 @@
 <parent>
     <groupId>com.cowave.commons</groupId>
     <artifactId>commons-dependencies</artifactId>
-    <version>2.7.1</version>
+    <version>2.7.2</version>
 </parent>
 ```
 
