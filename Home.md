@@ -1,5 +1,6 @@
 - commons结构
 
+```text
 commons
    ├─commons-dependencies    ## 依赖管理，定义了一下常用的依赖和插件版本，针对maven工程；
    ├─commons-parent          ## 工程parent，定义了一些构建打包的插件设置，针对springboot工程；
@@ -7,6 +8,7 @@ commons
    ├─commons-archetype       ## 工程模板，定义mvc和ddd两个工程模板，方便工程初始化创建；
    ├─commons-tools           ## 常用工具类；
    ├─commons-framework       ## 工程framework，针对springboot-web工程的一个框架依赖；具体内容可以见《开发文档》；
+```
 
 - 依赖关系
 
