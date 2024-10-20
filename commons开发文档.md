@@ -361,7 +361,7 @@ public class SecurityConfiguration {
 
 上面讨论的是针对访问鉴权，要求用户在访问之前先进行登录，在登录之后可能还要限制操作权限或数据权限；
 
-对于【操作权限】，默认定义的"permit"提供了一些常见的鉴权判断（不满足，可以再自行定义）：
+关于【操作权限】，默认定义的"permit"提供了一些常见的鉴权判断（不满足，可以再自行定义）：
 
 ```java
 @Component("permit")
@@ -383,7 +383,7 @@ public Response<Page<SysConfig>> list(SysConfig config){
 }
 ```
 
-类似的，对于增删改之类的【数据权限】（查询类的数据权限过滤这里做不到），也可以自行定义一些判断处理，比如：
+关于【数据权限】，如果是增删改之类的操作，比较方便直接判断返回true/false，比如：
 
 ```java
 @Component("scope")
@@ -394,7 +394,24 @@ public class ScopeHandler {
 }
 ```
 
-然后在接口上添加数据权限判断：
+而如果是限制查询操作的数据权限，可能是在允许查询的基础上还要限制范围，那么可以：
+
+```java
+@Component("scope")
+public class ScopeHandler {
+    public boolean isDataOwner(Oplog oplog){
+        if({是否不允许查询}){
+            return false;
+        }
+
+        // 上下文中设置一些查询限制条件，后面具体查询操作时进行过滤
+
+        return true;
+    }
+}
+```
+
+然后可以同样在接口上添加数据权限限制：
 
 ```java
 @PreAuthorize("@scope.isDataOwner(#oplog)")
