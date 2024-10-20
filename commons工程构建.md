@@ -3,26 +3,26 @@
 # 工程结构
 
 ```text
-{项目xx}-{服务xxx}
+{artifactId}
    ├─bin                                      ## 应用脚本（默认提供，可自定义覆盖）
-   │  ├─env.properties
-   │  ├─install.sh
-   │  ├─run.sh
-   │  └─setenv.sh
+   │  ├─env.properties                        ##（默认）环境变量定义
+   │  ├─setenv.sh                             ##（默认）运行前设置
+   │  ├─run.sh                                ##（默认）运行脚本
+   │  └─install.sh                            ##（默认）Tar包安装脚本
    ├─src
    │  └─main
    │     ├─java
-   │     │  └─com.cowave.{项目名}.{服务名}      ## 代码目录
+   │     │  └─{package}                       ## 代码目录
    │     │     ├─...
    │     │     └─Application.java
    │     │      
    │     └─resources
-   │        ├─smart-doc.json                  ## 接口文档描述（约定使用smart-doc）
-   │        ├─logback-spring.xml              ## 日志配置（默认提供，可自定义覆盖）
-   │        ├─sql                             ## 数据库版本管理（约定使用liquibase）
+   │        ├─smart-doc.json                  ## smart-doc接口文档描述
+   │        ├─logback-spring.xml              ##（默认）logback日志配置
+   │        ├─sql                             ## liquibase数据库版本管理
    │        │  ├─changelog.yml
    │        │  ├─...
-   │        ├─config                          ## 应用配置（约定yml配置文件都放到config目录中）
+   │        ├─config                          ## 应用配置（约定使用yml文件，并且放在config目录中）
    │        │  ├─application.yml
    │        │  ├─dev
    │        │  │  ├─application.yml
@@ -31,11 +31,13 @@
    │        │     ├─application.yml
    │        │     ├─...
    │        └─META-INF
-   │           ├─common.yml                    ## 默认的配置项（可选）
+   │           ├─common.yml                    ## 默认配置
    │           └─i18n                          ## 国际化资源
    │              ├─...
    │
-   ├─docker.sh/tar.sh/deb.sh                   ## 构建脚本（默认提供，可自定义覆盖）
+   ├─tar.sh                                    ##（默认）Tar构建
+   ├─deb.sh                                    ##（默认）Deb构建
+   ├─docker.sh                                 ##（默认）Docker构建
    ├─pom.xml
    └─README.md
 ```
@@ -45,7 +47,7 @@
 - 坐标约定
 
 ```xml
-<groupId>com.cowave.{项目}</groupId>
+<groupId>{公司/组织}.{项目}</groupId>
 <artifactId>{项目}-{应用}</artifactId>
 ```
 
@@ -57,7 +59,7 @@
 <parent>
     <groupId>com.cowave.commons</groupId>
     <artifactId>commons-parent</artifactId>
-    <version>2.7.2</version>
+    <version>2.7.3</version>
 </parent>
 ```
 
@@ -67,7 +69,7 @@
 <parent>
     <groupId>com.cowave.commons</groupId>
     <artifactId>commons-dependencies</artifactId>
-    <version>2.7.2</version>
+    <version>2.7.3</version>
 </parent>
 ```
 
@@ -300,27 +302,7 @@ spring:
 
 ## 10. src/main/java
 
-对于代码package结构，不做过多的要求限制，推荐两种常用的结构：
-
-- mvc
-
-如果项目结构比较简单清晰，可以简单沿用mvc的controller/service/mapper/entity来进行分包。如果想避免service层之间相互引用，可以在service与mapper之间再加一层manage，来作为service层中的公用处理。
-
-考虑到可能还有一些其他的package定义，比如util或者configuration之类，可以在mvc之上加一层api，与启动类保持同级。这样包结构看起来会更有层次一些，而且也对应我们的接口定义习惯: `http://{ip}:{port}/{cotext-path}/api/v1/xxx`
-
-- ddd
-
-在微服务项目中，一般多个服务之间会存在存在相互调用，依赖彼此的接口。对于这些Rpc接口的调用应该由提供方来定义，然后给各个调用方来作为依赖。而不应该在各个调用的服务中定义，容易造成重复和混乱（也不绝对，如果服务间的调用比较简单清晰，直接在调用方定义就行），所以一般会将代码拆成不同的module：
-
-```text
-{项目xx}-{服务xxx}
-   ├─xxx-api       ## 依赖xxx-core，对应controller层接口和service层的业务处理
-   ├─xxx-core      ## 依赖xxx-model，对应持久层、缓存、或消息中间件的处理，比如数据库mapper，redis或kafka之类的调用处理
-   ├─xxx-model     ## 应用模型定义，独立处理是考虑到remote与api可能存在共用的模型定义，如果不存在，那么也可以合并到core中
-   ├─xxx-remote    ## 对外提供的Rpc接口，如果复用模型定义，可以依赖xxx-model，也可以使用门面模式单独定义接口的输入输出模型
-   ├─xxx-starter   ## 依赖xxx-api，定义启动类及一些配置，独立出来是考虑到可能存在将多个springboot应用合并成一个程序启动的场景
-   └─pom.xml
-```
+对于代码package结构，不做过多的要求限制，提供了mvc和ddd两种工程模板，具体README中已有说明；
 
 ## 11. src/test
 
