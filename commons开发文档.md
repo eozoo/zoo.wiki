@@ -394,7 +394,7 @@ public class ScopeHandler {
 }
 ```
 
-而如果是限制查询操作的数据权限，可能是在允许查询的基础上还要限制范围，那么可以：
+而如果是限制查询操作的数据权限（可能是在允许查询的基础上还要限制范围），那么可以：
 
 ```java
 @Component("scope")
@@ -411,7 +411,7 @@ public class ScopeHandler {
 }
 ```
 
-然后可以同样在接口上添加数据权限限制：
+然后同样在Controller接口上添加数据权限限制：
 
 ```java
 @PreAuthorize("@scope.isDataOwner(#oplog)")
