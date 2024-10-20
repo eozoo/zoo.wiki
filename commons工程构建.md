@@ -276,13 +276,13 @@ spring:
     change-log: sql/changelog.yml
 ```
 
-参考示例：https://github.com/cowave5/sys/-/blob/master/sys-admin/src/main/resources/sql/changelog.yml
+参考示例：https://github.com/cowave5/sys/blob/master/sys-admin/src/main/resources/sql/changelog.yml
 
 ## 7. src/main/resources/smart-doc.json
 
 对于Restful接口文档，约定使用smart-doc，基于注释进行生成；
 
-参考示例：https://github.com/cowave5/sys/-/blob/master/sys-admin/src/main/resources/smart-doc.json
+参考示例：https://github.com/cowave5/sys/blob/master/sys-admin/src/main/resources/smart-doc.json
 
 ## 8. src/main/resources/META-INF/common.yml
 
@@ -310,4 +310,4 @@ spring:
 
 对于外部服务的Feign调用，可以手动创建接口实例，并声明为`@Primary`，这样就能在测试中构造接口响应了。
 
-参考示例：https://github.com/cowave5/-/blob/master/sys-admin
+参考示例：https://github.com/cowave5/sys/tree/master/sys-admin/src/test
