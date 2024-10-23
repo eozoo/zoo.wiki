@@ -4,7 +4,7 @@
 
 - 示意图
 
-![bbb](https://github.com/user-attachments/assets/eb3da50b-649b-4708-9758-319386a80a22)
+![bbb](https://github.com/user-attachments/assets/74b1681e-d48f-4f6f-99c2-131a7596c0ac)
 
 ## 发布版本[Tag]
 
