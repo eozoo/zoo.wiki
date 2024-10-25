@@ -55,7 +55,7 @@ warn    只打印非200响应(附带请求信息)
 
 - 响应头
 
-对于在`AccessFilter`中拦截到的请求，都会在响应Header中设置`Access-Id`，方便根据响应排查请求处理的过程日志（access.log）
+对于在`AccessFilter`中拦截到的请求，都会在响应Header中设置`Access-Id`，方便根据响应排查日志（access.log）
 
 - 响应结构
 
@@ -1074,7 +1074,7 @@ public class HeartbeatScheduler {
 
 # 10. 服务调用 spring-feign
 
-对于Http服务调用，默认引用了自定义的spring-feign，支持常见的调用场景；
+对于Http服务调用，默认引入和启用了自定义的spring-feign，常见的调用场景应该能够满足；
 
 # 11. 服务注册
 
