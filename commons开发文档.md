@@ -57,6 +57,20 @@ warn    只打印非200响应(附带请求信息)
 
 对于在`AccessFilter`中拦截到的请求，都会在响应Header中设置`Access-Id`，方便根据响应排查日志（access.log）
 
+其它支持一些响应头设置，比如CSP白名单，和跨域设置，对应如下默认配置：
+
+```yaml
+spring:
+  access:
+    content-security-policy:
+    control:
+      allow-origin: "*"
+      allow-methods: "*"
+      allow-headers: "*"
+      allow-credentials: true
+```
+
+
 - 响应结构
 
 一般的响应结构：
@@ -98,6 +112,7 @@ Response.error(String msg);       // status=200, code=500, msg=#{msg}, data=null
 Response.page(List<E> list);              // status=200, code=200, msg="success", data=#{page}
 Response.page(mybatisplus..Page<E> page); // status=200, code=200, msg="success", data=#{page}
 ```
+
 
 - 响应码设置：
 
