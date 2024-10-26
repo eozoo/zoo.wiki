@@ -739,38 +739,41 @@ spring缓存框架默认使用的caffeine，这里只是加了一层Redis作为�
 ```yaml
 spring:
   cache:
-    expireAfterAccess: -1
-    expireAfterWrite: -1
-    refreshAfterWrite: -1
-    initialCapacity: -1
-    maximumSize: -1
-    l2Enable:           ## 是否启用二级缓存（Redis）
+  cache:
+    log-enable: false             ## 打印过程日志
+    l1:
+      enable: true                ## 启用本地缓存
+      expire-after-access: -1     ## 访问后过期时间，单位秒
+      expire-after-write: -1      ## 写入后过期时间，单位秒
+      refresh-after-write: -1     ## 写入后刷新时间，单位秒
+      initial-capacity: -1        ## 初始化大小
+      maximum-size: -1            ## 最大缓存对象个数，超过此数量时之前放入的缓存将失效
     l2:
-      l2First: false    ## 优先从二级缓存获取
-      expire: 0         ## Redis中过期时间
+      test:                       
+        enable: true              ## 启用Redis缓存，区分配置（对应下面示例）
+        first: false              ## 优先获取Redis缓存
+        expire-after-access: 60   ## 访问后过期时间，单位秒
+        expire-after-write: 60    ## 写入后过期时间，单位秒
 ```
 
 - 示例
 
 ```java
-// 如果l2Enable=false，直接尝试从caffeine缓存获取
-// 如果l2Enable=false，l2First=false，优先从caffeine缓存获取，如果没有就从Redis缓存获取，并放入caffeine缓存
-// 如果l2Enable=false，l2First=true，优先从Redis缓存获取，如果没有就从caffeine缓存获取，并放入Redis缓存
-@Cacheable(value = "test", key = "'user_id:' + #userId")
-public UserDTO queryUser(String userId) {
-    return userMap.get(userId);
+@Cacheable(value = "test", key = "'id:' + #id")
+public Oplog getCache(int id) {
+    Oplog oplog = new Oplog();
+    oplog.setId(id);
+    return oplog;
 }
 
-// 放入缓存
-@CachePut(value = "test", key = "'user_id:' + #userId")
-public UserDTO putUser(String userId, UserDTO userDTO) {
-    return userDTO;
+@CachePut(value = "test", key = "'id:' + #oplog.id")
+public Oplog putCache(Oplog oplog) {
+    return oplog;
 }
 
-// 清除缓存
-@CacheEvict(value = "orca-resource", key = "'user_id:' + #userId")
-public String evictUser(String userId) {
-    return userId;
+@CacheEvict(value = "test", key = "'id:' + #id")
+public void evictCache(int id) {
+
 }
 ```
 
