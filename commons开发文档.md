@@ -779,7 +779,7 @@ public void evictCache(int id) {
 
 ## 3.2. Dict字典操作
 
-基于Redis，约定了一组字典操作接口，以及DictHelper，相关实现可以参考：sys-admin
+基于Redis，约定了一组字典操作接口，以及DictHelper，具体字典实现示例可以参考：sys-admin
 
 - 字典接口 Dict
 
@@ -787,32 +787,31 @@ public void evictCache(int id) {
 
 ```java
 public interface Dict {
+    Integer getDictOrder(); // 字典排序
     String getGroupCode();  // 字典分组
     String getTypeCode();   // 字典类型
     String getDictCode();   // 字典码
     String getDictLabel();  // 字典名称
     Object getDictValue();  // 字典值
-    Integer getDictOrder(); // 字典排序
+    void setDictValue(Object dictValue); // 设置字典值
+    String getValueParser();             // 值转换器
+    String getValueParam();              // 值转换器参数
 }
 ```
 
 - 缓存操作 DictHelper
 
-```java
-private static final String KEY_DICT = "sys-dict:dict:";
-private static final String KEY_TYPE = "sys-dict:type:";
-private static final String KEY_GROUP = "sys-dict:group:";
-    
-public void clear() {
-public void put(Dict dict) {
-public <T extends Dict> List<T> getGroup(String groupCode) {
-public <T extends Dict> List<T> getType(String typeCode) {
-public <T extends Dict> T getDict(String dictCode) {
-public String getDictLabel(String dictCode) {
-public <T> T getDictValue(String dictCode) {
-public void removeDict(String dictCode) {
-public void removeType(String typeCode) {
-public void removeGroup(String groupCode) {
+```java    
+public void clear(String namespace);          // 清空字典
+public void put(String namespace, Dict dict); // 存入字典缓存
+public <T extends Dict> List<T> getGroup(String namespace, String groupCode); // 获取某个分组字典
+public <T extends Dict> List<T> getType(String namespace, String typeCode);   // 获取某个类型字典
+public <T extends Dict> T getDict(String namespace, String dictCode); // 获取字典
+public String getDictLabel(String namespace, String dictCode);        // 获取字典Label
+public <T> T getDictValue(String namespace, String dictCode);         // 获取字典值
+public void removeDict(String namespace, String dictCode);  // 删除字典
+public void removeType(String namespace, String typeCode);  // 删除类型
+public void removeGroup(String namespace, String groupCode); // 删除分组
 ```
 
 ## 3.3. Redisson分布式锁
