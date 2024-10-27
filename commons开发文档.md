@@ -476,7 +476,7 @@ public @interface AccessLimit {
 }
 ```
 
-默认基于Redis，通过滑动时间窗口结合令牌数来限制，精确到微秒；如果没有Redis依赖，则换算成每秒的令牌数，基于Guava的RateLimit Api实现
+默认基于Redis，通过滑动时间窗口结合令牌数来限制，相同的key可以精确到微秒控制；如果没有Redis依赖，则换算成每秒的令牌数，调用Guava的RateLimit Api实现
 
 ## 1.8. 操作日志 Operation
 
