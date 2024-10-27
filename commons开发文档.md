@@ -437,7 +437,48 @@ public Response<Void> post(@RequestBody Oplog oplog) {
 }
 ```
 
-## 1.7. 操作日志 Operation
+## 1.7. 请求限制 AccessLimit
+
+对于请求限制，定义了如下注解
+
+```java
+public @interface AccessLimit {
+
+    /**
+     * 滑动窗口时间(ms)
+     */
+    long period() default 1000;
+
+    /**
+     * 请求限制次数
+     */
+    long limits() default 1;
+
+    /**
+     * 提示消息
+     */
+    String message() default "{frame.access.limit}";
+
+    /**
+     * 区分ip
+     */
+    boolean limitWithIp() default false;
+
+    /**
+     * 区分用户
+     */
+    boolean limitWithUser() default false;
+
+    /**
+     * 区分key（SPEL）
+     */
+    String limitWithKey() default "";
+}
+```
+
+默认基于Redis，通过滑动时间窗口结合令牌数来限制，精确到微秒；如果没有Redis依赖，则换算成每秒的令牌数，基于Guava的RateLimit Api实现
+
+## 1.8. 操作日志 Operation
 
 对于操作日志，定义了如下注解：
 
