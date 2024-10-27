@@ -802,16 +802,16 @@ public interface Dict {
 - 缓存操作 DictHelper
 
 ```java    
-public void clear(String namespace);          // 清空字典
-public void put(String namespace, Dict dict); // 存入字典缓存
-public <T extends Dict> List<T> getGroup(String namespace, String groupCode); // 获取某个分组字典
-public <T extends Dict> List<T> getType(String namespace, String typeCode);   // 获取某个类型字典
-public <T extends Dict> T getDict(String namespace, String dictCode); // 获取字典
-public String getDictLabel(String namespace, String dictCode);        // 获取字典Label
-public <T> T getDictValue(String namespace, String dictCode);         // 获取字典值
-public void removeDict(String namespace, String dictCode);  // 删除字典
-public void removeType(String namespace, String typeCode);  // 删除类型
-public void removeGroup(String namespace, String groupCode); // 删除分组
+public void clear();          // 清空字典
+public void put(Dict dict); // 存入字典缓存
+public <T extends Dict> List<T> getGroup(String groupCode); // 获取某个分组字典
+public <T extends Dict> List<T> getType(String typeCode);   // 获取某个类型字典
+public <T extends Dict> T getDict(String dictCode); // 获取字典
+public String getDictLabel(String dictCode);        // 获取字典Label
+public <T> T getDictValue(String dictCode);         // 获取字典值
+public void removeDict(String dictCode);  // 删除字典
+public void removeType(String typeCode);  // 删除类型
+public void removeGroup(String groupCode); // 删除分组
 ```
 
 ## 3.3. Redisson分布式锁
@@ -853,7 +853,7 @@ public @interface RedissonLock {
     /**
      * 锁标识信息
      */
-    String key();
+    String[] keys() default {};
 
     /**
      * 等待时间
