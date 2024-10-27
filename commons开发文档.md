@@ -127,6 +127,8 @@ HttpResponse.success(V data); // status=200, body=#{data}
 
 ## 1.4. 异常处理 AccessAdvice
 
+> 请优先使用标准异常，如果要定义新的异常类型，先评估下能否复用已经定义的 AssertsException 或 HttpException
+
 针对Restful请求，AccessAdvice会在返回时统一处理异常，根据类型进行不同的提示（支持国际化），默认进行如下转换：
 
 ```
