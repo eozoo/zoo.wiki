@@ -480,7 +480,9 @@ public @interface AccessLimit {
 
 默认基于Redis，通过滑动时间窗口结合令牌数来限制，相同的key可以精确到微秒控制；如果没有Redis依赖，则换算成每秒的令牌数，调用Guava的RateLimit Api实现
 
-对应的，在内部方法调用中，也定义了一个注解来限制调用频率，如果超过了限制会抛出异常。但是在打日志的场景中，可能更希望静默处理，所以也提供了一个`LimitLogger`
+对应的，在内部方法调用中，也定义了一个注解来限制调用频率，如果超过了限制会抛出异常。
+
+但是在打日志的场景中，可能更希望静默处理，所以另外也提供了一个`LimitLogger`
 
 ```java
 public @interface CallerLimit {
