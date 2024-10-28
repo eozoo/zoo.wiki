@@ -88,6 +88,8 @@
 
 针对springboot应用，在`commons-parent`中定义了四种打包方式：
 
+> tar/deb/docker的打包仅在unix环境下有效，并且依赖bash shell环境
+
 - jar包
 
 ```text
