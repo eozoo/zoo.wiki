@@ -330,6 +330,7 @@ spring:
       accessExpire: 3600      ## accessToken超时
       refreshExpire: 6400     ## refreshToken超时
       ignoreUrls:
+        - /actuator/**
 ```
 
 关于Token鉴权的流程：
@@ -344,32 +345,21 @@ spring:
 @EnableGlobalMethodSecurity(prePostEnabled = true, securedEnabled = true)
 @RequiredArgsConstructor
 public class SecurityConfiguration {
-    
-    private final AccessConfiguration accessConfiguration;
 
     private final TokenService tokenService;
 
-    private String[] permitAll(){
-            List<String> list = new ArrayList<>(PERMIT_ALL);
-            list.addAll(accessConfiguration.tokenIgnoreUrls());
-            return list.toArray(new String[0]);
-      }
+    private final AccessProperties accessProperties;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.csrf().disable();
         httpSecurity.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         httpSecurity.headers().frameOptions().disable();
-        httpSecurity.authorizeRequests().antMatchers(permitAll()).permitAll().anyRequest().authenticated();
-        TokenAuthenticationFilter tokenAuthenticationFilter = new TokenAuthenticationFilter(tokenService);
+        httpSecurity.authorizeRequests().antMatchers(accessProperties.tokenIgnoreUrls()).permitAll().anyRequest().authenticated();
+
+        TokenAuthenticationFilter tokenAuthenticationFilter = new TokenAuthenticationFilter(tokenService, accessProperties.tokenIgnoreUrls());
         httpSecurity.addFilterBefore(tokenAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return httpSecurity.build();
-    }
-
-    // 对于permitAll的url，仍然会走TokenAuthenticationFilter，如下声明可以彻底忽略掉鉴权校验
-    @Bean
-    public WebSecurityCustomizer webSecurityCustomizer(){
-        return (web) -> web.ignoring().antMatchers(permitAll());
     }
 }
 ```
