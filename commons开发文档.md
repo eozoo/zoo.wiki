@@ -480,6 +480,33 @@ public @interface AccessLimit {
 
 默认基于Redis，通过滑动时间窗口结合令牌数来限制，相同的key可以精确到微秒控制；如果没有Redis依赖，则换算成每秒的令牌数，调用Guava的RateLimit Api实现
 
+对应的，在内部方法调用中，也定义了一个注解来限制调用频率，如果超过了限制会抛出异常。但是在打日志的场景中，可能更希望静默处理，所以也提供了一个`LimitLogger`
+
+```java
+public @interface CallerLimit {
+
+    /**
+     * 默认（类名 + 方法名）
+     */
+    String name() default "";
+
+    /**
+     * 每秒次数限制
+     */
+    double permitsPerSecond();
+
+    /**
+     * 等待时间（-1表示一直阻塞）
+     */
+    long waitTime() default 0;
+
+    /**
+     * 时间单位
+     */
+    TimeUnit timeUnit() default TimeUnit.SECONDS;
+}
+```
+
 ## 1.8. 操作日志 Operation
 
 对于操作日志，定义了如下注解：
