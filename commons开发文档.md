@@ -368,7 +368,7 @@ public class SecurityConfiguration {
 
 上面讨论的是针对访问鉴权，要求用户在访问之前先进行登录，在登录之后可能还要限制操作权限或数据权限；
 
-默认定义的"permit"提供了一些常见的鉴权判断（不满足，可以再自行定义）：
+默认定义的"permit"提供了一些常见的鉴权判断（如果不满足，可以自行另外定义）：
 
 ```java
 @Component("permit")
