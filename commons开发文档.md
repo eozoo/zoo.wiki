@@ -364,18 +364,18 @@ public class SecurityConfiguration {
 }
 ```
 
-- 操作权限 / 数据权限【403】
+- 操作权限【403】
 
 上面讨论的是针对访问鉴权，要求用户在访问之前先进行登录，在登录之后可能还要限制操作权限或数据权限；
 
-关于【操作权限】，默认定义的"permit"提供了一些常见的鉴权判断（不满足，可以再自行定义）：
+默认定义的"permit"提供了一些常见的鉴权判断（不满足，可以再自行定义）：
 
 ```java
 @Component("permit")
 public class Permission {
     public boolean isAdmin();                     // 是否管理员
     public boolean hasRole(String role);          // 是否拥有角色
-    public boolean hasPermit(String permission);  // 是否拥有权限/菜单
+    public boolean hasPermit(String permission);  // 是否拥有权限/菜单（英文":"分隔，支持左前*匹配）
     public boolean isCurrentCluster();            // 是否登录的当前集群
 }
 ```
@@ -390,7 +390,9 @@ public Response<Page<SysConfig>> list(SysConfig config){
 }
 ```
 
-关于【数据权限】，如果是增删改之类的操作，比较方便直接判断返回true/false，比如：
+- 数据权限
+
+对于数据权限，如果是增删改之类的操作，比较方便实现，可以通过判断直接返回true/false，比如：
 
 ```java
 @Component("scope")
@@ -401,7 +403,16 @@ public class ScopeHandler {
 }
 ```
 
-而如果是限制查询操作的数据权限（可能是在允许查询的基础上还要限制范围），那么可以：
+```java
+@PreAuthorize("@scope.isDataOwner(#oplog)")
+@PostMapping("/post")
+public Response<Void> update(@RequestBody Oplog oplog) {
+    // ...
+    return Response.success();
+}
+```
+
+如果是查询范围限制的数据权限，那么可以在返回true之前在上下文中设置一些限制条件，后面真正查询时再转化为sql条件之类：
 
 ```java
 @Component("scope")
@@ -415,17 +426,6 @@ public class ScopeHandler {
 
         return true;
     }
-}
-```
-
-然后同样在Controller接口上添加数据权限限制：
-
-```java
-@PreAuthorize("@scope.isDataOwner(#oplog)")
-@PostMapping("/post")
-public Response<Void> post(@RequestBody Oplog oplog) {
-    testService.post(oplog);
-    return Response.success();
 }
 ```
 
