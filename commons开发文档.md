@@ -375,7 +375,7 @@ public class SecurityConfiguration {
 public class Permission {
     public boolean isAdmin();                     // 是否管理员
     public boolean hasRole(String role);          // 是否拥有角色
-    public boolean hasPermit(String permission);  // 是否拥有权限/菜单（英文":"分隔，支持左前*匹配）
+    public boolean hasPermit(String permission);  // 是否拥有权限/菜单（英文":"分隔，最左匹配，支持"*"通配）
     public boolean isCurrentCluster();            // 是否登录的当前集群
 }
 ```
@@ -390,7 +390,7 @@ public Response<Page<SysConfig>> list(SysConfig config){
 }
 ```
 
-- 数据权限
+- 数据权限【403】
 
 对于数据权限，如果是增删改之类的操作，比较方便实现，可以通过判断直接返回true/false，比如：
 
@@ -412,7 +412,7 @@ public Response<Void> update(@RequestBody Oplog oplog) {
 }
 ```
 
-如果是查询范围限制的数据权限，那么可以在返回true之前在上下文中设置一些限制条件，后面真正查询时再转化为sql条件之类：
+如果是查询范围限制的数据权限，可以在返回true之前在上下文中设置一些限制条件，后面查询时再转化为sql条件之类：
 
 ```java
 @Component("scope")
