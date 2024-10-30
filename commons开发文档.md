@@ -780,7 +780,7 @@ StringRedisTemplate 和 StringRedisHelper
 读写操作都是针对String类型（Helper中写入时会将对象转换成json，读取时如果要反序列化成目标对象，需要自己传入对应的class类型）
 ```
 
-## 3.1. 缓存操作
+## 3.1. 缓存操作 Cache
 
 spring缓存框架默认使用的caffeine，这里只是加了一层Redis作为二级缓存
 
@@ -840,7 +840,7 @@ public void evictCache(int id) {
 }
 ```
 
-## 3.2. Dict字典操作
+## 3.2. 字典操作 Dict
 
 基于Redis，约定了一组字典操作接口，以及DictHelper，具体字典实现示例可以参考：sys-admin
 
@@ -877,7 +877,7 @@ public void removeType(String typeCode);  // 删除类型
 public void removeGroup(String groupCode); // 删除分组
 ```
 
-## 3.3. Redisson分布式锁
+## 3.3. 分布式锁 Redisson
 
 - 依赖：
 
