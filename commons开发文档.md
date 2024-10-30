@@ -129,7 +129,7 @@ HttpResponse.success(V data); // status=200, body=#{data}
 
 > 请优先使用标准异常，如果要定义新的异常类型，先评估下能否复用已经定义的 AssertsException 或 HttpException
 
-针对Restful请求，AccessAdvice会在返回时统一处理异常，根据类型进行不同的提示（支持国际化），默认进行如下转换：
+针对Restful请求，AccessAdvice会在返回时处理异常，根据类型进行不同的提示（支持国际化），默认进行如下转换：
 
 ```
 HttpRequestMethodNotSupportedException   ##【400】不支持的请求方法
@@ -982,9 +982,9 @@ public void consume(ConsumerRecord<?, ?> record) {
 
 # 5. 文件操作
 
-对于常见的文件操作，比如上传下载删除等，我们提供了FileService
+对于常见的文件操作，比如上传下载删除等
 
-## 5.1. 本地操作
+## 5.1. 本地操作 FileHelper
 
 ```java
 /**
@@ -992,17 +992,17 @@ public void consume(ConsumerRecord<?, ?> record) {
   * @param multipartFile 上传文件
   * @param dirPath       本地目录
   */
-public String localUpload(MultipartFile multipartFile, String dirPath) throws Exception;
+public String upload(MultipartFile multipartFile, String dirPath) throws Exception;
 
 /**
   * 下载本地文件
   * @param filename 文件名称
   * @param filePath 本地路径
   */
-public void localDownload(HttpServletResponse resp, String filename, String filePath) throws IOException;
+public void download(HttpServletResponse resp, String filename, String filePath) throws IOException;
 ```
 
-## 5.2. minio操作
+## 5.2. minio操作 MinioHelper
 
 需要声明依赖：
 
@@ -1028,27 +1028,26 @@ spring:
 
 ```java
 // 上传Minio文件
-public void minioUpload(MultipartFile multipartFile, String bucket, String filePath, boolean isPublic) throws Exception;
+public void upload(MultipartFile multipartFile, String bucket, String filePath, boolean isPublic) throws Exception;
 
 // 下载Minio文件
-public void minioDownload(HttpServletResponse resp, String bucket, String filePath, String fileName) throws Exception;
+public void download(HttpServletResponse resp, String bucket, String filePath, String fileName) throws Exception;
 
 // 预览Minio文件
-public String minioPreview(String bucket, String filePath) throws Exception;
+public String preview(String bucket, String filePath) throws Exception;
 
 // 删除Minio文件
-public void minioDelete(String bucket, String filePath) throws Exception;
+public void delete(String bucket, String filePath) throws Exception;
 
 // minio获取InputStream
 public InputStream minioInputStream(String bucket, String filePath) throws Exception;
 
-// bucket下面多个文件打包成tgz下载
-public void minioDownloadTgz(HttpServletResponse resp, String bucket, Map<String, String> filePathMap, String fileName) throws Exception;
+// ... ...
 ```
 
 # 6. Excel操作 easy-excel
 
-对于Excel操作，我们统一使用easy-excel，需要自己声明依赖
+对于Excel操作，约定使用easy-excel，需要自己声明依赖
 
 ```xml
 <dependency>
@@ -1059,7 +1058,7 @@ public void minioDownloadTgz(HttpServletResponse resp, String bucket, Map<String
 
 # 7. Elasticsearch操作 easy-es
 
-对于Elasticsearch操作，我们统一使用easy-es，需要自己声明依赖
+对于Elasticsearch操作，约定使用easy-es，需要自己声明依赖
 
 ```xml
 <dependency>
