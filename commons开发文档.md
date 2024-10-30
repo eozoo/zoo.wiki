@@ -742,13 +742,14 @@ common:
     database: 2
 ```
 
-使用时默认注入的是spring配置的环境，如果要使用common环境，需要同样beanName指定，比如：
+使用时默认注入的是spring配置的环境，如果要使用common环境，注入时需要指定beanName，比如：
 
 ```java
-private final RedisHelper redisHelper;
-private final StringRedisHelper stringRedisHelper;
 private final RedisTemplate<Object, Object> redisTemplate;
 private final StringRedisTemplate stringRedisTemplate;
+
+private final RedisHelper redisHelper;
+private final StringRedisHelper stringRedisHelper;
 
 @Qualifier("commonRedisHelper")
 @Autowired
@@ -769,14 +770,14 @@ private StringRedisTemplate commonStringRedisTemplate;
 
 - RedisHelper操作
 
-对于Redis的操作，提供了两个帮助类（相对RedisTemplate，主要简化了序列化相关操作），如上面注入所示
+为了方便使用，将一些常用的操作收集在了RedisHelper中（如果不能满足需要，可以使用默认的的RedisTemplate），主要是设置了一下序列化
 
 ```tex
-RedisHelper 对应 RedisTemplate
-可以对任意的值类型进行序列化或反序列化操作（但是只适用于Java，并且写入和读取要保持相同的类型声明）；
+RedisTemplate<Object, Object> 和 RedisHelper 
+使用的jackson进行的序列话，支持任意类型的读写，但是只适用于Java，且写入和读取要保持相同的类型声明；
 
-StringRedisHelper 对应 StringRedisTemplate
-针对String类型的值，写入时Helper会序列化成json字符串，读取时如果要反序列化成对象，需要自己传入声明class类型
+StringRedisTemplate 和 StringRedisHelper
+读写操作都是针对String类型（Helper中写入时会将对象转换成json，读取时如果要反序列化成目标对象，需要自己传入对应的class类型）
 ```
 
 ## 3.1. 缓存操作
