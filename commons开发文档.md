@@ -622,7 +622,7 @@ public Response<Response.Page<SysUser>> list(@RequestBody SysUser sysUser) {
 </dependency>
 ```
 
-## 2.2. 多数据源配置
+## 2.2. 多数据源
 
 对于单个数据源，按照默认的配置就行；如果有多个数据源，那么可以如下配置dynamic：（要求有且仅有一个primary数据源）
 
@@ -660,7 +660,7 @@ spring默认使用的数据源是HikariDataSource，当然也可以使用阿里�
 </dependency>
 ```
 
-## 2.3. 数据库方言兼容
+## 2.3. 数据库方言
 
 可能存在这样的场景：同一个应用需要兼容不同数据库的sql，那么可以使用mybatis提供的databaseId来标记区分，
 
@@ -691,7 +691,7 @@ public String getDatabaseId(DataSource dataSource) throws SQLException {
 }
 ```
 
-## 2.4. 数据库版本管理
+## 2.4. 数据库版本 liquibase
 
 对于业务数据库的版本，约定使用liquibase来进行管理《工程构建》，方便以增量的形式来升级应用数据库，需要自行声明依赖：
 
@@ -1067,11 +1067,11 @@ public InputStream minioInputStream(String bucket, String filePath) throws Excep
 </dependency>
 ```
 
-# 8. 异步任务 @Async / 线程池
+# 8. 线程池/异步任务 @Async
 
 - 注解 @Async
 
-对于请求过程中的一般异步处理，直接通过Spring注解比较方便（对应的线程池属性修改springboot约定的配置就行）
+一般对于请求过程中的异步处理，直接通过Spring注解比较方便（springboot默认线程池）
 
 ```java
 @Async
@@ -1080,9 +1080,9 @@ public void test() {
 }
 ```
 
-- 注入 Executor
+- 注入 TaskExecutor
 
-springboot中默认定义了一个线程池实例，请优先复用已有的线程池实例
+如果要注入线程池，springboot中默认有一个线程池实例，可以优先复用
 
 ```java
 @Slf4j
@@ -1090,15 +1090,17 @@ springboot中默认定义了一个线程池实例，请优先复用已有的线�
 @Component
 public class DemoExecutor {
   
-    private final ThreadPoolExecutor executor;
+    private final TaskExecutor taskExecutor;
   
     public void exec(){
-        executor.execute(() -> log.info(DateUtils.format("HH:mm:ss")));
+        taskExecutor.execute(() -> log.info(DateUtils.format("HH:mm:ss")));
     }
 }
 ```
 
-如果引入了dynamic-tp，可以通过配置进行创建管理，关于配置参考相关文档
+- dynamic-tp
+
+如果引入了三方库dynamic-tp依赖，可以通过配置进行创建管理，具体配置参考相关文档，也提供了一个静态创建工厂DynamicExecutors
 
 ```yaml
 spring:
@@ -1135,25 +1137,15 @@ spring-scheduled是默认提供的定时方式，比较常用，这里不用多�
 
 ## 9.2. spring-fom
 
-相比spring-scheduled，做了一些应用场景的扩展，简单示例如下：
+> 默认已经添加了启动配置，只要引入依赖就行
 
-```java
-@Fom(fixedDelay = 30000, remark = "心跳")
-public class HeartbeatScheduler {
-
-    @Autowired
-    private HeartbeatClient heartbeatClient;
-
-    @Schedule
-    public void heartbeat() {
-        heartbeatClient.sendHeartbeat();
-    }
-}
-```
+自定义了一个任务管理工具，相比spring-scheduled，做了一些应用场景的扩展，具体文档见：https://github.com/cowave5/spring-fom/wiki
 
 # 10. 服务调用 spring-feign
 
-对于Http服务调用，默认引入和启用了自定义的spring-feign，常见的调用场景应该能够满足；
+> 默认已经引入和启用了
+
+对于Http服务调用，默认使用了自定义的spring-feign，能够满足常见的调用场景，具体见文档：https://github.com/cowave5/spring-feign/wiki
 
 # 11. 服务注册
 
