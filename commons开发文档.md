@@ -335,7 +335,7 @@ spring:
 
 关于Token鉴权的流程：
 
-![a](https://github.com/user-attachments/assets/06ab5c9c-7487-4267-9bcf-0cd9320116b9)
+![a](https://github.com/user-attachments/assets/052cfad2-d255-4ee8-88fe-5bc3e2e6fc2f)
 
 - Api
 
