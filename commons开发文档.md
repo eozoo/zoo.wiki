@@ -468,7 +468,9 @@ public @interface AccessLimit {
 }
 ```
 
-默认基于Redis，通过滑动时间窗口结合令牌数来限制，相同的key可以精确到微秒控制；如果没有Redis依赖，则换算成每秒的令牌数，调用Guava的RateLimit Api实现
+默认基于Redis的Zset实现（思路如下图所示），如果没有Redis依赖，则本地调用Guava的RateLimit Api实现
+
+![a](https://github.com/user-attachments/assets/bf45f753-ba73-4d81-a71c-060b34c1f052)
 
 对应的，在内部方法调用中，也定义了一个注解来限制调用频率，如果超过了限制会抛出异常。
 
