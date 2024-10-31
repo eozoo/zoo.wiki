@@ -325,8 +325,8 @@ spring:
   access:
     token:
       header: Authorization
-      salt: admin@cowave.com  ## 认证秘钥，要与Token发放服务保持一致，否则无法通过
-      conflict: false         ## 是否检测登录冲突，（设置为true，那么除了超时，其它ip变化也会触发刷新accessToken)
+      salt: admin@cowave.com  ## 认证秘钥（资源服务与鉴权服务约定相同的密钥）
+      conflict: false         ## 检测登录冲突（刷新Token时如果检测到refreshToken变化了是否失败)
       accessExpire: 3600      ## accessToken超时
       refreshExpire: 6400     ## refreshToken超时
       ignoreUrls:
@@ -335,7 +335,7 @@ spring:
 
 关于Token鉴权的流程：
 
-![token](https://github.com/user-attachments/assets/24f3611b-4a42-4aeb-9d91-27a574c0414c)
+![a](https://github.com/user-attachments/assets/06ab5c9c-7487-4267-9bcf-0cd9320116b9)
 
 - Api
 
