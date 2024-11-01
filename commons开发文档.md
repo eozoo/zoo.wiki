@@ -148,6 +148,8 @@ RemoteException                          ##【500】远程调用失败
 RemoteAssertsException                   ##【500】异常msg
 AssertsException                         ##【597】异常msg
 HttpException                            ##【指定】异常msg
+HttpWarnException                        ##【指定】异常msg（异常日志只打印e.message）
+HttpHintException                        ##【指定】异常msg（不打印异常日志）
 ```
 
 - 响应吗设置
