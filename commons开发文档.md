@@ -132,18 +132,18 @@ HttpResponse.success(V data); // status=200, body=#{data}
 针对Restful请求，AccessAdvice会在返回时处理异常，根据类型进行不同的提示（支持国际化），默认进行如下转换：
 
 ```
-HttpRequestMethodNotSupportedException   ##【400】不支持的请求方法
-HttpMessageConversionException           ##【400】请求参数转换失败
-AccessDeniedException                    ##【403】权限不足
-IllegalArgumentException                 ##【400】非法参数
+RemoteException                          ##【500】远程调用失败
+IllegalArgumentException                 ##【500】非法参数
 SQLException                             ##【500】数据操作失败
 DuplicateKeyException                    ##【500】数据主键冲突
 DataAccessException                      ##【500】数据访问失败
 Exception                                ##【500】系统错误
+AccessDeniedException                    ##【403】权限不足
 BindException                            ##【400】Validation注解内容
 ConstraintViolationException             ##【400】Validation注解内容
 MethodArgumentNotValidException          ##【400】Validation注解内容
-RemoteException                          ##【500】远程调用失败
+HttpRequestMethodNotSupportedException   ##【400】不支持的请求方法
+HttpMessageConversionException           ##【400】请求参数转换失败
 
 RemoteAssertsException                   ##【500】异常msg
 AssertsException                         ##【597】异常msg
