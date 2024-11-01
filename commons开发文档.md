@@ -135,7 +135,7 @@ HttpResponse.success(V data); // status=200, body=#{data}
 HttpRequestMethodNotSupportedException   ##【400】不支持的请求方法
 HttpMessageConversionException           ##【400】请求参数转换失败
 AccessDeniedException                    ##【403】权限不足
-IllegalArgumentException                 ##【400】非法参数:{0}
+IllegalArgumentException                 ##【400】非法参数
 SQLException                             ##【500】数据操作失败
 DuplicateKeyException                    ##【500】数据主键冲突
 DataAccessException                      ##【500】数据访问失败
