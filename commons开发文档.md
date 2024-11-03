@@ -1152,8 +1152,6 @@ spring-fom是自定义的一个轻量任务管理，相对spring-scheduled做了
 </dependency>
 ```
 
-自定义了一个任务管理工具，相比spring-scheduled，做了一些应用场景的扩展，
-
 # 10. 服务调用
 
 ## 10.1. restTemplate
