@@ -55,9 +55,9 @@ warn    只打印非200响应(附带请求信息)
 
 - 响应头
 
-对于在`AccessFilter`中拦截到的请求，都会在响应Header中设置`Access-Id`，方便根据响应排查日志（access.log）
+对于在`AccessFilter`中拦截到的请求，都会在响应Header中设置`X-Request-ID`，方便根据响应排查日志（access.log）
 
-其它支持一些响应头设置，比如防XSS攻击的CSP白名单，以及跨域限制，对应如下默认配置：
+其它支持的一些响应头设置，比如防XSS攻击的CSP白名单，以及跨域限制，对应如下默认配置：
 
 ```yaml
 spring:
