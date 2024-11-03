@@ -1162,7 +1162,7 @@ restTemplate也是spring默认提供的Api，不多赘述，这里默认定义�
 
 ## 10.2. spring-feign
 
-spring-feign是自定义的一个轻量服务调用声明，能够满足常见的调用场景，具体见文档：https://github.com/cowave5/spring-feign/wiki
+spring-feign是自定义的一个轻量服务调用声明，能够满足常见的调用场景，具体使用见文档：https://github.com/cowave5/spring-feign/wiki
 
 也需要自己声明一下依赖（关于自动加载已经内置了）
 
