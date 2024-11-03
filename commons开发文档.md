@@ -337,7 +337,7 @@ spring:
 
 关于Token鉴权的流程：
 
-![a](https://github.com/user-attachments/assets/052cfad2-d255-4ee8-88fe-5bc3e2e6fc2f)
+![](https://github.com/cowave5/public/blob/master/img/token.jpg)
 
 - Api
 
