@@ -1401,8 +1401,8 @@ public static boolean containsPoint(GeoArea area, GeoPoint point);             /
 public static boolean containsArea(GeoArea src, GeoArea target);               // 区域是否包含区域
 ```
 
-# 15. Commons-tools
+# 15. commons-tools
 
-不要随意定义各种util工具类，优先使用commons-tools中归纳的各种工具类，或者Hutool以及apacha commons中提供的；
+不要随意定义各种util工具类，优先使用commons-tools中收集的定义或收集的通用工具类，比如Hutool或apacha commons中提供的；
 
-如果确实定义了Util类，可以看下是否具备通用性，能够追加到commons-tools中，但是要避免引入不必要的依赖！
+如果希望在commons-tools中新增Util类，请注意限制一下依赖的scope，避免让别人引入本不需要的依赖；
