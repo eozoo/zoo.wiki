@@ -110,7 +110,7 @@
 
 - 示意图
 
-![x](https://github.com/user-attachments/assets/81e49732-c1ca-457d-92dd-5ad8ef28999a)
+![a](https://github.com/user-attachments/assets/31f8aa17-d41c-4c4c-8976-b1870e962ef2)
 
 # 场景示例
 
