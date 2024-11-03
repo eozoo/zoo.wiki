@@ -4,7 +4,7 @@
 
 - 示意图
 
-![bbb](https://github.com/user-attachments/assets/74b1681e-d48f-4f6f-99c2-131a7596c0ac)
+![](https://github.com/cowave5/public/blob/master/img/version.jpg)
 
 ## 发布版本[Tag]
 
