@@ -110,6 +110,8 @@
 
 - 示意图
 
+ <img src="https://github.com/user-attachments/assets/54a6ef56-7ded-4799-8052-61fe7057e9c7" width="1308">
+
 ![a](https://github.com/user-attachments/assets/54a6ef56-7ded-4799-8052-61fe7057e9c7)
 
 # 场景示例
