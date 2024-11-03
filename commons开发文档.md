@@ -474,10 +474,9 @@ public @interface AccessLimit {
 
 ![](https://github.com/cowave5/public/blob/master/img/limit_redis.jpg)
 
-如果没有引入Redis依赖，则使用本地队列实现，思路类似，
+如果没有引入Redis依赖，则简单调用Guava的RateLimit Api来实现（效果略微区别，先将请求换算成每秒能接收的请求数，然后调用Api）；
 
-
-对应的，在内部方法调用中，也定义了一个注解来限制调用频次（使用Guava的RateLimit Api实现），如果超过了限制会抛出异常
+对应的，在内部方法调用中，也基于RateLimit Api提供了一个注解来限制调用频次，如果超过了限制会抛出异常
 
 ```java
 public @interface CallerLimit {
