@@ -11,7 +11,7 @@
 针对Restful请求，在Access中封装了一些请求信息，同时提供静态获取接口，方便在处理过程中获取：
 
 ```java
-Access.accessId();    // 请求id
+Access.accessId();    // 请求id，对应Header中的X-Request-ID
 Access.accessIp();    // 请求ip
 Access.accessUrl();   // 请求url
 Access.accessTime();  // 请求时间
