@@ -470,13 +470,14 @@ public @interface AccessLimit {
 }
 ```
 
-默认基于Redis的Zset实现（思路如下图所示），如果没有Redis依赖，则本地调用Guava的RateLimit Api实现
+默认基于Redis的Zset实现，思路如下图所示
 
-![a](https://github.com/user-attachments/assets/bf45f753-ba73-4d81-a71c-060b34c1f052)
+![](https://github.com/cowave5/public/blob/master/img/limit_redis.jpg)
 
-对应的，在内部方法调用中，也定义了一个注解来限制调用频率，如果超过了限制会抛出异常。
+如果没有引入Redis依赖，则使用本地队列实现，思路类似，
 
-但是在打日志的场景中，可能更希望静默处理，所以另外也提供了一个`LimitLogger`
+
+对应的，在内部方法调用中，也定义了一个注解来限制调用频次（使用Guava的RateLimit Api实现），如果超过了限制会抛出异常
 
 ```java
 public @interface CallerLimit {
@@ -502,6 +503,8 @@ public @interface CallerLimit {
     TimeUnit timeUnit() default TimeUnit.SECONDS;
 }
 ```
+
+但是在一些的场景中，可能不希望抛异常，更希望静默处理，所以另外也定义了一个`LimitHelper`
 
 ## 1.8. 操作日志 Operation
 
