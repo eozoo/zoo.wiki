@@ -1156,7 +1156,14 @@ spring-fom是自定义的一个轻量任务管理，相对spring-scheduled做了
 
 ## 10.1. restTemplate
 
-restTemplate也是spring默认提供的Api，这里设置了一下ClientHttpRequestInterceptor，做了一下请求Header透传，包括：X-Request-ID、Accept-Language、Authorization（如果存在的话）、TX_XID（seata事务的id，如果存在的话）
+restTemplate也是spring默认提供的Api，这里设置了一下ClientHttpRequestInterceptor，做了一下请求Header透传，包括：
+
+```text
+X-Request-ID 请求id
+Accept-Language 国际化语言
+Authorization 鉴权Token（如果存在的话）
+- TX_XID seata事务的id（如果存在的话）
+```
 
 ## 10.2. spring-feign
 
