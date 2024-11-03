@@ -112,8 +112,6 @@
 
 ![](https://github.com/cowave5/public/blob/master/img/branch.jpg)
 
-![a](https://github.com/user-attachments/assets/2424e5e7-4660-4214-b16f-f87efaa0801a)
-
 # 场景示例
 
 ## 迭代开发
