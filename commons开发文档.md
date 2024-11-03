@@ -1158,13 +1158,13 @@ spring-fom是自定义的一个轻量任务管理，相对spring-scheduled做了
 
 ## 10.1. restTemplate
 
-restTemplate也是spring默认提供的Api，不多赘述，这里默认定义了ClientHttpRequestInterceptor，做了一下请求Header的传递
+restTemplate也是spring默认提供的Api，这里设置了一下ClientHttpRequestInterceptor，做了一下请求Header透传，比如：X-Request-ID、Authorization、Accept-Language
 
 ## 10.2. spring-feign
 
 spring-feign是自定义的一个轻量服务调用声明，能够满足常见的调用场景，具体使用见文档：https://github.com/cowave5/spring-feign/wiki
 
-也需要自己声明一下依赖（关于自动加载已经内置了）
+也需要自己声明一下依赖（关于自动加载已经内置了，以及请求头的透传）
 
 ```xml
 <dependency>
