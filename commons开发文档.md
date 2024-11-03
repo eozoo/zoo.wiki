@@ -1137,19 +1137,41 @@ spring:
 
 ## 9.1. spring-scheduled
 
-spring-scheduled是默认提供的定时方式，比较常用，这里不用多赘述；
+spring默认提供的定时Api，比较常用，这里不用多赘述；
 
 ## 9.2. spring-fom
 
-> 默认已经添加了启动配置，只要引入依赖就行
+spring-fom是自定义的一个轻量任务管理，相对spring-scheduled做了一些应用场景的扩展，具体使用文档见：https://github.com/cowave5/spring-fom/wiki
 
-自定义了一个任务管理工具，相比spring-scheduled，做了一些应用场景的扩展，具体文档见：https://github.com/cowave5/spring-fom/wiki
+需要声明一下依赖（关于自动加载已经内置了）
 
-# 10. 服务调用 spring-feign
+```xml
+<dependency>
+    <groupId>com.cowave.commons</groupId>
+    <artifactId>spring-fom</artifactId>
+</dependency>
+```
 
-> 默认已经引入和启用了
+自定义了一个任务管理工具，相比spring-scheduled，做了一些应用场景的扩展，
 
-对于Http服务调用，默认使用了自定义的spring-feign，能够满足常见的调用场景，具体见文档：https://github.com/cowave5/spring-feign/wiki
+# 10. 服务调用
+
+## 10.1. restTemplate
+
+restTemplate也是spring默认提供的Api，不多赘述，这里默认定义了ClientHttpRequestInterceptor，做了一下请求Header的传递
+
+## 10.2. spring-feign
+
+spring-feign是自定义的一个轻量服务调用声明，能够满足常见的调用场景，具体见文档：https://github.com/cowave5/spring-feign/wiki
+
+也需要自己声明一下依赖（关于自动加载已经内置了）
+
+```xml
+<dependency>
+    <groupId>com.cowave.commons</groupId>
+    <artifactId>spring-feign</artifactId>
+</dependency>
+```
 
 # 11. 服务注册
 
