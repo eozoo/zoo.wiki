@@ -630,10 +630,9 @@ public Response<Response.Page<SysUser>> list(@RequestBody SysUser sysUser) {
 
 ## 2.2. 多数据源
 
-> mybatis-plus本身也提供了多数据源的问题处理（参考：https://baomidou.com/guides/dynamic-datasource）    
-> 以下是framework中的实现，不用额外引入依赖
+> mybatis-plus本身也提供了多数据源的问题处理，参考：https://baomidou.com/guides/dynamic-datasource
 
-对于单个数据源，按照默认的配置就行；如果有多个数据源，那么可以如下配置dynamic：（要求有且仅有一个primary数据源）
+以下是framework中的实现，不用额外引入依赖，对于配置按如下约定（要求有且仅有一个primary数据源）：
 
 ```yaml
 spring:
@@ -651,7 +650,7 @@ spring:
         password: 12345678
 ```
 
-默认都是对primary数据源进行操作，如果想对指定的数据源进行操作，可以如下方式指定（不支持跨数据源的事务）：
+默认都是对primary数据源进行操作，如果想对指定的数据源进行操作，可以如下方式指定（但是没有支持跨数据源的事务）：
 
 ```java
 @DataSource("db_xx2")
@@ -660,7 +659,7 @@ public SysConfig selectConfigById(Long configId){
 }
 ```
 
-spring默认使用的数据源是HikariDataSource，当然也可以使用阿里的DruidDataSource，多数据源也作了支持
+默认使用的数据源是HikariDataSource，也支持阿里的DruidDataSource
 
 ```xml
 <dependency>
