@@ -630,7 +630,8 @@ public Response<Response.Page<SysUser>> list(@RequestBody SysUser sysUser) {
 
 ## 2.2. 多数据源
 
-> mybatis-plus本身也提供了多数据源的问题处理（参考：https://baomidou.com/guides/dynamic-datasource），以下是framework中的实现，不用再额外引入依赖
+> mybatis-plus本身也提供了多数据源的问题处理（参考：https://baomidou.com/guides/dynamic-datasource）    
+> 以下是framework中的实现，不用额外引入依赖
 
 对于单个数据源，按照默认的配置就行；如果有多个数据源，那么可以如下配置dynamic：（要求有且仅有一个primary数据源）
 
