@@ -719,6 +719,12 @@ spring:
     change-log: sql/changelog.yml
 ```
 
+## 2.5. 分布式事务
+
+### 2.5.1. Dtm
+
+### 2.5.2 Seata
+
 # 3. Redis操作
 
 需要声明依赖：
