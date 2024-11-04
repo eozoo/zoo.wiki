@@ -1145,7 +1145,7 @@ spring默认提供的定时Api，比较常用，这里不用多赘述；
 
 spring-fom是自定义的一个轻量任务管理，相对spring-scheduled做了一些应用场景的扩展，具体使用文档见：https://github.com/cowave5/spring-fom/wiki
 
-需要声明一下依赖（关于自动加载已经内置了）
+需要声明一下依赖（关于自动配置在framework中已经写好了）
 
 ```xml
 <dependency>
@@ -1158,7 +1158,7 @@ spring-fom是自定义的一个轻量任务管理，相对spring-scheduled做了
 
 ## 10.1. restTemplate
 
-restTemplate也是spring默认提供的Api，这里设置了一下ClientHttpRequestInterceptor，做了一下请求Header透传，包括：
+restTemplate也是spring默认提供的Api，framework已设置了ClientHttpRequestInterceptor，用来传递请求Header，包括：
 
 ```text
 X-Request-ID    请求id
@@ -1169,9 +1169,9 @@ TX_XID          seata事务的id（如果存在的话）
 
 ## 10.2. spring-feign
 
-spring-feign是自定义的一个轻量服务调用声明，能够满足常见的调用场景，具体使用见文档：https://github.com/cowave5/spring-feign/wiki
+spring-feign是自定义的一个服务调用声明，一般调用场景都能满足（如果无法满足需求也可以引入其它客户端），具体使用见文档：https://github.com/cowave5/spring-feign/wiki
 
-也需要自己声明一下依赖（关于自动加载已经内置了，以及请求头的透传）
+也需要自己声明一下依赖（关于自动配置在framework中已经写好了，以及对请求Header的传递设置）
 
 ```xml
 <dependency>
