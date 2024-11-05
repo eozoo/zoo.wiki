@@ -670,7 +670,7 @@ public SysConfig selectConfigById(Long configId){
 
 > 可能出于一些原因，同一个业务的sql操作要支持不同厂商的数据库，如果纯使用mybatis-plus无sql进行操作，那么可以不用考虑数据库适配的问题；
 
-> 如果要自行编写sql，或者只使用mybatis的话，可以借助mybatis提供的databaseIdProvider，参考文档：https://www.mybatis.cn/archives/872.html
+> 但是如果要自行编写sql，或者只使用mybatis的话，那么可以借助mybatis提供的databaseIdProvider，参考文档：https://www.mybatis.cn/archives/872.html
 
 ```xml
 <update id="updateTransponderUsage" databaseId="mysql">
