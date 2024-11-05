@@ -542,60 +542,66 @@ public @interface CallerLimit {
 ```java
 public @interface Operation {
 
-  /**
-   * 操作类型
-   */
-  String type() default "";
+    /**
+     * 操作类型
+     */
+    String type() default "";
 
-  /**
-   * 操作动作
-   */
-  String action() default "";
+    /**
+     * 操作动作
+     */
+    String action() default "";
 
-  /**
-   * 操作描述，支持SPEL，可用参数
-   * <p> 1.方法入参
-   * <p> 2.resp: 返回值
-   * <p> 3.exception: 异常对象
-   */
-  String summary() default "";
+    /**
+     * 操作描述，支持SPEL，可用参数
+     * <p> 1.方法入参
+     * <p> 2.resp: 返回值
+     * <p> 3.exception: 异常对象
+     */
+    String desc() default "";
 
-  /**
-   * 操作处理，支持SPEL，可用参数：
-   * <p> 1.opHandler: 处理类
-   * <p> 2.方法入参
-   * <p> 3.resp: 返回值
-   * <p> 4.exception: 异常对象
-   * <p> 5.opInfo: 操作信息（类型 OperationInfo）
-   * <p>
-   * <p> 示例：opHandler.handle(opInfo, resp, exception, ...)
-   */
-  String expr();
+    /**
+     * 操作处理，支持SPEL，可用参数：
+     * <p> 1.opHandler: 处理类
+     * <p> 2.方法入参
+     * <p> 3.resp: 返回值
+     * <p> 4.exception: 异常对象
+     * <p> 5.opInfo: 操作信息（类型 OperationInfo）
+     * <p>
+     * <p> 示例：xxxHandler.doSomething(opInfo, resp, exception, ...)
+     */
+    String handleExpr() default "";
 
-  /**
-   * 日志处理类（spring bean）
-   */
-  Class<?> handler();
-
-  /**
-   * 是否异步处理
-   */
-  boolean isAsync() default false;
+    /**
+     * 是否异步处理
+     */
+    boolean isAsync() default false;
 }
 ```
 
-- 示例
+- 全局处理
 
-summary和expr支持SPEL表达式，可以通过handler指定一个自定义的springBean，然后在expr中通过#opHandler引用其方法处理
+可以实现以下接口，声明一个全局操作日志处理（但是实例有且只能一个）
 
 ```java
-@Operation(type = "test", action = "get", summary = "获取：#{#id}", expr = "#opHandler.xxx(#id, #opInfo, #resp, #exception)", handler = OplogHandler.class)
+public interface OperationHandler {
+
+    void handle(OperationInfo operationInfo, Map<String, Object> args, Object resp, Exception e);
+}
+```
+
+- 指定处理
+
+也可以通过handleExpr直接指定SPEL处理表达式，处理类可以是任何的springBean，其优先级会高于上面的OperationHandler
+
+```java
+@Operation(type = "test", action = "get", desc = "获取：#{#id}", handleExpr = "#opHandler.xxx(#id, #opInfo, #resp, #exception)")
 @GetMapping("/get")
 public Response<String> get(String id) {
     return Response.success(testService.get(id));
 }
 
-@Operation(type = "test", action = "get", summary = "新增：#{#oplog.name}", expr = "#opHandler.xxx(#oplog, #opInfo, #resp, #exception)", handler = OplogHandler.class)
+@Operation(type = "test", action = "get", desc = "新增：#{#oplog.name}", handleExpr = "#opHandler.xxx(#oplog, #opInfo, #resp, #exception)")
 @PostMapping("/post")
 public Response<Void> post(@RequestBody Oplog oplog) {
     testService.post(oplog);
