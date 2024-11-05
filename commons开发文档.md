@@ -312,10 +312,6 @@ HttpAsserts.notNull(userAccount, 400, "400", "{user.notnull.account}", args);
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-security</artifactId>
 </dependency>
-<dependency>
-    <groupId>io.jsonwebtoken</groupId>
-    <artifactId>jjwt</artifactId>
-</dependency>
 ```
 
 ### 1.6.1 默认鉴权
@@ -339,37 +335,9 @@ public class DefaultSecurityConfiguration {
 }
 ```
 
-### 1.6.2 TokenAuthenticationFilter
+### 1.6.2 AuthenticationFilter
 
-- 默认配置
-
-```yaml
-spring:
-  access:
-    token:
-      header: Authorization
-      salt: admin@cowave.com  ## 认证秘钥（资源服务与鉴权服务约定相同的密钥）
-      conflict: false         ## 登录冲突（是否允许同一个账号在不同地方登录)
-      accessExpire: 3600      ## accessToken超时
-      refreshExpire: 6400     ## refreshToken超时
-      ignoreUrls:
-        - /actuator/**
-```
-
-关于Token鉴权的流程：
-
-![](https://github.com/cowave5/public/blob/master/img/token.jpg)
-
-
-> 关于conflict=true的处理：   
->        
-> 如果资源服务设置conflict=true，那么除了验证accessToken是否过期之外，还会验证客户端信息，比如设备表示、ip或区域信息（鉴权服务创建accessToken时会写入这些信息），如果不一致，资源服务会返回498，要求刷新accessToken；       
->        
-> 如果鉴权服务设置conflict=true，那么在刷新refreshToken时会比较id（鉴权服务创建refreshToken会填入一个随机id)，如果刷新时发现客户端与服务端中refreshToken的id不一致，那么此时的客户端与当时申请refreshToken的客户端不一致，鉴权服务会返回401，拒绝刷新；
-
-- 资源服务接入鉴权
-
-如果引入了security依赖，默认会对所有的请求进行鉴权，可以自己对鉴权行为进行一些设置
+关于Token的鉴权认证，我们也定义了一个TokenAuthenticationFilter，如果服务要接入鉴权，可以如下声明
 
 ```java
 @EnableGlobalMethodSecurity(prePostEnabled = true, securedEnabled = true)
@@ -394,7 +362,41 @@ public class SecurityConfiguration {
 }
 ```
 
-- 操作权限【403】
+- 需要额外声明依赖
+
+```xml
+<dependency>
+    <groupId>io.jsonwebtoken</groupId>
+    <artifactId>jjwt</artifactId>
+</dependency>
+```
+
+- 对应默认配置
+
+```yaml
+spring:
+  access:
+    token:
+      header: Authorization
+      salt: admin@cowave.com  ## 认证秘钥（资源服务与鉴权服务约定相同的密钥）
+      conflict: false         ## 登录冲突（是否允许同一个账号在不同地方登录)
+      accessExpire: 3600      ## accessToken超时
+      refreshExpire: 6400     ## refreshToken超时
+      ignoreUrls:
+        - /actuator/**
+```
+
+关于Token鉴权的流程：
+
+![](https://github.com/cowave5/public/blob/master/img/token.jpg)
+
+> 关于conflict=true的处理：   
+>        
+> 如果资源服务设置conflict=true，那么除了验证accessToken是否过期之外，还会验证客户端信息，比如设备表示、ip或区域信息（鉴权服务创建accessToken时会写入这些信息），如果不一致，资源服务会返回498，要求刷新accessToken；       
+>        
+> 如果鉴权服务设置conflict=true，那么在刷新refreshToken时会比较id（鉴权服务创建refreshToken会填入一个随机id)，如果刷新时发现客户端与服务端中refreshToken的id不一致，那么此时的客户端与当时申请refreshToken的客户端不一致，鉴权服务会返回401，拒绝刷新；
+
+### 1.6.3 操作权限[403]
 
 上面讨论的是针对访问鉴权，要求用户在访问之前先进行登录，在登录之后可能还要限制操作权限或数据权限；
 
@@ -420,7 +422,7 @@ public Response<Page<SysConfig>> list(SysConfig config){
 }
 ```
 
-- 数据权限【403】
+### 1.6.4 数据权限[403]
 
 对于数据权限，如果是增删改之类的操作，比较方便实现，可以通过判断直接返回true/false，比如：
 
