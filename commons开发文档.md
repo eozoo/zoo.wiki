@@ -327,17 +327,42 @@ public class DefaultSecurityConfiguration {
     @ConditionalOnMissingBean(value = {SecurityFilterChain.class, WebSecurityConfigurerAdapter.class})
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
-        return httpSecurity.csrf().disable()
-                .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS).and()
-                .authorizeRequests().anyRequest().authenticated().and()
-                .formLogin().disable().logout().permitAll().and().build();
-    }
+		// 无状态会话
+		httpSecurity.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.ALWAYS);
+		// 取消X-Frame-Options，允许嵌入到<iframe>
+		httpSecurity.headers().frameOptions().disable();
+		// 允许跨域
+		httpSecurity.csrf().disable();
+		// 默认登录页
+		httpSecurity.formLogin().permitAll();
+		// 所有路径的访问都要求先登录
+		httpSecurity.authorizeRequests().anyRequest().authenticated();
+		return httpSecurity.build();
+	}
 }
+```
+
+- 用户信息对应spring的默认配置
+
+```yaml
+spring:
+  security:
+    user:
+      name: cowave              
+      password: cowave@123   
+      roles: sysAdmin      
+    users:
+      - username: admin  
+        password: 123456
+        roles: admin
+      - username: guest 
+        password: 123456
+        roles: guest
 ```
 
 ### 1.6.2 AuthenticationFilter
 
-关于Token的鉴权认证，framework也定义了一个TokenAuthenticationFilter，如果有鉴权服务，可以按如下方式接入
+关于Token的鉴权认证，framework也定义了一个TokenAuthenticationFilter，可以创建一个鉴权服务，然后按如下方式接入
 
 ```java
 @EnableGlobalMethodSecurity(prePostEnabled = true, securedEnabled = true)
