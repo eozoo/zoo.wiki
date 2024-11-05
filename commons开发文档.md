@@ -634,7 +634,7 @@ public Response<Void> post(@RequestBody Oplog oplog) {
 
 - mybatis
 
-不过一般不会直接引用spring-jdbc，而是会引用一些持久化框架，比如mybatis，也就间接引入了jdbc依赖
+不过一般不会直接引用spring-jdbc，而是会引用一些持久化框架（比如mybatis），也就间接引入了jdbc依赖
 
 ```xml
 <dependency>
@@ -749,7 +749,10 @@ public String getDatabaseId(DataSource dataSource) throws SQLException {
 
 ## 2.4. 数据库版本 liquibase
 
-对于业务数据库的版本，约定使用liquibase来进行管理《工程构建》，方便以增量的形式来升级应用数据库，需要自行声明依赖：
+> 官方文档：https://docs.liquibase.com/concepts/changelogs/sql-format.html      
+> 参考示例：https://github.com/cowave5/sys/blob/master/sys-admin/src/main/resources/sql/changelog.yml
+
+- 需要添加依赖：
 
 ```xml
 <dependency>
@@ -758,9 +761,9 @@ public String getDatabaseId(DataSource dataSource) throws SQLException {
 </dependency>
 ```
 
-- 配置
+- 配置约定
 
-对于changelog.yml的文件路径，约定如下配置：
+对于changelog.yml的文件路径配置，如下约定：
 
 ```yaml
 spring:
