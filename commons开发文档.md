@@ -30,7 +30,7 @@ Access.userId();      // 用户id
 
 请求日志会在 AccessFilter 中拦截和打印，包括请求方法，以及参数信息；
 
-默认会拦截打印所有请求，也可以配置拦截指定的Url（servelet路径匹配）：
+默认会拦截打印所有请求，也可以配置拦截指定的Url（规则参照servelet的路径匹配）：
 
 ```yaml
 spring:
@@ -156,7 +156,7 @@ HttpHintException                        ##【指定】异常msg（不打印异�
 
 - 响应吗设置
 
-对于请求异常，响应的Http状态默认根据异常确定，不过在Java开发中，很多习惯将Http状态固定为[200]，然后通过错误码code区分，这种情况可以修改如下配置：
+对于异常响应，Http状态默认根据异常确定，不过在Java开发中，很多习惯将Http状态固定为[200]，然后通过错误码code区分，这种情况可以修改如下配置：
 
 ```yaml
 spring:
@@ -279,7 +279,7 @@ throw new AssertsException("{user.notnull.account}", args);
 throw new HttpException(400, "400", "{user.notnull.account}", args);
 ```
 
-或者通过断言判断，可以更简洁一点
+或者可以更简洁一点，通过断言来判断
 
 ```java
 Asserts.notNull(userAccount, "{user.notnull.account}", args);
@@ -299,7 +299,7 @@ HttpAsserts.notNull(userAccount, 400, "400", "{user.notnull.account}", args);
 
 ### 1.6.1. 默认鉴权
 
-framework中默认创建了一个SecurityFilterChain实例（可以自行声明实例进行覆盖），会对所有request进行鉴权
+framework中默认创建了一个SecurityFilterChain实例（可以自己声明实例进行覆盖），会对所有request进行鉴权
 
 ```java
 @ConditionalOnClass(SecurityFilterChain.class)
@@ -325,7 +325,7 @@ public class DefaultSecurityConfiguration {
 }
 ```
 
-- 对应的用户信息可以如下配置（如果没有配置，默认会设置一个用户 cowave/Cowave@123）：
+- 对应的用户信息可以如下配置（如果没有配置，会设置一个默认用户：cowave/Cowave@123）：
 
 ```yaml
 spring:
@@ -339,7 +339,7 @@ spring:
 
 ### 1.6.2 AuthenticationFilter
 
-关于Token的鉴权认证，framework也定义了一个TokenAuthenticationFilter，可以创建一个鉴权服务，然后按如下方式接入
+关于Token的鉴权认证，framework中定义了一个TokenAuthenticationFilter，基于Jwt实现，可以参照如下方式接入
 
 ```java
 @EnableGlobalMethodSecurity(prePostEnabled = true, securedEnabled = true)
@@ -364,7 +364,7 @@ public class SecurityConfiguration {
 }
 ```
 
-- 需要声明Jwt依赖
+- 需要添加Jwt依赖
 
 ```xml
 <dependency>
@@ -396,13 +396,13 @@ spring:
 >        
 > 如果资源服务设置conflict=true，那么除了验证accessToken是否过期之外，还会验证客户端信息，比如设备表示、ip或区域信息（鉴权服务创建accessToken时会写入这些信息），如果不一致，资源服务会返回498，要求刷新accessToken；       
 >        
-> 如果鉴权服务设置conflict=true，那么在刷新refreshToken时会比较id（鉴权服务创建refreshToken会填入一个随机id)，如果刷新时发现客户端与服务端中refreshToken的id不一致，那么此时的客户端与当时申请refreshToken的客户端不一致，鉴权服务会返回401，拒绝刷新；
+> 如果鉴权服务设置conflict=true，那么在刷新refreshToken时会比较id（鉴权服务创建refreshToken会填入一个随机id)，如果刷新时发现客户端与服务端中refreshToken的id不一致，那么证明此时的客户端与当初申请refreshToken的客户端不一致，鉴权服务会返回401，拒绝刷新；
 
-### 1.6.3 操作权限[403]
+### 1.6.3 操作权限 PreAuthorize
 
-上面讨论的是针对访问鉴权，要求用户在访问之前先进行登录，在登录之后可能还要限制操作权限或数据权限；
+上面讨论的是针对访问鉴权，要求用户在访问之前先进行登录，而在登录之后可能还要进一步限制操作权限或数据权限；
 
-默认定义的"permit"提供了一些常见的鉴权判断（如果不满足，可以自行另外定义）：
+默认定义了一个"permit"，提供一些常见的鉴权判断（如果不能满足，可以自己另外定义）：
 
 ```java
 @Component("permit")
@@ -414,7 +414,7 @@ public class Permission {
 }
 ```
 
-这样在Controller接口上可以通过`@PreAuthorize`对接口操作进行一些鉴权判断
+这样在Controller接口上可以通过`@PreAuthorize`进行一些鉴权判断，不通过会返回[403]
 
 ```java
 @PreAuthorize("@permit.hasRole('sysAdmin')")
@@ -424,9 +424,9 @@ public Response<Page<SysConfig>> list(SysConfig config){
 }
 ```
 
-### 1.6.4 数据权限[403]
+### 1.6.4 数据权限
 
-对于数据权限，如果是增删改之类的操作，比较方便实现，可以通过判断直接返回true/false，比如：
+对于数据权限，如果是增删改之类的操作，比较容易实现，可以类似操作权限一样判断，直接返回true/false，比如：
 
 ```java
 @Component("scope")
@@ -446,7 +446,7 @@ public Response<Void> update(@RequestBody Oplog oplog) {
 }
 ```
 
-如果是查询范围限制的数据权限，可以在返回true之前在上下文中设置一些限制条件，后面查询时再转化为sql条件之类：
+如果是查询范围限制之类的数据权限，可以在返回true之前在上下文中设置一些限制条件，后面查询时再转化为sql条件之类：
 
 ```java
 @Component("scope")
@@ -465,7 +465,7 @@ public class ScopeHandler {
 
 ## 1.7. 请求限制 AccessLimit
 
-对于请求限制，定义了如下注解
+对于请求限流，定义了如下注解
 
 ```java
 public @interface AccessLimit {
@@ -502,13 +502,11 @@ public @interface AccessLimit {
 }
 ```
 
-默认基于Redis的Zset实现，思路如下图所示
+默认基于Redis的Zset实现，思路如下图所示（如果没有引入Redis依赖，则本地调用Guava的RateLimit Api实现，先将限制转换成每秒请求数，然后调用Api，效果略微区别）；
 
 ![](https://github.com/cowave5/public/blob/master/img/limit_redis.jpg)
 
-如果没有引入Redis依赖，则本地调用Guava的RateLimit Api实现（将限制转换成每秒请求数，然后调用Api，效果略微区别）；
-
-对应的，在内部方法调用中，也提供了一个注解来限制调用频次（基于RateLimit Api）
+另外，基于RateLimit Api，在内部方法调用中，也提供了一个注解来限制调用频次
 
 ```java
 public @interface CallerLimit {
@@ -535,7 +533,15 @@ public @interface CallerLimit {
 }
 ```
 
-但是注解在超过限制时会抛出异常，很多情况可能更希望静默处理（比如打日志），所以也定义了一个`LimitHelper`
+但是注解在超过限制时会抛出异常，很多时候可能更希望静默处理，所以也定义了一个 LimitHelper
+
+```java
+public class LimitHelper {
+    public static void acquire(String name, double permitsPerSecond);
+    public static boolean tryAcquire(String name, double permitsPerSecond);
+    public static boolean tryAcquire(String name, double permitsPerSecond, long waitTime, TimeUnit timeUnit);
+}
+```
 
 ## 1.8. 操作日志 Operation
 
@@ -583,7 +589,7 @@ public @interface Operation {
 
 - 全局处理
 
-可以实现以下接口，声明一个全局操作日志处理（但是实例有且只能一个）
+可以实现以下接口，声明一个全局操作日志处理（只能声明一个实例）
 
 ```java
 public interface OperationHandler {
@@ -594,7 +600,7 @@ public interface OperationHandler {
 
 - 指定处理
 
-也可以通过handleExpr直接指定SPEL处理表达式，处理类可以是任何的springBean，其优先级会高于上面的OperationHandler
+handleExpr支持通过SPEL表达式来描述处理，处理类可以是任何的springBean，其优先级会高于上面的OperationHandler
 
 ```java
 @Operation(type = "test", action = "get", desc = "获取：#{#id}", handleExpr = "#opHandler.xxx(#id, #opInfo, #resp, #exception)")
