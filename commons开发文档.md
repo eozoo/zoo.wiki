@@ -342,22 +342,16 @@ public class DefaultSecurityConfiguration {
 }
 ```
 
-- 用户信息对应spring的默认配置
+- 对应的用户信息可以如下配置（如果没有配置，默认会设置一个用户 cowave/Cowave@123）：
 
 ```yaml
 spring:
-  security:
-    user:
-      name: cowave              
-      password: cowave@123   
-      roles: sysAdmin      
+  access:
     users:
-      - username: admin  
-        password: 123456
-        roles: admin
-      - username: guest 
-        password: 123456
-        roles: guest
+      - username: shanhuiming
+        password: 12345678
+        roles:
+          - sysadmin
 ```
 
 ### 1.6.2 AuthenticationFilter
@@ -387,7 +381,7 @@ public class SecurityConfiguration {
 }
 ```
 
-- 需要声明依赖
+- 需要声明Jwt依赖
 
 ```xml
 <dependency>
@@ -396,7 +390,7 @@ public class SecurityConfiguration {
 </dependency>
 ```
 
-- 对应默认配置
+- 对应的默认配置
 
 ```yaml
 spring:
@@ -411,7 +405,7 @@ spring:
         - /actuator/**
 ```
 
-- 关于Token鉴权的流程：
+- Token鉴权的流程：
 
 ![](https://github.com/cowave5/public/blob/master/img/token.jpg)
 
