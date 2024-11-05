@@ -28,9 +28,9 @@ Access.userId();      // 用户id
 
 - 请求日志
 
-请求日志会在`AccessFilter`中拦截和打印，包括请求方法，以及参数信息；
+请求日志会在 AccessFilter 中拦截和打印，包括请求方法，以及参数信息；
 
-默认会拦截打印所有请求，当然也可以对默认配置进行修改：
+默认会拦截打印所有请求，也可以配置拦截指定的Url（servelet路径匹配）：
 
 ```yaml
 spring:
@@ -39,11 +39,11 @@ spring:
       - /*
 ```
 
-对于`AccessFilter`没有拦截的请求，也会在Controller接口的入口处尝试拦截打印，不过打印的是方法签名中的参数；
+对于 AccessFilter 没有拦截到的请求，会在Controller切面中尝试拦截打印，但是打印的是方法签名中的参数；
 
 - 响应日志
 
-响应日志在Controller接口返回时打印，这里对不同日志级别做了下区分处理
+响应日志在Controller接口返回时打印，并对不同日志级别做了如下区分处理
 
 ```yaml
 debug   打印请求和响应(附带响应内容)
@@ -51,7 +51,7 @@ info    打印请求和响应
 warn    只打印非200响应(附带请求信息)
 ```
 
-对于access.log的级别设置，可以如下：
+关于access.log的日志级别，可以如下：
 
 ```xml
 <logger name="com.cowave.commons.framework.access.AccessLogger" level="warn"/>
@@ -63,7 +63,7 @@ warn    只打印非200响应(附带请求信息)
 
 AccessFilter 默认会在响应Header中设置一个`X-Request-ID`，方便根据响应排查日志（access.log）
 
-其它支持的一些响应头设置，比如防XSS攻击的CSP白名单，以及跨域限制，对应如下默认配置：
+其它还支持一些响应头设置，比如防XSS攻击的CSP白名单，以及跨域限制，对应如下默认配置：
 
 ```yaml
 spring:
@@ -89,7 +89,7 @@ spring:
 }
 ```
 
-分页请求的响应（关于分页参数的约定：页码可以使用`page`、`pageIndex`、`pageNum`，条目数使用`pageSize`）
+分页响应（关于分页请求的参数约定：页码可以使用`page`、`pageIndex`、`pageNum`，条目数使用`pageSize`）
 
 ```text
 {
@@ -103,31 +103,30 @@ spring:
 }
 ```
 
-为了方便，提供了对应的静态构造器：
+为了方便，定义了对应的静态构造器：
 
 ```text
-Response.code(HttpCode code);             // status=200, code=#{code.code}, msg=#{code.msg}, data=null   
-Response.data(HttpCode code, V data);     // status=200, code=#{code.code}, msg=#{code.msg}, data=#{data}
-Response.msg(HttpCode code, String msg);  // status=200, code=#{code.code}, msg=#{msg}, data=null
-Response.success();                       // status=200, code=200, msg="success", data=null
-Response.success(V data);                 // status=200, code=200, msg="success", data=#{data}
-Response.success(V data, String msg);     // status=200, code=200, msg=#{msg}, data=#{data}
-Response.error();                         // status=200, code=500, msg="Internal Server Error", data=null
-Response.error(String msg);               // status=200, code=500, msg=#{msg}, data=null
-Response.page(List<E> list);              // status=200, code=200, msg="success", data=#{page}
-Response.page(mybatisplus..Page<E> page); // status=200, code=200, msg="success", data=#{page}
+Response.code(ResponseCode responseCode);             // status=200, code=#{responseCode.code}, msg=#{responseCode.msg}, data=null   
+Response.data(ResponseCode responseCode);             // status=200, code=#{responseCode.code}, msg=#{responseCode.msg}, data=#{data}
+Response.msg(ResponseCode responseCode, String msg);  // status=200, code=#{responseCode.code}, msg=#{msg}, data=null
+Response.success();                                   // status=200, code=200, msg="success", data=null
+Response.success(V data);                             // status=200, code=200, msg="success", data=#{data}
+Response.success(V data, String msg);                 // status=200, code=200, msg=#{msg}, data=#{data}
+Response.error();                                     // status=200, code=500, msg="Internal Server Error", data=null
+Response.error(String msg);                           // status=200, code=500, msg=#{msg}, data=null
+Response.page(List<E> list);                          // status=200, code=200, msg="success", data=#{page}
+Response.page(mybatisplus..Page<E> page);             // status=200, code=200, msg="success", data=#{page}
 ```
-
 
 - 响应码设置：
 
-可以看到，Response的HttpStatus永远固定为【200】，但如果使用HttpResponse，则可以自己指定
+可以看到，上面Response的Http状态永远固定为：200，但如果使用HttpResponse，则可以自己指定
 
 ```text
-HttpResponse.code(HttpCode httpCode);         // status=#{HttpCode.status}, body=#{HttpCode.msg}
-HttpResponse.body(HttpCode httpCode, V data); // status=#{HttpCode.status}, body=#{data}
-HttpResponse.success();                       // status=200, body=null
-HttpResponse.success(V data);                 // status=200, body=#{data}
+HttpResponse.code(ResponseCode responseCode);         // status=#{responseCode.status}, body=#{responseCode.msg}
+HttpResponse.body(ResponseCode responseCode, V data); // status=#{responseCode.status}, body=#{data}
+HttpResponse.success();                               // status=200, body=null
+HttpResponse.success(V data);                         // status=200, body=#{data}
 ```
 
 ## 1.4. 异常处理 AccessAdvice
