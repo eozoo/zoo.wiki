@@ -314,9 +314,9 @@ HttpAsserts.notNull(userAccount, 400, "400", "{user.notnull.account}", args);
 </dependency>
 ```
 
-### 1.6.1 默认鉴权
+### 1.6.1. 默认鉴权
 
-默认会创建一个对所有request进行鉴权SecurityFilterChain实例（可以自行声明实例进行覆盖）
+framework中默认创建了一个SecurityFilterChain实例（可以自行声明实例进行覆盖），会对所有request进行鉴权
 
 ```java
 @ConditionalOnClass(SecurityFilterChain.class)
@@ -337,7 +337,7 @@ public class DefaultSecurityConfiguration {
 
 ### 1.6.2 AuthenticationFilter
 
-关于Token的鉴权认证，我们也定义了一个TokenAuthenticationFilter，如果服务要接入鉴权，可以如下声明
+关于Token的鉴权认证，framework也定义了一个TokenAuthenticationFilter，如果有鉴权服务，可以按如下方式接入
 
 ```java
 @EnableGlobalMethodSecurity(prePostEnabled = true, securedEnabled = true)
@@ -362,7 +362,7 @@ public class SecurityConfiguration {
 }
 ```
 
-- 需要额外声明依赖
+- 需要声明依赖
 
 ```xml
 <dependency>
@@ -386,7 +386,7 @@ spring:
         - /actuator/**
 ```
 
-关于Token鉴权的流程：
+- 关于Token鉴权的流程：
 
 ![](https://github.com/cowave5/public/blob/master/img/token.jpg)
 
