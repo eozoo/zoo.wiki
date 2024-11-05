@@ -305,7 +305,7 @@ HttpAsserts.notNull(userAccount, 400, "400", "{user.notnull.account}", args);
 
 ## 1.6. 请求鉴权 Authorization
 
-鉴权是基于spring-security实现，依赖需要自己声明：
+鉴权是基于spring-security实现，需要声明依赖：
 
 ```xml
 <dependency>
@@ -317,6 +317,29 @@ HttpAsserts.notNull(userAccount, 400, "400", "{user.notnull.account}", args);
     <artifactId>jjwt</artifactId>
 </dependency>
 ```
+
+### 1.6.1 默认鉴权
+
+默认会创建一个对所有request进行鉴权SecurityFilterChain实例（可以自行声明实例进行覆盖）
+
+```java
+@ConditionalOnClass(SecurityFilterChain.class)
+@EnableWebSecurity
+@Configuration
+public class DefaultSecurityConfiguration {
+
+    @ConditionalOnMissingBean(value = {SecurityFilterChain.class, WebSecurityConfigurerAdapter.class})
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
+        return httpSecurity.csrf().disable()
+                .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS).and()
+                .authorizeRequests().anyRequest().authenticated().and()
+                .formLogin().disable().logout().permitAll().and().build();
+    }
+}
+```
+
+### 1.6.2 TokenAuthenticationFilter
 
 - 默认配置
 
