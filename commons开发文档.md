@@ -51,7 +51,7 @@ info    打印请求和响应
 warn    只打印非200响应(附带请求信息)
 ```
 
-关于access.log的日志级别，可以如下：
+关于access.log的日志级别，可以如下设置：
 
 ```xml
 <logger name="com.cowave.commons.framework.access.AccessLogger" level="warn"/>
@@ -120,7 +120,7 @@ Response.page(mybatisplus..Page<E> page);             // status=200, code=200, m
 
 - 响应码设置：
 
-可以看到，上面Response的Http状态永远固定为：200，但如果使用HttpResponse，则可以自己指定
+可以看到，上面Response的Http状态永远固定为[200]，但如果使用HttpResponse，则可以自己指定
 
 ```text
 HttpResponse.code(ResponseCode responseCode);         // status=#{responseCode.status}, body=#{responseCode.msg}
@@ -156,17 +156,17 @@ HttpHintException                        ##【指定】异常msg（不打印异�
 
 - 响应吗设置
 
-对于请求异常，返回的Http状态默认是由对应异常中的status定义，不过在Java开发中，很多习惯将Http状态固定为【200】，然后通过错误码code区分，这种场景可以修改如下配置：
+对于请求异常，响应的Http状态默认根据异常确定，不过在Java开发中，很多习惯将Http状态固定为[200]，然后通过错误码code区分，这种情况可以修改如下配置：
 
 ```yaml
 spring:
   access:
-    always-success: false  ## 改成true，httpStatus永远返回200
+    always-success: false  ## 改成true，Http响应的状态永远200
 ```
 
 - 自定义异常提示
 
-如果希望自定义异常提示，请使用AssertsException或HttpException（其它异常的提示会被强制转化）
+如果希望自定义异常提示，请使用`AssertsException`或`HttpException`（其它异常的提示会被转化）
 
 ```java
 public class AssertsException extends RuntimeException {
@@ -181,7 +181,7 @@ public class AssertsException extends RuntimeException {
 }
 ```
 
-AssertsException的HttpStatus和错误码code固定为【597】，如果使用HttpException，则可以自己指定
+`AssertsException`的Http状态和错误码code固定为[597]，如果希望自己指定，可以使用`HttpException`
 
 ```java
 public class HttpException extends RuntimeException {
@@ -194,7 +194,7 @@ public class HttpException extends RuntimeException {
 }
 ```
 
-为了方便使用，也提供了对应的断言类`Asserts` 和 `HttpAsserts`
+为了使用方便，framework中也提供了对应的断言类`Asserts` 和 `HttpAsserts`
 
 ```java
 public class Asserts {
@@ -237,10 +237,10 @@ public interface AccessExceptionHandler {
 
 - 国际化资源
 
-在《工程构建》中已有描述，一般资源文件配置为：`META-INF/i18n/messages`
+在《工程构建》中已有描述，一般资源文件约定如下配置：
 
 ```yaml
-## framework中定义了一个国际化资源文件：META-INF/i18n/messages-frame，不要重名就行
+## framework中已经定义了一个国际化资源文件：META-INF/i18n/messages-frame，注意不要重名
 spring:
   messages:
     basename: META-INF/i18n/messages
@@ -265,20 +265,23 @@ public class Messages {
 
 - 异常提示国际化
 
-对于Validation注解声明的校验，可以按照spring的默认约定，使用`{}`进行标识就会进行国际化翻译，比如：
+对于Validation注解声明的校验，可以按照spring的约定，使用`{}`进行标识就会进行国际化翻译，比如：
 
 ```java
 @NotBlank(message = "{user.notnull.account}")
 private String userAccount;
 ```
 
-但是Validation注解的message无法传递参数，参照它的形式，在AssertsException和HttpException中，我们也通过`{}`来表示提示信息是否需要国际化翻译，并支持传递占位符参数，比如：
+参照上面的处理，在`AssertsException`和`HttpException`中也通过`{}`来表示提示信息是否需要国际化翻译，并支持了传递占位符参数，比如：
 
 ```java
 throw new AssertsException("{user.notnull.account}", args);
 throw new HttpException(400, "400", "{user.notnull.account}", args);
- 
-或者
+```
+
+或者通过断言判断，可以更简洁一点
+
+```java
 Asserts.notNull(userAccount, "{user.notnull.account}", args);
 HttpAsserts.notNull(userAccount, 400, "400", "{user.notnull.account}", args);
 ```
