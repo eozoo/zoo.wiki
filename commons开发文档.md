@@ -325,7 +325,7 @@ public class DefaultSecurityConfiguration {
 }
 ```
 
-- 对应的用户信息可以如下配置（如果没有配置，会设置一个默认用户：cowave/Cowave@123）：
+关于用户信息可以如下配置（如果没有配置，会设置一个默认用户：cowave/Cowave@123）：
 
 ```yaml
 spring:
@@ -621,7 +621,9 @@ public Response<Void> post(@RequestBody Oplog oplog) {
 
 ## 2.1. 依赖声明
 
-对于spring应用如果需要进行数据库操作，那么需要引入对应的数据库驱动，以及spring-jdbc依赖，：
+- spring-jdbc
+
+对于spring应用如果进行数据库操作，至少需要引入spring-jdbc依赖，以及对应的数据库驱动：
 
 ```xml
 <dependency>
@@ -632,7 +634,7 @@ public Response<Void> post(@RequestBody Oplog oplog) {
 
 - mybatis
 
-不过一般我们都是基于mybatis进行操作的，所以只需要引入mybatis，就间接引入了jdbc依赖
+不过一般不会直接引用spring-jdbc，而是会引用一些持久化框架，比如mybatis，也就间接引入了jdbc依赖
 
 ```xml
 <dependency>
@@ -643,7 +645,7 @@ public Response<Void> post(@RequestBody Oplog oplog) {
 
 - pageHelper
 
-也可以引入pageHelper，其对mybatis分页操作进行了简化，只要检测到分页参数，就会自动进行分页查询
+或者更进一步，直接引入pageHelper，其简化了mybatis的分页操作
 
 ```xml
 <dependency>
@@ -652,7 +654,7 @@ public Response<Void> post(@RequestBody Oplog oplog) {
 </dependency>
 ```
 
-这样在Controller中进行分页查询时，可以如下：
+framework中会检测分页条件，如果传了分页参数默认会进行分页处理，对应在Controller中可以简单如下：
 
 ```java
 @PostMapping("/list")
@@ -663,7 +665,7 @@ public Response<Response.Page<SysUser>> list(@RequestBody SysUser sysUser) {
 
 - mybatis-plus
 
-如果引入mybatis-plus，可以进一步简化sql操作，对于其分页操作，也可以通过Response.page构造响应
+引入mybatis-plus，可以进一步简化sql操作，对于其分页操作，也可以通过Response.page构造响应
 
 ```xml
 <dependency>
@@ -676,7 +678,7 @@ public Response<Response.Page<SysUser>> list(@RequestBody SysUser sysUser) {
 
 > mybatis-plus中提供了一个处理多数据源问题的依赖，可以参考：https://baomidou.com/guides/dynamic-datasource
 
-以下是framework中的实现，不用额外引入依赖，对于配置按如下约定（要求有且仅有一个primary数据源）：
+以下是framework中的实现，不用额外引入依赖，关于配置按如下约定（要求有且仅有一个primary数据源）：
 
 ```yaml
 spring:
@@ -694,7 +696,7 @@ spring:
         password: 12345678
 ```
 
-默认都是对primary数据源进行操作，如果想对指定的数据源进行操作，可以如下方式指定（但是没有支持跨数据源的事务）：
+默认都是对primary数据源进行操作，如果想对指定的数据源进行操作，可以如下方式指定（没有支持跨数据源的事务）：
 
 ```java
 @DataSource("db_xx2")
@@ -716,7 +718,7 @@ public SysConfig selectConfigById(Long configId){
 
 > 可能出于一些原因，同一个业务的sql操作要支持不同厂商的数据库
 
-如果纯使用mybatis-plus无sql进行操作，那么可以不用考虑数据库适配的问题；但是如果要自行编写sql，或者只使用mybatis的话，那么可以借助mybatis提供的databaseIdProvider，参考文档：https://www.mybatis.cn/archives/872.html
+如果纯使用mybatis-plus无sql进行操作，那么可以不用考虑数据库适配的问题；如果要自行编写sql，或者只使用mybatis的话，那么可以借助mybatis提供的databaseIdProvider，参考文档：https://www.mybatis.cn/archives/872.html
 
 ```xml
 <update id="updateTransponderUsage" databaseId="mysql">
