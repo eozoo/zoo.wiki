@@ -157,7 +157,7 @@ HttpHintException                        ##【指定】异常msg（不打印异�
 
 - 响应吗设置
 
-对应异常场景，默认返回的Http状态码是由对应`HttpCode`定义的，不过在Java开发中，很多时候都习惯将HttpStatus固定为【200】，然后通过错误码code来区分，这种情况可以修改如下默认配置：
+对于请求异常，返回的Http状态默认是由对应异常中的status定义，不过在Java开发中，很多习惯将Http状态固定为【200】，然后通过错误码code区分，这种场景可以修改如下配置：
 
 ```yaml
 spring:
@@ -167,7 +167,7 @@ spring:
 
 - 自定义异常提示
 
-如果希望自定义异常提示，建议使用AssertsException或HttpException
+如果希望自定义异常提示，请使用AssertsException或HttpException（其它异常的提示会被强制转化）
 
 ```java
 public class AssertsException extends RuntimeException {
@@ -176,14 +176,13 @@ public class AssertsException extends RuntimeException {
         super(Messages.translateIfNeed(message, args));
     }
 
-    // 异常放在前面，避免方法签名混淆
     public AssertsException(Throwable cause, String message, Object... args) { 
         super(Messages.translateIfNeed(message, args), cause);
     }
 }
 ```
 
-类似的，AssertsException的HttpStatus和错误码code都固定为【597】，使用HttpException则可以具体指定
+AssertsException的HttpStatus和错误码code固定为【597】，如果使用HttpException，则可以自己指定
 
 ```java
 public class HttpException extends RuntimeException {
@@ -191,31 +190,8 @@ public class HttpException extends RuntimeException {
     private final int status;
 
     private final String code;
-
-    public HttpException(HttpCode httpCode) {
-        super(httpCode.getMsg());
-        this.code = httpCode.getCode();
-        this.status = httpCode.getStatus();
-    }
-
-    public HttpException(HttpCode httpCode, String message, Object... args) {
-        super(Messages.translateIfNeed(message, args));
-        this.code = httpCode.getCode();
-        this.status = httpCode.getStatus();
-    }
-
-    public HttpException(int status, String code, String message, Object... args) {
-        super(Messages.translateIfNeed(message, args));
-        this.code = code;
-        this.status = status;
-    }
-
-    // 异常放在前面，避免方法签名混淆
-    public HttpException(Throwable cause, int status, String code, String message, Object... args) {
-        super(Messages.translateIfNeed(message, args), cause);
-        this.code = code;
-        this.status = status;
-    }
+    
+    // ... ...
 }
 ```
 
@@ -230,7 +206,7 @@ public class Asserts {
         }
     }
   
-  ...
+    ...
 }
 
 public class HttpAsserts {
@@ -247,7 +223,7 @@ public class HttpAsserts {
 
 - 定义异常处理
 
-如果需要根据异常做一些处理，比如生成告警之类，可以声明一个AccessExceptionHandler实例
+如果需要对请求拦截的异常做进一步处理，比如生成告警之类，可以自己实现一个AccessExceptionHandler实例
 
 ```java
 public interface AccessExceptionHandler {
