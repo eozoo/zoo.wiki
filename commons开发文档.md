@@ -776,13 +776,7 @@ spring:
 
 ### 2.5.1. Dtm
 
-> 官方文档：https://dtm.pub/guide/start.html
-
-Dtm是Go语言实现的一款分布式事务管理器，在一些与其它异构语言程序对接的事务场景中可以使用，参照它的文档，我们实现了一个简单的Java客户端
-
-- 添加依赖
-
-使用说明：https://github.com/cowave5/dtm/wiki/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E
+- 声明依赖
 
 ```xml
 <dependency>
@@ -791,13 +785,15 @@ Dtm是Go语言实现的一款分布式事务管理器，在一些与其它异构
 </dependency>
 ```
 
+dtm-client使用说明：https://github.com/cowave5/dtm/wiki/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E
+
+> 官方文档：https://dtm.pub/guide/start.html
+
+Dtm是Go语言实现的一款分布式事务管理器，在一些与其它异构语言程序对接的事务场景中可以使用，dtm-client是参照文档实现的一个简单Java客户端
+
 ### 2.5.2. Seata
 
-> 官方文档：https://seata.apache.org/zh-cn/docs/user/quickstart/
-
-seata是Java中提供的一款分布式事务解决方案，framework中并没有做什么工作，只是在rest请求接收和发送的过程中，在Header中传递一下事务id
-
-- 添加依赖
+- 声明依赖
 
 ```xml
 <dependency>
@@ -806,9 +802,13 @@ seata是Java中提供的一款分布式事务解决方案，framework中并没�
 </dependency>
 ```
 
+> 官方文档：https://seata.apache.org/zh-cn/docs/user/quickstart/
+
+seata是Java中提供的一款分布式事务解决方案，framework中并没有做什么工作，只是在rest请求接收和发送的过程中，在Header中传递一下事务id
+
 # 3. Redis操作
 
-需要声明依赖：
+- 声明依赖：
 
 ```xml
 <dependency>
@@ -819,7 +819,7 @@ seata是Java中提供的一款分布式事务解决方案，framework中并没�
 
 - 配置
 
-按照spring默认配置，如果需要连接两套Redis环境，另外约定了一组common配置（如需更多环境，可以参照common进行实现）：
+按照spring默认配置，如果需要连接两套Redis环境，另外约定了一组common配置（如果有更多环境，可以参照common进行实现）：
 
 ```yaml
 spring:
@@ -835,7 +835,7 @@ common:
     database: 2
 ```
 
-使用时默认注入的是spring配置的环境，如果要使用common环境，注入时需要指定beanName，比如：
+使用时默认注入的是spring配置的环境，如果要操作common环境，注入时需要指定beanName，比如：
 
 ```java
 private final RedisTemplate<Object, Object> redisTemplate;
@@ -863,7 +863,7 @@ private StringRedisTemplate commonStringRedisTemplate;
 
 - RedisHelper操作
 
-为了方便使用，将一些常用的操作收集在了RedisHelper中（如果不能满足需要，可以使用默认的的RedisTemplate），主要是设置了一下序列化
+为了方便操作Redis，framework在RedisHelper中收集了一些常用的操作（如果不能满足需求，也可以使用默认的的RedisTemplate），主要是设置了一下序列化，说明如下
 
 ```tex
 RedisTemplate<Object, Object> 和 RedisHelper 
@@ -877,7 +877,7 @@ StringRedisTemplate 和 StringRedisHelper
 
 spring缓存框架默认使用的caffeine，这里只是加了一层Redis作为二级缓存
 
-- 依赖
+- 声明依赖
 
 ```xml
 <dependency>
@@ -943,12 +943,12 @@ public void evictCache(int id) {
 
 ```java
 public interface Dict {
-    Integer getDictOrder(); // 字典排序
-    String getGroupCode();  // 字典分组
-    String getTypeCode();   // 字典类型
-    String getDictCode();   // 字典码
-    String getDictLabel();  // 字典名称
-    Object getDictValue();  // 字典值
+    Integer getDictOrder();              // 字典排序
+    String getGroupCode();               // 字典分组
+    String getTypeCode();                // 字典类型
+    String getDictCode();                // 字典码
+    String getDictLabel();               // 字典名称
+    Object getDictValue();               // 字典值
     void setDictValue(Object dictValue); // 设置字典值
     String getValueParser();             // 值转换器
     String getValueParam();              // 值转换器参数
@@ -958,21 +958,21 @@ public interface Dict {
 - 缓存操作 DictHelper
 
 ```java    
-public void clear();          // 清空字典
-public void put(Dict dict); // 存入字典缓存
+public void clear();                                        // 清空字典
+public void put(Dict dict);                                 // 存入字典缓存
 public <T extends Dict> List<T> getGroup(String groupCode); // 获取某个分组字典
 public <T extends Dict> List<T> getType(String typeCode);   // 获取某个类型字典
-public <T extends Dict> T getDict(String dictCode); // 获取字典
-public String getDictLabel(String dictCode);        // 获取字典Label
-public <T> T getDictValue(String dictCode);         // 获取字典值
-public void removeDict(String dictCode);  // 删除字典
-public void removeType(String typeCode);  // 删除类型
-public void removeGroup(String groupCode); // 删除分组
+public <T extends Dict> T getDict(String dictCode);         // 获取字典
+public String getDictLabel(String dictCode);                // 获取字典Label
+public <T> T getDictValue(String dictCode);                 // 获取字典值
+public void removeDict(String dictCode);                    // 删除字典
+public void removeType(String typeCode);                    // 删除类型
+public void removeGroup(String groupCode);                  // 删除分组
 ```
 
 ## 3.3. 分布式锁 Redisson
 
-- 依赖：
+- 声明依赖：
 
 ```xml
 <dependency>
@@ -1030,7 +1030,7 @@ public @interface RedissonLock {
 
 # 4. Kafka操作
 
-需要声明依赖：
+- 声明依赖：
 
 ```xml
 <dependency>
@@ -1097,7 +1097,7 @@ public void download(HttpServletResponse resp, String filename, String filePath)
 
 ## 5.2. minio操作 MinioHelper
 
-需要声明依赖：
+- 声明依赖：
 
 ```xml
 <dependency>
@@ -1191,9 +1191,7 @@ public class DemoExecutor {
 }
 ```
 
-- dynamic-tp
-
-如果引入了三方库dynamic-tp依赖，可以通过配置进行创建管理，具体配置参考相关文档，也提供了一个静态创建工厂DynamicExecutors
+也可以引入一些三方依赖，比如dynamic-tp，可以通过配置进行创建管理，具体配置参考相关文档，对应提供了一个静态创建工厂DynamicExecutors
 
 ```yaml
 spring:
@@ -1226,13 +1224,13 @@ spring:
 
 ## 9.1. spring-scheduled
 
-spring默认提供的定时Api，比较常用，这里不用多赘述；
+spring默认提供的定时Api，比较常用，这里不多赘述；
 
 ## 9.2. spring-fom
 
 spring-fom是自定义的一个轻量任务管理，相对spring-scheduled做了一些应用场景的扩展，具体使用文档见：https://github.com/cowave5/spring-fom/wiki
 
-需要声明一下依赖（关于自动配置在framework中已经写好了）
+需要声明一下依赖（关于自动配置在framework中已经设置好了）
 
 ```xml
 <dependency>
@@ -1245,7 +1243,13 @@ spring-fom是自定义的一个轻量任务管理，相对spring-scheduled做了
 
 ## 10.1. restTemplate
 
-restTemplate也是spring默认提供的Api，framework已设置了ClientHttpRequestInterceptor，用来传递请求Header，包括：
+restTemplate也是spring默认提供的Api，framework中默认声明了两个实例：
+
+```xml
+
+```
+
+，用来传递请求Header，包括：
 
 ```text
 X-Request-ID    请求id
