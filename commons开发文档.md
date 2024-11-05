@@ -326,7 +326,7 @@ spring:
     token:
       header: Authorization
       salt: admin@cowave.com  ## 认证秘钥（资源服务与鉴权服务约定相同的密钥）
-      conflict: false         ## 检测登录冲突（刷新Token时如果检测到refreshToken变化了是否失败)
+      conflict: false         ## 登录冲突（是否允许同一个账号在不同地方登录)
       accessExpire: 3600      ## accessToken超时
       refreshExpire: 6400     ## refreshToken超时
       ignoreUrls:
@@ -336,6 +336,9 @@ spring:
 关于Token鉴权的流程：
 
 ![](https://github.com/cowave5/public/blob/master/img/token.jpg)
+
+> 关于conflict=true的处理    
+> 如果资源服务设置conflict=true，那么除了验证accessToken是否过期之外，还会验证客户端信息，比如设备表示、ip或区域信息（鉴权服务创建accessToken时会写入这些信息）
 
 - Api
 
