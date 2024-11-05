@@ -109,11 +109,11 @@ spring:
 Response.code(HttpCode code);             // status=200, code=#{code.code}, msg=#{code.msg}, data=null   
 Response.data(HttpCode code, V data);     // status=200, code=#{code.code}, msg=#{code.msg}, data=#{data}
 Response.msg(HttpCode code, String msg);  // status=200, code=#{code.code}, msg=#{msg}, data=null
-Response.success();                   // status=200, code=200, msg="success", data=null
-Response.success(V data);             // status=200, code=200, msg="success", data=#{data}
-Response.success(V data, String msg); // status=200, code=200, msg=#{msg}, data=#{data}
-Response.error();                 // status=200, code=500, msg="Internal Server Error", data=null
-Response.error(String msg);       // status=200, code=500, msg=#{msg}, data=null
+Response.success();                       // status=200, code=200, msg="success", data=null
+Response.success(V data);                 // status=200, code=200, msg="success", data=#{data}
+Response.success(V data, String msg);     // status=200, code=200, msg=#{msg}, data=#{data}
+Response.error();                         // status=200, code=500, msg="Internal Server Error", data=null
+Response.error(String msg);               // status=200, code=500, msg=#{msg}, data=null
 Response.page(List<E> list);              // status=200, code=200, msg="success", data=#{page}
 Response.page(mybatisplus..Page<E> page); // status=200, code=200, msg="success", data=#{page}
 ```
@@ -121,13 +121,13 @@ Response.page(mybatisplus..Page<E> page); // status=200, code=200, msg="success"
 
 - 响应码设置：
 
-可以看到，Response的HttpStatus和错误码code都固定为【200】，使用HttpResponse则可以具体指定
+可以看到，Response的HttpStatus永远固定为【200】，但如果使用HttpResponse，则可以自己指定
 
 ```text
 HttpResponse.code(HttpCode httpCode);         // status=#{HttpCode.status}, body=#{HttpCode.msg}
 HttpResponse.body(HttpCode httpCode, V data); // status=#{HttpCode.status}, body=#{data}
-HttpResponse.success();       // status=200, body=null
-HttpResponse.success(V data); // status=200, body=#{data}
+HttpResponse.success();                       // status=200, body=null
+HttpResponse.success(V data);                 // status=200, body=#{data}
 ```
 
 ## 1.4. 异常处理 AccessAdvice
