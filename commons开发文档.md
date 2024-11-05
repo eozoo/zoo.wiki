@@ -628,7 +628,7 @@ public Response<Response.Page<SysUser>> list(@RequestBody SysUser sysUser) {
 
 ## 2.2. 多数据源
 
-> mybatis-plus本身也提供了多数据源的问题处理，参考：https://baomidou.com/guides/dynamic-datasource
+> mybatis-plus中提供一个处理多数据源问题的依赖，可以参考：https://baomidou.com/guides/dynamic-datasource
 
 以下是framework中的实现，不用额外引入依赖，对于配置按如下约定（要求有且仅有一个primary数据源）：
 
@@ -668,7 +668,9 @@ public SysConfig selectConfigById(Long configId){
 
 ## 2.3. 数据库方言
 
-可能存在这样的场景：同一个应用需要兼容不同数据库的sql，那么可以使用mybatis提供的databaseId来标记区分，
+> 可能出于一些原因，同一个业务的sql操作要支持不同厂商的数据库，如果纯使用mybatis-plus无sql进行操作，那么可以不用考虑数据库适配的问题；
+
+> 如果要自行编写sql，或者只使用mybatis的话，可以借助mybatis提供的databaseIdProvider，参考文档：https://www.mybatis.cn/archives/872.html
 
 ```xml
 <update id="updateTransponderUsage" databaseId="mysql">
@@ -680,7 +682,7 @@ public SysConfig selectConfigById(Long configId){
 </update>
 ```
 
-提供了DatabaseIdProvider实现，约定了对以下4种系列的数据库支持
+framework中约定了以下4种数据库databaseId名称，至于信息来源是从对应驱动的连接中获取
 
 ```java
 // DB_PRODUCT.put("OSCAR", "oscar");
