@@ -791,7 +791,20 @@ Dtm是Go语言实现的一款分布式事务管理器，在一些与其它异构
 </dependency>
 ```
 
-### 2.5.2 Seata
+### 2.5.2. Seata
+
+> 官方文档：https://seata.apache.org/zh-cn/docs/user/quickstart/
+
+seata是Java中提供的一款分布式事务解决方案，framework中并没有做什么工作，只是在rest请求接收和发送的过程中，在Header中传递一下事务id
+
+- 添加依赖
+
+```xml
+<dependency>
+    <groupId>org.apache.seata</groupId>
+    <artifactId>seata-spring-boot-starter</artifactId>
+</dependency>
+```
 
 # 3. Redis操作
 
