@@ -51,11 +51,17 @@ info    打印请求和响应
 warn    只打印非200响应(附带请求信息)
 ```
 
+对于access.log的级别设置，可以如下：
+
+```xml
+<logger name="com.cowave.commons.framework.access.AccessLogger" level="warn"/>
+```
+
 ## 1.3. 请求响应 Response
 
 - 响应头
 
-对于在`AccessFilter`中拦截到的请求，都会在响应Header中设置`X-Request-ID`，方便根据响应排查日志（access.log）
+AccessFilter 默认会在响应Header中设置一个`X-Request-ID`，方便根据响应排查日志（access.log）
 
 其它支持的一些响应头设置，比如防XSS攻击的CSP白名单，以及跨域限制，对应如下默认配置：
 
@@ -69,7 +75,6 @@ spring:
       allow-headers: "*"
       allow-credentials: true
 ```
-
 
 - 响应结构
 
