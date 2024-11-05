@@ -338,7 +338,8 @@ spring:
 ![](https://github.com/cowave5/public/blob/master/img/token.jpg)
 
 > 关于conflict=true的处理    
-> 如果资源服务设置conflict=true，那么除了验证accessToken是否过期之外，还会验证客户端信息，比如设备表示、ip或区域信息（鉴权服务创建accessToken时会写入这些信息）
+> 如果资源服务设置conflict=true，那么除了验证accessToken是否过期之外，还会验证客户端信息，比如设备表示、ip或区域信息（鉴权服务创建accessToken时会写入这些信息），不一致会返回498，要求刷新accessToken    
+> 如果鉴权服务设置conflict=true，那么在刷新refreshToken时会比较id（鉴权服务创建refreshToken会填入一个随机id)，如果刷新时发现客户端与服务端中refreshToken的id不一致，那么此时的客户端与当时申请refreshToken的客户端不一致，鉴权服务会拒绝；
 
 - Api
 
