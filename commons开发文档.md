@@ -776,6 +776,21 @@ spring:
 
 ### 2.5.1. Dtm
 
+> 官方文档：https://dtm.pub/guide/start.html
+
+Dtm是Go语言实现的一款分布式事务管理器，在一些与其它异构语言程序对接的事务场景中可以使用，参照它的文档，我们实现了一个简单的Java客户端
+
+- 添加依赖
+
+使用说明：https://github.com/cowave5/dtm/wiki/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E
+
+```xml
+<dependency>
+    <groupId>com.cowave.commons</groupId>
+    <artifactId>dtm-client</artifactId>
+</dependency>
+```
+
 ### 2.5.2 Seata
 
 # 3. Redis操作
