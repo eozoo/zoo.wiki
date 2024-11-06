@@ -299,7 +299,7 @@ HttpAsserts.notNull(userAccount, 400, "400", "{user.notnull.account}", args);
 
 ### 1.6.1. 默认鉴权
 
-framework中默认创建了一个SecurityFilterChain实例（可以自己声明实例进行覆盖），会对所有request进行鉴权
+framework中默认创建了一个SecurityFilterChain实例（可以自己声明实例进行覆盖），默认只对/actuator下请求进行认证
 
 ```java
 @ConditionalOnMissingBean(value = {SecurityFilterChain.class, WebSecurityConfigurerAdapter.class})
