@@ -299,7 +299,7 @@ HttpAsserts.notNull(userAccount, 400, "400", "{user.notnull.account}", args);
 
 ### 1.6.1. 默认鉴权
 
-framework中默认创建了一个SecurityFilterChain实例（可以自己声明实例进行覆盖），默认只对/actuator下请求进行认证
+framework中默认定义了一个SecurityFilterChain实例（也可以自己声明实例进行覆盖）
 
 ```java
 @ConditionalOnMissingBean(value = {SecurityFilterChain.class, WebSecurityConfigurerAdapter.class})
@@ -313,22 +313,25 @@ public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws
     httpSecurity.csrf().disable();
     // username:password Base64编码
     httpSecurity.httpBasic();
-    // 默认只有/actuator下的访问需要认证
-    httpSecurity.authorizeRequests().antMatchers("/actuator/**").authenticated().anyRequest().permitAll();
+    // 需要认证的Url
+    httpSecurity.authorizeRequests()
+            .antMatchers(accessProperties.getSecurityUrls()).authenticated().anyRequest().permitAll();
     return httpSecurity.build();
 }
 ```
 
-关于用户信息可以如下配置（如果没有配置，会设置一个默认用户：cowave/Cowave@123）：
+- 对应的默认配置（只对 /actuator下的请求进行认证，用户：cowave/Cowave@123）
 
 ```yaml
 spring:
   access:
-    users:
-      - username: shanhuiming
-        password: 12345678
+    security-users:
+      - username: cowave
+        password: Cowave@123
         roles:
-          - sysadmin
+          - sysAdmin
+    security-urls:
+      - /actuator/**
 ```
 
 ### 1.6.2 AuthenticationFilter
