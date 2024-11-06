@@ -86,11 +86,11 @@
 
 ## 2. 打包构建(jar/tar/deb/docker)
 
-> tar/deb/docker的打包仅在unix环境下有效，并且依赖bash shell环境
+tar/deb/docker的打包仅在unix环境下有效，并且依赖bash shell环境
 
 针对springboot应用，在`commons-parent`中定义了四种打包方式：
 
-- jar包
+### 2.1. jar
 
 ```text
 maven clean install -Dbuild=jar
@@ -98,7 +98,7 @@ maven clean install -Dbuild=jar
 
 springboot默认的打包方式，整个打成一个jar包，使用命令行自行启动；
 
-- tar包
+### 2.2. tar
 
 ```text
 maven clean install -Dbuild=tar
@@ -124,7 +124,7 @@ maven clean install -Dbuild=tar
       └─access.log
 ```
 
-- deb包
+### 2.3. deb
 
 ```text
 maven clean install -Dbuild=deb
@@ -133,7 +133,7 @@ maven clean install -Dbuild=deb
 针对ubuntu环境下的裸机安装，内容与tar包一致，只是添加了systemctl管理；      
 类似的，构建行为定义在脚本deb.sh中（执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）
 
-- docker镜像
+### 2.4. docker镜像
 
 ```text
 maven clean install -Dbuild=docker
@@ -142,11 +142,11 @@ maven clean install -Dbuild=docker
 docker镜像的内容也与tar包一致     
 构建行为定义在脚本docker.sh中（执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）
 
-## 3. bin脚本
+## 3. bin目录
 
 bin目录是默认提供的一套脚本（同样的，执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）
 
-- env.properties
+### 3.1. env.properties
 
 环境变量设置（应用启动时读取生效，如果对应环境变量已经存在，则使用已经存在的环境变量值）
 
@@ -182,7 +182,7 @@ app_version=
 
 好处是让开发可以将需要修改的配置项统一提取到env.properties中，让运维工程人员不再需要关心具体的配置文件；
 
-- setenv.sh
+### 3.2. setenv.sh
 
 setenv.sh中定义了一些方法行为，可以修改覆盖来改变安装或启动的行为，比如：
 
@@ -192,7 +192,7 @@ config()方法，可以在启动前做一些操作，比如根据环境变量（
 install_copy()方法，可以修改tar包安装时所拷贝的文件；
 ```
 
-- run.sh
+### 3.3. run.sh
 
 启动脚本run.sh固定不需要修改，提供了一些常用方法：
 
@@ -218,15 +218,15 @@ jvm_option="$jvm_option -Dspring.profiles.active=prod"
 jvm_option="$jvm_option -javaagent:$app_home/lib/$app_name-$app_version.jar"
 ```
 
-- install.sh
+### 3.4. install.sh
 
 tar包的安装脚本，固定不需要修改
 
-## 4. src/main/resources/config
+## 4. config
 
-配置文件的**格式约定：.yml**；     
+**文件格式：** .yml     
 
-配置文件的**目录约定：/resources/config**；     
+**文件路径：** src/main/resources/config**；     
 
 如果启用profile，那么约定以dev和prod两个子目录进行区分，然后在`resources/config/application.yml`中引用，比如：
 
@@ -253,7 +253,9 @@ spring:
       - prod\application-redis.yml
 ```
 
-## 5. src/main/resources/logback-spring.xml
+## 5. logback-spring.xml
+
+src/main/resources/logback-spring.xml
 
 commons-framework中默认对日志进行了配置（也可以自定义logback-spring.xml，进行覆盖）
 
@@ -280,19 +282,25 @@ spring:
 
 参考示例：https://github.com/cowave5/sys/blob/master/sys-admin/src/main/resources/sql/changelog.yml
 
-## 7. src/main/resources/smart-doc.json
+## 7. smart-doc.json
+
+src/main/resources/smart-doc.json
 
 对于Restful接口文档，约定使用smart-doc，基于注释进行生成；
 
 参考示例：https://github.com/cowave5/sys/blob/master/sys-admin/src/main/resources/smart-doc.json
 
-## 8. src/main/resources/META-INF/common.yml
+## 8. common.yml
+
+src/main/resources/META-INF/common.yml
 
 对于一些基本不用修改，但又需要显式配置的配置项，可以放到common.yml中，commons-framework会在应用启动时尝试加载；
 
 目的是让config下的配置文件显得更精简一点；
 
-## 9. src/main/resources/META-INF/i18n
+## 9. i18n
+
+src/main/resources/META-INF/i18n
 
 对于国际化资源文件目录，一般约定如下配置
 
