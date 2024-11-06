@@ -84,7 +84,7 @@
 </dependency>
 ```
 
-## 2. 打包构建(jar/tar/deb/docker)
+## 2. 打包构建
 
 tar/deb/docker的打包仅在unix环境下有效，并且依赖bash shell环境
 
@@ -267,7 +267,9 @@ root.log    ## 根日志，除去access之外的其它日志；
 boot.log    ## 控制台日志（docker启动不会打印）
 ```
 
-## 6. src/main/resources/sql
+## 6. sql
+
+src/main/resources/sql
 
 对于应用数据库的版本管理，约定使用liquibase（启动时检查更新数据库，不需要运维人工干预）
 
