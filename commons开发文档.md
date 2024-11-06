@@ -302,25 +302,20 @@ HttpAsserts.notNull(userAccount, 400, "400", "{user.notnull.account}", args);
 framework中默认创建了一个SecurityFilterChain实例（可以自己声明实例进行覆盖），会对所有request进行鉴权
 
 ```java
-@EnableGlobalMethodSecurity(prePostEnabled = true, securedEnabled = true)
-@RequiredArgsConstructor
-public class SecurityConfiguration {
-
-    private final TokenService tokenService;
-
-    private final AccessProperties accessProperties;
-
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
-        httpSecurity.csrf().disable();
-        httpSecurity.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-        httpSecurity.headers().frameOptions().disable();
-        httpSecurity.authorizeRequests().antMatchers(accessProperties.tokenIgnoreUrls()).permitAll().anyRequest().authenticated();
-
-        TokenAuthenticationFilter tokenAuthenticationFilter = new TokenAuthenticationFilter(tokenService, accessProperties.tokenIgnoreUrls());
-        httpSecurity.addFilterBefore(tokenAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
-        return httpSecurity.build();
-    }
+@ConditionalOnMissingBean(value = {SecurityFilterChain.class, WebSecurityConfigurerAdapter.class})
+@Bean
+public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
+    // 无状态会话
+    httpSecurity.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.ALWAYS);
+    // 取消X-Frame-Options，允许嵌入到<iframe>
+    httpSecurity.headers().frameOptions().disable();
+    // 允许跨域
+    httpSecurity.csrf().disable();
+    // username:password Base64编码
+    httpSecurity.httpBasic();
+    // 默认只有/actuator下的访问需要认证
+    httpSecurity.authorizeRequests().antMatchers("/actuator/**").authenticated().anyRequest().permitAll();
+    return httpSecurity.build();
 }
 ```
 
