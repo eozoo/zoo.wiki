@@ -10,6 +10,59 @@
 
 - Http端点
 
+访问端点`/actuator/info`，可以看到如下信息：
+
+```json
+{
+  "application": {
+    "name": "demo-mvc",
+    "version": "1.0.0",
+    "build": "2024-10-06 20:37:00"
+  },
+  "commit": {
+    "commit-id": "master 60309e4",
+    "commit-msg": "测试",
+    "Author": "shanhm1991@163.com",
+    "Time": "2024-10-05 16:39:40"
+  }
+}
+```
+
+访问端点`/actuator/git`，可以看到的信息会更全一些：
+
+```json
+{
+  "app.name": "demo-mvc",
+  "app.version": "1.0.0",
+  "build.time": "2024-10-06 20:37:00",
+  "git.branch": "master",
+  "git.build.host": "MacBook-Pro.local",
+  "git.build.time": "2024-10-06 20:36:54",
+  "git.build.user.email": "shanhm1991@163.com",
+  "git.build.user.name": "shanhm1991",
+  "git.build.version": "1.0.0",
+  "git.closest.tag.commit.count": "",
+  "git.closest.tag.name": "",
+  "git.commit.author.time": "2024-10-05 16:39:40",
+  "git.commit.committer.time": "2024-10-05 16:39:40",
+  "git.commit.id": "60309e47d6fa47be1dc85735020a3518431ddbba",
+  "git.commit.id.abbrev": "60309e4",
+  "git.commit.id.describe": "60309e4-dirty",
+  "git.commit.id.describe-short": "60309e4-dirty",
+  "git.commit.message.full": "测试",
+  "git.commit.message.short": "测试",
+  "git.commit.time": "2024-10-05 16:39:40",
+  "git.commit.user.email": "shanhm1991@163.com",
+  "git.commit.user.name": "shanhm1991",
+  "git.dirty": "true",
+  "git.local.branch.ahead": "0",
+  "git.local.branch.behind": "0",
+  "git.remote.origin.url": "https://gitlab.cowave.com/java/demo.git",
+  "git.tags": "",
+  "git.total.commit.count": "24"
+}
+```
+
 - 启动日志
 
 - 脚本命令
