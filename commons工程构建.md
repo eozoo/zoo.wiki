@@ -118,10 +118,11 @@ springboot默认的打包方式，整个打成一个jar包（其它的方式默�
 
 ### 2.2. tar
 
+> Java环境设置：env.properties > 用户环境变量 > /etc/profile
+
 ```text
 maven clean install -Dbuild=tar
 ```
-> Java环境设置：env.properties > 用户环境变量 > /etc/profile
 
 Tar包方式比较通用，不依赖于包管理器，所以能适用于绝大多数Linux发行版；
 
@@ -153,10 +154,11 @@ demo-mvc started in 4sec, pid=105340             ## 如果env.properties配置�
 
 ### 2.3. deb
 
+> Java环境设置：env.properties > /etc/profile
+
 ```text
 maven clean install -Dbuild=deb
 ```
-> Java环境设置：env.properties > /etc/profile
 
 适用于Debian系列的发行版，安装时默认注册为系统服务，也考虑了配置文件的安装覆盖问题
 
@@ -170,14 +172,43 @@ reuse the existing config and scripts [y/n](default: y)?       ## 是否复用�
 demo-mvc is starting, see details with "journalctl -u demo-mvc"
 ```
 
-### 2.4. docker镜像
+### 2.4. rpm
+
+> Java环境设置：env.properties > /etc/profile
+
+```text
+maven clean install -Dbuild=rpm
+```
+
+适用于Red Hat系列的发行版，安装时默认注册为系统服务，配置文件默认不覆盖（需要强制覆盖参数 --replacefiles）
+
+```text
+root@Java:~/demo-mvc/target/# rpm -ivh --nodeps demo-mvc-1.0.0-20241108.162658.x86_64.rpm 
+Verifying...                          ################################# [100%]
+Preparing...                          ################################# [100%]
+Updating / installing...
+   1:demo-mvc-1.0.0-20241108.162658   ################################# [100%]
+```
+
+### 2.5. docker镜像
 
 ```text
 maven clean install -Dbuild=docker
 ```
 
-docker镜像的内容也与tar包一致     
-构建行为定义在脚本docker.sh中（执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）
+默认构建镜像使用的Dockfile如下，镜像名称：$app_name:$app_version
+
+```text
+FROM openjdk:17-oracle
+
+WORKDIR ${app_home}
+
+ADD bin ${app_home}/bin/
+ADD classes/config ${app_home}/config/
+ADD "$app_name"-"$app_version".jar ${app_home}/lib/
+
+ENTRYPOINT ["bin/run.sh", "up"]
+```
 
 ## 3. bin目录
 
