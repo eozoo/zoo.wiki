@@ -367,15 +367,13 @@ spring:
 
 ## 8. common.yml
 
-对于一些基本不用修改，但又需要显式配置的配置项，可以放到common.yml中，commons-framework会在应用启动时尝试加载；
+对于一些不用修改，但又需要显式配置的配置项，可以放到common.yml中，commons-framework会在应用启动时尝试加载；
 
 目的是让config下的配置文件可以更简洁一些，约定文件路径：src/main/resources/META-INF/common.yml
 
 ## 9. i18n
 
-src/main/resources/META-INF/i18n
-
-对于国际化资源文件目录，一般约定如下配置
+对于国际化资源文件目录，一般约定如下配置：
 
 ```yaml
 spring:
