@@ -88,7 +88,7 @@
 
 ## 2. 打包构建
 
-> 对于默认的打包操作，在执行mvn compile之后，可以在target下面找到对应脚本，可以拷贝出来进行修改覆盖
+> 对于默认的打包操作，在执行mvn compile之后，可以在target下面找到对应脚本，拷贝出来修改可以定制打包操作
 
 除了2.1打成jar包之外，其它构建方式在部署之后的目录结构都如下所示：
 
@@ -114,7 +114,7 @@
 maven clean install -Dbuild=jar
 ```
 
-springboot默认的打包方式，整个打成一个jar包（其它的方式默认将config打在jar包之外），可以自己通过java -jar xxx.jar进行启动
+springboot默认的打包方式，整个打成一个jar包（其它的方式默认将config打在jar包之外），自己通过java -jar命令启动
 
 ### 2.2. tar
 
@@ -122,7 +122,7 @@ springboot默认的打包方式，整个打成一个jar包（其它的方式默�
 maven clean install -Dbuild=tar
 ```
 
-Tar包方式比较通用，不依赖于包管理器，所以能适用于绝大多数Linux发行版，
+Tar包方式比较通用，不依赖于包管理器，所以能适用于绝大多数Linux发行版，提供install.sh进行安装卸载
 
 
 ### 2.3. deb
