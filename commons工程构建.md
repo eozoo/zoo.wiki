@@ -261,7 +261,7 @@ config(){
 }
 ```
 
-- install_copy
+- install_copy（仅针对Tar包）
 
 ```text
 # 安装时拷贝（工作目录为安装包解压目录，默认已拷贝内容：bin、lib、config）
@@ -273,7 +273,7 @@ install_copy(){
 
 ### 3.3. run.sh
 
-启动脚本run.sh固定不需要修改，提供了一些常用方法：
+启动脚本run.sh默认不需要修改，提供了一些常用方法：
 
 ```text
 ./run.sh version    ## 打印应用版本
@@ -285,7 +285,7 @@ install_copy(){
 ./run.sh up         ## 容器中启动使用
 ```
 
-说明一下默认的启动参数：
+- 说明一下默认的启动参数：
 
 ```text
 jvm_option="$jvm_option -Duser.dir=$app_home -Dspring.config.location=$app_home/config/"
@@ -299,15 +299,15 @@ jvm_option="$jvm_option -javaagent:$app_home/lib/$app_name-$app_version.jar"
 
 ### 3.4. install.sh
 
-tar包的安装脚本，固定不需要修改
+针对Tar包的安装脚本，默认不需要修改，`bash install.sh {install|uninstall|reinstall}`
 
 ## 4. config
 
-**文件格式：** .yml     
+**文件格式约定：** .yml     
 
-**文件路径：** src/main/resources/config**；     
+**文件路径约定：** src/main/resources/config**；     
 
-如果启用profile，那么约定以dev和prod两个子目录进行区分，然后在`resources/config/application.yml`中引用，比如：
+如果启用profile，约定prod作为生产配置，并通过子目录进行区分，然后在`resources/config/application.yml`中引用，示例：
 
 ```text
 ## 避免单个配置文件中的配置过多而显得臃肿，建议使用多个文件来对不同领域的配置进行划分；
@@ -334,16 +334,14 @@ spring:
 
 ## 5. logback-spring.xml
 
-src/main/resources/logback-spring.xml
+**文件格式约定：**src/main/resources/logback-spring.xml
 
-commons-framework中默认对日志进行了配置（也可以自定义logback-spring.xml，进行覆盖）
-
-默认会打印三个日志文件：
+默认已提供了logback-spring.xml配置，打印如下三个日志：
 
 ```text
-access.log  ## Restful接口日志，包括请求、响应、以及处理过程；
+access.log  ## restful接口日志，包括请求响应、以及处理过程；
 root.log    ## 根日志，除去access之外的其它日志；
-boot.log    ## 控制台日志（docker启动不会打印）
+boot.log    ## 控制台日志
 ```
 
 ## 6. sql
