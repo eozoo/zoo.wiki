@@ -216,7 +216,7 @@ bin目录中内容包括一些脚本和环境变量设置，具体如下
 
 ### 3.1. env.properties
 
-环境变量设置（应用启动时读取，如果读取时发现环境变量中已经存在，则直接使用已经存在的环境变量），其作用是让开发可以将需要修改的配置统一提取到env.properties中，然后在配置文件中直接引用，这样运维人员不用需要关心程序具体的配置文件； 
+环境变量设置（应用启动时读取，如果读取时发现环境变量中已经存在，则直接使用已经存在的环境变量），其作用是让开发可以将需要修改的配置统一提取到env.properties中，然后在配置文件中直接引用，这样运维人员不用关心程序具体的配置文件； 
 
 默认内容如下：
 
@@ -250,12 +250,25 @@ jvm_option=-Xms256m -Xmx256m -XX:MetaspaceSize=128m -XX:+HeapDumpOnOutOfMemoryEr
 
 ### 3.2. setenv.sh
 
-setenv.sh中定义了一些方法行为，可以修改覆盖来改变安装或启动的行为，比如：
+setenv.sh通常不用修改，如果修改如下方法可以改变安装启动过程中的一些行为；
+
+- config
 
 ```text
-config()方法，可以在启动前做一些操作，比如根据环境变量（包含env.properties中的定义），来修改配置文件；
+# 启动时配置，可以根据env.properties中的变量做一些配置文件修改等操作
+config(){
+    return 0
+}
+```
 
-install_copy()方法，可以修改tar包安装时所拷贝的文件；
+- install_copy
+
+```text
+# 安装时拷贝（工作目录为安装包解压目录，默认已拷贝内容：bin、lib、config）
+install_copy(){
+    ## 示例：cp static $app_home
+    return 0
+}
 ```
 
 ### 3.3. run.sh
