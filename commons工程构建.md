@@ -212,19 +212,19 @@ ENTRYPOINT ["bin/run.sh", "up"]
 
 ## 3. bin目录
 
-bin目录是默认提供的一套脚本（同样的，执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）
+bin目录中内容包括一些脚本和环境变量设置，具体如下
 
 ### 3.1. env.properties
 
-环境变量设置（应用启动时读取生效，如果对应环境变量已经存在，则使用已经存在的环境变量值）
+环境变量设置（应用启动时读取，如果读取时发现环境变量中已经存在，则直接使用已经存在的环境变量），其作用是让开发可以将需要修改的配置统一提取到env.properties中，然后在配置文件中直接引用，这样运维人员不用需要关心程序具体的配置文件； 
 
-默认有下面配置（具体解释可见注释，不再赘述）：
+默认内容如下：
 
 ```text
 ####################################################################### Jvm
 #### java环境（默认取环境变量，这里可以覆盖）
 java_home=
-#### 应用启动参数
+#### 应用启动参数（可分多行）
 jvm_option=-Xms256m -Xmx256m -XX:MetaspaceSize=128m -XX:+HeapDumpOnOutOfMemoryError
 #### jvm参数：JMX端口
 #jvm_option=-Djava.rmi.server.hostname=0.0.0.0
@@ -235,20 +235,18 @@ jvm_option=-Xms256m -Xmx256m -XX:MetaspaceSize=128m -XX:+HeapDumpOnOutOfMemoryEr
 #### jvm参数：debug端口
 #jvm_option=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=0.0.0.0:19999
 #### 启用加密包Agent(on/off)
-java_agent=off
+#java_agent=off
 
-####################################################################### App
-## 应用端口（HTTP)，tar包和deb包启动时检测，docker忽略
-app_port=8080
-## 应用目录（默认放在/opt/cowave/，这里可以覆盖）
-app_home=
-## 应用名称（默认取pom.xml，这里可以覆盖）
-app_name=
-## 应用版本（默认取pom.xml，这里可以覆盖）
-app_version=
+####################################################################### Application
+#### 应用Http端口（脚本启动探测端口，docker启动用不到）
+#app_port=8080
+#### 应用目录（默认/opt/cowave/$app_name，这里可以覆盖）
+#app_home=
+#### 应用名称（默认取pom.xml，这里可以覆盖）
+#app_name=
+#### 应用版本（默认取pom.xml，这里可以覆盖）
+#app_version=
 ```
-
-好处是让开发可以将需要修改的配置项统一提取到env.properties中，让运维工程人员不再需要关心具体的配置文件；
 
 ### 3.2. setenv.sh
 
