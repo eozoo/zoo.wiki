@@ -121,6 +121,7 @@ springboot默认的打包方式，整个打成一个jar包（其它的方式默�
 ```text
 maven clean install -Dbuild=tar
 ```
+> Java环境设置：env.properties > 用户环境变量 > /etc/profile
 
 Tar包方式比较通用，不依赖于包管理器，所以能适用于绝大多数Linux发行版；
 
@@ -155,8 +156,9 @@ demo-mvc started in 4sec, pid=105340             ## 如果env.properties配置�
 ```text
 maven clean install -Dbuild=deb
 ```
+> Java环境设置：env.properties > /etc/profile
 
-适用于Debian系列的发行版，默认注册为系统服务，也考虑了配置文件的安装覆盖问题
+适用于Debian系列的发行版，安装时默认注册为系统服务，也考虑了配置文件的安装覆盖问题
 
 ```text
 root@Java:~/demo-mvc/target# dpkg -i demo-mvc_1.0.0.deb 
