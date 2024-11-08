@@ -334,9 +334,9 @@ spring:
 
 ## 5. logback-spring.xml
 
-**文件格式约定：**src/main/resources/logback-spring.xml
+**文件格式约定：** src/main/resources/logback-spring.xml
 
-默认已提供了logback-spring.xml配置，打印如下三个日志：
+默认的logback-spring.xml配置会打印如下三个日志：
 
 ```text
 access.log  ## restful接口日志，包括请求响应、以及处理过程；
@@ -346,11 +346,9 @@ boot.log    ## 控制台日志
 
 ## 6. sql
 
-src/main/resources/sql
+对于应用数据库的版本，约定使用liquibase管理，sql文件目录：src/main/resources/sql
 
-对于应用数据库的版本管理，约定使用liquibase（启动时检查更新数据库，不需要运维人工干预）
-
-约定配置（maven依赖需要自己引入）：
+配置约定：（需要添加maven依赖）：
 
 ```yaml
 spring:
@@ -363,19 +361,15 @@ spring:
 
 ## 7. smart-doc.json
 
-src/main/resources/smart-doc.json
-
-对于Restful接口文档，约定使用smart-doc，基于注释进行生成；
+对于接口文档，约定使用smart-doc管理，配置文件：src/main/resources/smart-doc.json
 
 参考示例：https://github.com/cowave5/sys/blob/master/sys-admin/src/main/resources/smart-doc.json
 
 ## 8. common.yml
 
-src/main/resources/META-INF/common.yml
-
 对于一些基本不用修改，但又需要显式配置的配置项，可以放到common.yml中，commons-framework会在应用启动时尝试加载；
 
-目的是让config下的配置文件显得更精简一点；
+目的是让config下的配置文件可以更简洁一些，约定文件路径：src/main/resources/META-INF/common.yml
 
 ## 9. i18n
 
