@@ -88,27 +88,9 @@
 
 ## 2. 打包构建
 
-tar/deb/docker的打包仅在unix环境下有效，并且依赖bash shell环境
+> 对于默认的打包操作，在执行mvn compile之后，可以在target下面找到对应脚本，可以拷贝出来进行修改覆盖
 
-针对springboot应用，在`commons-parent`中定义了四种打包方式：
-
-### 2.1. jar
-
-```text
-maven clean install -Dbuild=jar
-```
-
-springboot默认的打包方式，整个打成一个jar包，使用命令行自行启动；
-
-### 2.2. tar
-
-```text
-maven clean install -Dbuild=tar
-```
-
-针对Linux环境下的裸机安装，提供启动脚本，另外将config目录打在了jar包外面（方便手动修改）      
-构建行为定义在脚本tar.sh中（执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）        
-默认安装后的内容包括：
+除了2.1打成jar包之外，其它构建方式在部署之后的目录结构都如下所示：
 
 ```text
 {app_home}                               ## 默认：/opt/cowave/{app_name}
@@ -120,11 +102,28 @@ maven clean install -Dbuild=tar
    │  └─{app_name}_{app_version}.jar
    └─config
    │  └─...
-   └─log                                 ## 运行日志
+   └─log                                
       ├─boot.log
       ├─root.log
       └─access.log
 ```
+
+### 2.1. jar
+
+```text
+maven clean install -Dbuild=jar
+```
+
+springboot默认的打包方式，整个打成一个jar包（其它的方式默认将config打在jar包之外），可以自己通过java -jar xxx.jar进行启动
+
+### 2.2. tar
+
+```text
+maven clean install -Dbuild=tar
+```
+
+Tar包方式比较通用，不依赖于包管理器，所以能适用于绝大多数Linux发行版，
+
 
 ### 2.3. deb
 
