@@ -133,7 +133,7 @@ Java(TM) SE Runtime Environment (build 17.0.6+9-LTS-190)
 Java HotSpot(TM) 64-Bit Server VM (build 17.0.6+9-LTS-190, mixed mode, sharing)
 prepare to install demo-mvc, version: 1.0.0
 demo-mvc(1.0.0) was already installed, continue to install [y/n](default: y)?  ## 是否覆盖安装（覆盖lib）
-reuse the existing config and scripts [y/n](default: y)?                       ## 是否保留配置脚本
+reuse the existing config and scripts [y/n](default: y)?                       ## 是否复用配置脚本
 register as a system service [y/n](default: n)?                                ## 是否注册系统服务
 demo-mvc 1.0.0 install complete
 demo-mvc is running, sure to restart [y/n](default: y)?                        ## 是否重启
@@ -156,8 +156,17 @@ demo-mvc started in 4sec, pid=105340             ## 如果env.properties配置�
 maven clean install -Dbuild=deb
 ```
 
-针对ubuntu环境下的裸机安装，内容与tar包一致，只是添加了systemctl管理；      
-类似的，构建行为定义在脚本deb.sh中（执行`maven compile`后，可以从target目录拷贝到工程根目录下进行修改覆盖）
+适用于Debian系列的发行版，默认注册为系统服务，也考虑了配置文件的安装覆盖问题
+
+```text
+root@Java:~/demo-mvc/target# dpkg -i demo-mvc_1.0.0.deb 
+(Reading database ... 119065 files and directories currently installed.)
+Preparing to unpack demo-mvc_1.0.0.deb ...
+Unpacking demo-mvc (1.0.0) over (1.0.0) ...
+Setting up demo-mvc (1.0.0) ...
+reuse the existing config and scripts [y/n](default: y)?       ## 是否复用已有配置
+demo-mvc is starting, see details with "journalctl -u demo-mvc"
+```
 
 ### 2.4. docker镜像
 
