@@ -122,8 +122,33 @@ springboot默认的打包方式，整个打成一个jar包（其它的方式默�
 maven clean install -Dbuild=tar
 ```
 
-Tar包方式比较通用，不依赖于包管理器，所以能适用于绝大多数Linux发行版，提供install.sh进行安装卸载
+Tar包方式比较通用，不依赖于包管理器，所以能适用于绝大多数Linux发行版；
 
+默认提供安装脚本install.sh，考虑了覆盖安装、注册系统服务等问题，示例如下：
+
+```text
+root@Java:~/demo-mvc/target/demo-mvc_1.0.0# bash install.sh install
+java version "17.0.6" 2023-01-17 LTS
+Java(TM) SE Runtime Environment (build 17.0.6+9-LTS-190)
+Java HotSpot(TM) 64-Bit Server VM (build 17.0.6+9-LTS-190, mixed mode, sharing)
+prepare to install demo-mvc, version: 1.0.0
+demo-mvc(1.0.0) was already installed, continue to install [y/n](default: y)? 
+reuse the existing config and scripts [y/n](default: y)? 
+register as a system service [y/n](default: n)? 
+demo-mvc 1.0.0 install complete
+demo-mvc is running, sure to restart [y/n](default: y)? 
+waiting for demo-mvc shutdown...
+demo-mvc stoped in 0sec, pid=103366
+[Effective java]: /home/cowave/dev/java/jdk17.0.6/bin/java
+java version "17.0.6" 2023-01-17 LTS
+Java(TM) SE Runtime Environment (build 17.0.6+9-LTS-190)
+Java HotSpot(TM) 64-Bit Server VM (build 17.0.6+9-LTS-190, mixed mode, sharing)
+Linux Java 5.4.0-198-generic #218-Ubuntu SMP Fri Sep 27 20:18:53 UTC ...
+[Properties]: app_port=18080
+[Arguments]:  -Xms256m -Xmx256m -XX:MetaspaceSize=128m -Duser.dir=/opt/cowave/demo-mvc ..
+waiting for demo-mvc startup.....
+demo-mvc started in 4sec, pid=105340
+```
 
 ### 2.3. deb
 
