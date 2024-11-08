@@ -2,7 +2,7 @@
 
 主要介绍下commons-framework中做了哪些工作，以及在开发中的一些约定；
 
-限于个人水平精力，虽然付出了很多时间，但仍有不少需要完善和优化的地方，如有更好的想法或意见，可以提出来进行改进；
+限于个人水平精力，虽然已经付出了不少时间，还是会有很多需要完善和优化的地方，如有更好的想法或意见，请留言issues；
 
 # 版本信息
 
@@ -395,7 +395,7 @@ framework中默认定义了一个SecurityFilterChain实例（也可以自己声�
 @Bean
 public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
     // 无状态会话
-    httpSecurity.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.ALWAYS);
+    httpSecurity.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
     // 取消X-Frame-Options，允许嵌入到<iframe>
     httpSecurity.headers().frameOptions().disable();
     // 允许跨域
@@ -1226,7 +1226,7 @@ public InputStream minioInputStream(String bucket, String filePath) throws Excep
 
 # 6. Excel操作 easy-excel
 
-对于Excel操作，约定使用easy-excel，需要自己声明依赖
+对于Excel操作，约定使用easy-excel，需要声明下依赖
 
 ```xml
 <dependency>
@@ -1237,7 +1237,7 @@ public InputStream minioInputStream(String bucket, String filePath) throws Excep
 
 # 7. Elasticsearch操作 easy-es
 
-对于Elasticsearch操作，约定使用easy-es，需要自己声明依赖
+对于Elasticsearch操作，约定使用easy-es，需要声明下依赖
 
 ```xml
 <dependency>
