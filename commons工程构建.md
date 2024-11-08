@@ -387,8 +387,8 @@ spring:
 
 ## 11. src/test
 
-单元测试很多时候都需要依赖一些环境，比如各种数据库存储或消息中间件。推荐使用[testcontainers](https://java.testcontainers.org/)，它会基于docker拉起一个测试环境，并负责管理容器的生命周期，这样如果再使用liquibase管理数据库，那么每次测试都可以从零初始化一个环境。
+单元测试很多时候都需要依赖一些环境，比如各种数据库存储或消息中间件。推荐使用[testcontainers](https://java.testcontainers.org/)，它会基于docker拉起一个测试环境，并负责管理容器的生命周期，这样如果再结合liquibase数据库版本管理，那么每次测试都可以有一个干净的环境，而且不需要依赖任何已有的环境。
 
-对于外部服务的Feign调用，可以手动创建接口实例，并声明为`@Primary`，这样就能在测试中构造接口响应了。
+对于外部服务的Feign调用，可以手动创建接口实例并声明为`@Primary`，这样就可以在测试中模拟接口响应了
 
 参考示例：https://github.com/cowave5/sys/tree/master/sys-admin/src/test
