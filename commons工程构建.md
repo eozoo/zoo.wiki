@@ -334,7 +334,7 @@ spring:
 
 ## 5. logback-spring.xml
 
-**文件格式约定：** src/main/resources/logback-spring.xml
+**文件路径约定：** src/main/resources/logback-spring.xml
 
 默认的logback-spring.xml配置会打印如下三个日志：
 
