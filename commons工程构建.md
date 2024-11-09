@@ -8,7 +8,7 @@
    │  ├─env.properties                        ## 环境变量                   （默认，可覆盖）
    │  ├─setenv.sh                             ## 运行设置                   （默认，可覆盖）
    │  ├─run.sh                                ## 启动脚本                   （默认，可覆盖）
-   │  └─install.sh                            ## Tar包安装脚本               （默认，可覆盖）
+   │  └─install.sh                            ## Tar包安装脚本              （默认，可覆盖）
    ├─src
    │  └─main
    │     ├─java
@@ -90,7 +90,7 @@
 
 > 对于默认的打包操作，在执行mvn compile之后，可以在target下面找到对应脚本，拷贝出来修改可以定制打包操作
 
-除了2.1打成jar包之外，其它构建方式在部署之后的目录结构都如下所示：
+除了打成springboot jar包之外，其它方式的打包在部署之后的目录结构统一如下所示：
 
 ```text
 {app_home}                               ## 默认：/opt/cowave/{app_name}
