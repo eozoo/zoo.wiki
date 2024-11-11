@@ -93,7 +93,7 @@
 除了打成springboot jar包之外，其它方式的打包在部署之后的目录结构统一如下所示：
 
 ```text
-{app_home}                               ## 默认：/opt/cowave/{app_name}
+{app_home}                               
    ├─bin                                      
    │  ├─env.properties
    │  ├─run.sh
@@ -305,7 +305,7 @@ jvm_option="$jvm_option -javaagent:$app_home/lib/$app_name-$app_version.jar"
 
 **文件格式约定：** .yml     
 
-**文件路径约定：** src/main/resources/config**；     
+**文件路径约定：** src/main/resources/config；     
 
 如果启用profile，约定prod作为生产配置，并通过子目录进行区分，然后在`resources/config/application.yml`中引用，示例：
 
