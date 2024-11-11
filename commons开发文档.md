@@ -243,7 +243,7 @@ HttpWarnException                        ##【指定】异常msg（异常日志�
 HttpHintException                        ##【指定】异常msg（不打印异常日志）
 ```
 
-- 响应吗设置
+- 响应码设置
 
 对于异常响应，Http状态默认根据异常确定，不过在Java开发中，很多习惯将Http状态固定为[200]，然后通过错误码code区分，这种情况可以修改如下配置：
 
