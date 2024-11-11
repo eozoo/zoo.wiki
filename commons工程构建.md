@@ -305,7 +305,7 @@ jvm_option="$jvm_option -javaagent:$app_home/lib/$app_name-$app_version.jar"
 
 **文件格式约定：** .yml     
 
-**文件路径约定：** src/main/resources/config；     
+**文件路径约定：** src/main/resources/config     
 
 如果启用profile，约定prod作为生产配置，并通过子目录进行区分，然后在`resources/config/application.yml`中引用，示例：
 
