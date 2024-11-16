@@ -1056,6 +1056,22 @@ public void removeType(String typeCode);                    // 删除类型
 public void removeGroup(String groupCode);                  // 删除分组
 ```
 
+- 字典值转换 DictValueParser
+
+如果指定值转换器，使用时可以从缓存中直接获取到期望的类型
+
+```java
+public interface DictValueParser {
+
+    /**
+     * 转换值
+     * @param value 字面值
+     * @param param 转换参数
+     */
+    Object parse(String value, String param);
+}
+```
+
 ## 3.3. 分布式锁 Redisson
 
 - 声明依赖：
