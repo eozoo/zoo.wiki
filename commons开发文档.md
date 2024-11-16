@@ -480,9 +480,9 @@ spring:
 
 > 鉴权服务设置conflict=true的处理：   
 >        
-> 资源服务在验证accessToken时，除了验证是否过期，还会验证客户端ip（鉴权服务创建accessToken时会写入一些客户端信息，比如设备标识、ip或区域信息），如果不一致，资源服务会返回498，要求刷新accessToken；       
+> 资源服务在验证accessToken时，除了验证是否过期，还会验证客户端ip（鉴权服务在创建accessToken时会写入一些客户端信息，比如ip、设备标识或区域信息），如果不一致，资源服务会返回498，要求刷新accessToken；       
 >        
-> 鉴权服务在刷新refreshToken时，会比较id（创建refreshToken会填入一个随机id)，如果刷新时发现客户端与服务端中refreshToken的id不一致，那么证明此时的客户端与当初申请refreshToken的客户端不一致，鉴权服务会返回401，拒绝刷新；
+> 鉴权服务在刷新refreshToken时，会比较id（创建时内置的一个随机id)，如果刷新时发现客户端refreshToken与服务端中的id不一致，那么证明此时的客户端与当初申请refreshToken的客户端不一致，鉴权服务会返回401，拒绝刷新；
 
 ### 1.6.3 操作权限 PreAuthorize
 
