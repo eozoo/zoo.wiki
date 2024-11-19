@@ -1251,16 +1251,9 @@ public InputStream minioInputStream(String bucket, String filePath) throws Excep
 </dependency>
 ```
 
-# 7. Elasticsearch操作 easy-es
+# 7. Elasticsearch操作
 
-对于Elasticsearch操作，约定使用easy-es，需要声明下依赖
-
-```xml
-<dependency>
-    <groupId>org.dromara.easy-es</groupId>
-    <artifactId>easy-es-boot-starter</artifactId>
-</dependency>
-```
+- 待完善
 
 # 8. 线程池/异步任务 @Async
 
