@@ -424,8 +424,8 @@ spring:
     auth:
       mode: basic                   ## 认证方式
       basicAuthUrls:                ## 认证的url
-      basicIgnoreUrls:              ## 忽略认证的url（如果basicAuthUrls有值，则忽略basicIgnoreUrls）
-      basicUsers:                   ## 用户配置（如果有声明UserDetailsService，则使用提供的用户，忽略此配置）
+      basicIgnoreUrls:              ## 忽略认证的url（如果basicAuthUrls有值，则此配置被忽略）
+      basicUsers:                   ## 用户配置（如果已声明了UserDetailsService，则使用提供的用户，此配置被忽略）
         - username: cowave
           password: Cowave@123
           roles:
