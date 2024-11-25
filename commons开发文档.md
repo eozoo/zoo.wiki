@@ -384,41 +384,52 @@ HttpAsserts.notNull(userAccount, 400, "400", "{user.notnull.account}", args);
 </dependency>
 ```
 
-### 1.6.1. 默认鉴权
+framework中默认定义了下面三个SecurityFilterChain进行认证，如果能不满足，也可以自己声明进行覆盖
 
-framework中默认定义了一个SecurityFilterChain实例（也可以自己声明实例进行覆盖）
+### 1.6.1. 默认鉴权 Basic
 
 ```java
 @ConditionalOnMissingBean(value = {SecurityFilterChain.class, WebSecurityConfigurerAdapter.class})
+@ConditionalOnProperty(name = "spring.access.auth.mode", havingValue = "basic", matchIfMissing = true)
 @Bean
-public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
+public SecurityFilterChain basicSecurityFilterChain(HttpSecurity httpSecurity) throws Exception {
+    // 允许跨域
+    httpSecurity.csrf().disable();
     // 无状态会话
     httpSecurity.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
     // 取消X-Frame-Options，允许嵌入到<iframe>
     httpSecurity.headers().frameOptions().disable();
-    // 允许跨域
-    httpSecurity.csrf().disable();
     // username:password Base64编码
     httpSecurity.httpBasic();
-    // 需要认证的Url
-    httpSecurity.authorizeRequests()
-            .antMatchers(accessProperties.getSecurityUrls()).authenticated().anyRequest().permitAll();
+    if (accessProperties.authEnable()) {
+        if (ArrayUtils.isNotEmpty(accessProperties.basicAuthUrls())) {
+            httpSecurity.authorizeRequests().antMatchers(accessProperties.basicAuthUrls()).authenticated().anyRequest().permitAll();
+        } else if (ArrayUtils.isNotEmpty(accessProperties.basicIgnoreUrls())) {
+            httpSecurity.authorizeRequests().antMatchers(accessProperties.basicIgnoreUrls()).permitAll().anyRequest().authenticated();
+        } else {
+            httpSecurity.authorizeRequests().anyRequest().authenticated();
+        }
+    } else {
+        httpSecurity.authorizeRequests().anyRequest().permitAll();
+    }
     return httpSecurity.build();
 }
 ```
 
-- 对应的默认配置（只对 /actuator下的请求进行认证，用户：cowave/Cowave@123）
+- 对应如下默认配置
 
 ```yaml
 spring:
   access:
-    security-users:
-      - username: cowave
-        password: Cowave@123
-        roles:
-          - sysAdmin
-    security-urls:
-      - /actuator/**
+    auth:
+      mode: basic                   ## 认证方式
+      basicAuthUrls:                ## 认证的url
+      basicIgnoreUrls:              ## 忽略认证的url（如果basicAuthUrls有值，则忽略basicIgnoreUrls）
+      basicUsers:                   ## 用户配置（如果有声明UserDetailsService，则使用提供的用户，忽略此配置）
+        - username: cowave
+          password: Cowave@123
+          roles:
+            - sysAdmin
 ```
 
 ### 1.6.2 AuthenticationFilter
