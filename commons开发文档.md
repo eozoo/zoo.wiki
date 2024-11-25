@@ -384,7 +384,7 @@ HttpAsserts.notNull(userAccount, 400, "400", "{user.notnull.account}", args);
 </dependency>
 ```
 
-framework中默认定义了下面三个SecurityFilterChain进行认证，如果能不满足，也可以自己声明进行覆盖
+framework中默认定义了下面三种认证方式，如果能不满足，也可以自己声明SecurityFilterChain进行覆盖
 
 ### 1.6.1. Basic鉴权
 
@@ -435,7 +435,7 @@ spring:
 
 ### 1.6.2 AccessToken鉴权
 
-- 需要添加Jwt依赖（1.6.3同样）
+- 需要添加Jwt依赖（以下1.6.3同样）
 
 ```xml
 <dependency>
@@ -443,8 +443,6 @@ spring:
     <artifactId>jjwt</artifactId>
 </dependency>
 ```
-
-### 1.6.3 RefreshToken鉴权
 
 - 对应配置
 
@@ -456,6 +454,27 @@ spring:
       mode: accessToken
       tokenStore: header                 ## Token存储方式（header/cookie）
       tokenKey: Authorization            ## Token存储key
+      accessExpire: 86400                ## accessToken超时(默认一天)
+      accessSecret: access@cowave.com    ## accessToken密钥
+      tokenAuthUrls:                     ## 认证的url
+      tokenIgnoreUrls:                   ## 忽略认证的url（如果tokenAuthUrls有值，则此配置被忽略）
+      basicAuthUrls:                     ## 使用basic认证的url（这些url会合并到tokenIgnoreUrls中）
+```
+
+- 鉴权流程：
+
+### 1.6.3 RefreshToken鉴权
+
+- 对应配置
+
+```yaml
+spring:
+  access:
+    auth:
+      enable: true                       ## 是否进行请求认证（默认）
+      mode: refreshToken
+      tokenStore: header                 ## Token存储方式（header/cookie）
+      tokenKey: Authorization            ## Token存储key
       conflict: true                     ## 登录冲突检测（是否允许同一个账号存在多个登录)
       accessExpire: 86400                ## accessToken超时(默认一天)
       accessSecret: access@cowave.com    ## accessToken密钥
@@ -463,6 +482,7 @@ spring:
       refreshSecret: refresh@cowave.com. ## refreshExpire密钥
       tokenAuthUrls:                     ## 认证的url
       tokenIgnoreUrls:                   ## 忽略认证的url（如果tokenAuthUrls有值，则此配置被忽略）
+      basicAuthUrls:                     ## 使用basic认证的url（这些url会合并到tokenIgnoreUrls中）
 ```
 
 - 鉴权流程：
@@ -475,7 +495,7 @@ spring:
 >        
 > 鉴权服务在刷新refreshToken时，会比较id（创建时内置的一个随机id)，如果刷新时发现客户端refreshToken与服务端中的id不一致，那么证明此时的客户端与当初申请refreshToken的客户端不一致，鉴权服务会返回401，拒绝刷新；
 
-### 1.6.3 操作权限 PreAuthorize
+### 1.6.4 操作权限 PreAuthorize
 
 上面讨论的是针对访问鉴权，要求用户在访问之前先进行登录，而在登录之后可能还要进一步限制操作权限或数据权限；
 
@@ -501,7 +521,7 @@ public Response<Page<SysConfig>> list(SysConfig config){
 }
 ```
 
-### 1.6.4 数据权限
+### 1.6.5 数据权限
 
 对于数据权限，如果是增删改之类的操作，比较容易实现，可以类似操作权限一样判断，直接返回true/false，比如：
 
