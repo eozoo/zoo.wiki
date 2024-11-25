@@ -463,6 +463,10 @@ spring:
 
 - 鉴权流程：
 
+服务端不做任何存储，客户端自己在AccessToken超时之前向服务端请求刷新Token时间
+
+![](https://github.com/cowave5/public/blob/master/img/accessToken.jpg)
+
 ### 1.6.3 RefreshToken鉴权
 
 - 对应配置
@@ -486,6 +490,8 @@ spring:
 ```
 
 - 鉴权流程：
+
+RefreshToken的密钥由鉴权服务单独保存，AccessToken的密钥与资源服务共享
 
 ![](https://github.com/cowave5/public/blob/master/img/token.jpg)
 
