@@ -432,32 +432,7 @@ spring:
             - sysAdmin
 ```
 
-### 1.6.2 AuthenticationFilter
-
-关于Token的鉴权认证，framework中定义了一个TokenAuthenticationFilter，基于Jwt实现，可以参照如下方式接入
-
-```java
-@EnableGlobalMethodSecurity(prePostEnabled = true, securedEnabled = true)
-@RequiredArgsConstructor
-public class SecurityConfiguration {
-
-    private final TokenService tokenService;
-
-    private final AccessProperties accessProperties;
-
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
-        httpSecurity.csrf().disable();
-        httpSecurity.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-        httpSecurity.headers().frameOptions().disable();
-        httpSecurity.authorizeRequests().antMatchers(accessProperties.tokenIgnoreUrls()).permitAll().anyRequest().authenticated();
-
-        TokenAuthenticationFilter tokenAuthenticationFilter = new TokenAuthenticationFilter(tokenService, accessProperties.tokenIgnoreUrls());
-        httpSecurity.addFilterBefore(tokenAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
-        return httpSecurity.build();
-    }
-}
-```
+### 1.6.2 单Token鉴权 AccessToken
 
 - 需要添加Jwt依赖
 
@@ -467,6 +442,8 @@ public class SecurityConfiguration {
     <artifactId>jjwt</artifactId>
 </dependency>
 ```
+
+### 1.6.3 双Token鉴权 RefreshToken
 
 - 对应的默认配置
 
