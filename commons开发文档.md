@@ -124,11 +124,9 @@ Access.userId();      // 用户id
 ```yaml
 spring:
   access:
-    patterns:
+    urlPatterns:
       - /*
 ```
-
-对于 AccessFilter 没有拦截到的请求，会在Controller切面中尝试拦截打印，但是打印的是方法签名中的参数；
 
 - 响应日志
 
@@ -152,13 +150,13 @@ warn    只打印非200响应(附带请求信息)
 
 AccessFilter 默认会在响应Header中设置一个`X-Request-ID`，方便根据响应排查日志（access.log）
 
-其它还支持一些响应头设置，比如防XSS攻击的CSP白名单，以及跨域限制，对应如下默认配置：
+其它也支持一些响应头设置，比如防XSS攻击的CSP白名单，以及跨域限制，对应如下默认配置：
 
 ```yaml
 spring:
   access:
     content-security-policy:
-    control:
+    cross:
       allow-origin: "*"
       allow-methods: "*"
       allow-headers: "*"
