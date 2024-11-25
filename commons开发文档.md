@@ -451,7 +451,7 @@ spring:
   access:
     auth:
       enable: true                       ## 是否进行请求认证（默认）
-      mode: accessToken
+      mode: accessToken                  ## 认证方式（需要配置）
       tokenStore: header                 ## Token存储方式（header/cookie）
       tokenKey: Authorization            ## Token存储key
       accessExpire: 86400                ## accessToken超时(默认一天)
@@ -463,7 +463,7 @@ spring:
 
 - 鉴权流程：
 
-服务端不做任何存储，客户端自己在AccessToken超时之前向服务端请求刷新Token时间
+服务端不做任何存储，由客户端自己保证在AccessToken超时之前向服务端请求刷新
 
 ![](https://github.com/cowave5/public/blob/master/img/accessToken.jpg)
 
@@ -476,7 +476,7 @@ spring:
   access:
     auth:
       enable: true                       ## 是否进行请求认证（默认）
-      mode: refreshToken
+      mode: refreshToken                 ## 认证方式（需要配置）
       tokenStore: header                 ## Token存储方式（header/cookie）
       tokenKey: Authorization            ## Token存储key
       conflict: true                     ## 登录冲突检测（是否允许同一个账号存在多个登录)
