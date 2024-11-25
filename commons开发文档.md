@@ -386,7 +386,7 @@ HttpAsserts.notNull(userAccount, 400, "400", "{user.notnull.account}", args);
 
 framework中默认定义了下面三个SecurityFilterChain进行认证，如果能不满足，也可以自己声明进行覆盖
 
-### 1.6.1. 默认鉴权 Basic
+### 1.6.1. Basic鉴权
 
 ```java
 @ConditionalOnMissingBean(value = {SecurityFilterChain.class, WebSecurityConfigurerAdapter.class})
@@ -416,13 +416,14 @@ public SecurityFilterChain basicSecurityFilterChain(HttpSecurity httpSecurity) t
 }
 ```
 
-- 对应如下默认配置
+- 对应配置
 
 ```yaml
 spring:
   access:
     auth:
-      mode: basic                   ## 认证方式
+      enable: true                  ## 是否进行请求认证（默认）
+      mode: basic                   ## 认证方式（默认）
       basicAuthUrls:                ## 认证的url
       basicIgnoreUrls:              ## 忽略认证的url（如果basicAuthUrls有值，则此配置被忽略）
       basicUsers:                   ## 用户配置（如果已声明了UserDetailsService，则使用提供的用户，此配置被忽略）
@@ -432,9 +433,9 @@ spring:
             - sysAdmin
 ```
 
-### 1.6.2 单Token鉴权 AccessToken
+### 1.6.2 AccessToken鉴权
 
-- 需要添加Jwt依赖
+- 需要添加Jwt依赖（1.6.3同样）
 
 ```xml
 <dependency>
@@ -443,28 +444,32 @@ spring:
 </dependency>
 ```
 
-### 1.6.3 双Token鉴权 RefreshToken
+### 1.6.3 RefreshToken鉴权
 
-- 对应的默认配置
+- 对应配置
 
 ```yaml
 spring:
   access:
-    token:
-      header: Authorization
-      salt: admin@cowave.com  ## 认证秘钥（资源服务与鉴权服务约定相同的密钥）
-      conflict: false         ## 登录冲突（是否允许同一个账号在不同地方登录)
-      accessExpire: 3600      ## accessToken超时
-      refreshExpire: 6400     ## refreshToken超时
-      ignoreUrls:
-        - /actuator/**
+    auth:
+      enable: true                       ## 是否进行请求认证（默认）
+      mode: accessToken
+      tokenStore: header                 ## Token存储方式（header/cookie）
+      tokenKey: Authorization            ## Token存储key
+      conflict: true                     ## 登录冲突检测（是否允许同一个账号存在多个登录)
+      accessExpire: 86400                ## accessToken超时(默认一天)
+      accessSecret: access@cowave.com    ## accessToken密钥
+      refreshExpire: 604800              ## refreshExpire超时（默认7天）
+      refreshSecret: refresh@cowave.com. ## refreshExpire密钥
+      tokenAuthUrls:                     ## 认证的url
+      tokenIgnoreUrls:                   ## 忽略认证的url（如果tokenAuthUrls有值，则此配置被忽略）
 ```
 
-- Token鉴权的流程：
+- 鉴权流程：
 
 ![](https://github.com/cowave5/public/blob/master/img/token.jpg)
 
-> 鉴权服务设置conflict=true的处理：   
+> 对于配置conflict=true的处理：   
 >        
 > 资源服务在验证accessToken时，除了验证是否过期，还会验证客户端ip（鉴权服务在创建accessToken时会写入一些客户端信息，比如ip、设备标识或区域信息），如果不一致，资源服务会返回498，要求刷新accessToken；       
 >        
