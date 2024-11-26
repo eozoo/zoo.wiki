@@ -1634,4 +1634,4 @@ public static boolean containsArea(GeoArea src, GeoArea target);               /
 
 不要随意定义Util工具类，请优先使用commons-tools中收集的定义或收集的通用工具类，比如Hutool或apacha commons；
 
-如果希望在commons-tools中新增Util类，请注意限制一下依赖的scope，避免让别人引入并不需要的依赖；
+如果希望在commons-tools中新增Util类，请注意限制一下依赖的scope，避免让别人引入不需要的依赖；
