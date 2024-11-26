@@ -384,7 +384,7 @@ HttpAsserts.notNull(userAccount, 400, "400", "{user.notnull.account}", args);
 </dependency>
 ```
 
-framework中默认定义了下面三种认证方式，如果能不满足，也可以自己声明SecurityFilterChain进行覆盖
+framework中默认定义了如下三种认证方式，如果不能满足，也可以自己定义SecurityFilterChain进行覆盖
 
 ### 1.6.1. Basic鉴权
 
@@ -426,7 +426,7 @@ spring:
       mode: basic                   ## 认证方式（默认）
       basicAuthUrls:                ## 认证的url
       basicIgnoreUrls:              ## 忽略认证的url（如果basicAuthUrls有值，则此配置被忽略）
-      basicUsers:                   ## 用户配置（如果已声明了UserDetailsService，则使用提供的用户，此配置被忽略）
+      users:                        ## 用户配置（如果定义了UserDetailsService，则使用提供的用户，此配置被忽略）
         - username: cowave
           password: Cowave@123
           roles:
@@ -459,6 +459,11 @@ spring:
       tokenAuthUrls:                     ## 认证的url
       tokenIgnoreUrls:                   ## 忽略认证的url（如果tokenAuthUrls有值，则此配置被忽略）
       basicAuthUrls:                     ## 使用basic认证的url（这些url会合并到tokenIgnoreUrls中）
+      users:                             ## 用户配置（如果定义了UserDetailsService，则使用提供的用户，此配置被忽略）
+        - username: cowave
+          password: Cowave@123
+          roles:
+            - sysAdmin
 ```
 
 - 鉴权流程：
@@ -487,6 +492,11 @@ spring:
       tokenAuthUrls:                     ## 认证的url
       tokenIgnoreUrls:                   ## 忽略认证的url（如果tokenAuthUrls有值，则此配置被忽略）
       basicAuthUrls:                     ## 使用basic认证的url（这些url会合并到tokenIgnoreUrls中）
+      users:                             ## 用户配置（如果定义了UserDetailsService，则使用提供的用户，此配置被忽略）
+        - username: cowave
+          password: Cowave@123
+          roles:
+            - sysAdmin
 ```
 
 - 鉴权流程：
