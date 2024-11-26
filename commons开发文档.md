@@ -426,7 +426,7 @@ spring:
       mode: basic                   ## 认证方式（默认）
       basicAuthUrls:                ## 认证的url
       basicIgnoreUrls:              ## 忽略认证的url（如果basicAuthUrls有值，则此配置被忽略）
-      users:                        ## 用户配置（如果定义了UserDetailsService，则使用提供的用户，此配置被忽略）
+      users:                        ## 用户配置（如果自己定义了UserDetailsService，则此配置被忽略）
         - username: cowave
           password: Cowave@123
           roles:
@@ -459,7 +459,7 @@ spring:
       tokenAuthUrls:                     ## 认证的url
       tokenIgnoreUrls:                   ## 忽略认证的url（如果tokenAuthUrls有值，则此配置被忽略）
       basicAuthUrls:                     ## 使用basic认证的url（这些url会合并到tokenIgnoreUrls中）
-      users:                             ## 用户配置（如果定义了UserDetailsService，则使用提供的用户，此配置被忽略）
+      users:                             ## 用户配置（如果自己定义了UserDetailsService，则此配置被忽略）
         - username: cowave
           password: Cowave@123
           roles:
@@ -492,7 +492,7 @@ spring:
       tokenAuthUrls:                     ## 认证的url
       tokenIgnoreUrls:                   ## 忽略认证的url（如果tokenAuthUrls有值，则此配置被忽略）
       basicAuthUrls:                     ## 使用basic认证的url（这些url会合并到tokenIgnoreUrls中）
-      users:                             ## 用户配置（如果定义了UserDetailsService，则使用提供的用户，此配置被忽略）
+      users:                             ## 用户配置（如果自己定义了UserDetailsService，则此配置被忽略）
         - username: cowave
           password: Cowave@123
           roles:
