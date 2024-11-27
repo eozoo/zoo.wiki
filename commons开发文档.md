@@ -422,7 +422,7 @@ public SecurityFilterChain basicSecurityFilterChain(HttpSecurity httpSecurity) t
 spring:
   access:
     auth:
-      enable: true                  ## 是否进行请求认证
+      enable: true                  ## 请求是否进行认证
       mode: basic                   ## 认证方式
       basicAuthUrls:                ## 认证的url
       basicIgnoreUrls:              ## 忽略认证的url（如果basicAuthUrls有值，则此配置被忽略）
@@ -484,7 +484,7 @@ spring:
 
 - 示例：
 
-如果作为鉴权服务提供Token的授权和刷新，可以简单如下实现：
+如果作为鉴权服务需要提供Token的授权和刷新，可以简单如下实现：
 
 ```java
 private final AuthenticationManager authenticationManager;
@@ -499,7 +499,7 @@ public Response<AccessToken> login(String account, String passwd) {
 }
 
 @GetMapping("/refresh")
-public Response<String> refreshWithAccessToken() throws Exception {
+public Response<String> refresh() throws Exception {
     return Response.success(bearerTokenService.simpleRefreshToken());
 }
 ```
@@ -564,7 +564,7 @@ RefreshToken的密钥由鉴权服务单独保存，AccessToken的密钥与资源
 
 - 示例：
 
-类似的，如果作为鉴权服务提供Token的授权和刷新，可以如下实现：
+类似的，如果作为鉴权服务需要提供Token的授权和刷新，可以如下实现：
 
 ```java
 private final AuthenticationManager authenticationManager;
@@ -579,7 +579,7 @@ public Response<AccessToken> login(String account, String passwd) {
 }
 
 @GetMapping("/refresh")
-public Response<AccessToken> refreshWithRefreshToken(String refreshJwt){
+public Response<AccessToken> refresh(String refreshJwt){
     return Response.success(bearerTokenService.dualRefreshToken(refreshJwt));
 }
 ```
