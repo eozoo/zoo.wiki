@@ -416,14 +416,14 @@ public SecurityFilterChain basicSecurityFilterChain(HttpSecurity httpSecurity) t
 }
 ```
 
-- 对应配置
+- 对应如下默认配置
 
 ```yaml
 spring:
   access:
     auth:
-      enable: true                  ## 是否进行请求认证（默认）
-      mode: basic                   ## 认证方式（默认）
+      enable: true                  ## 是否进行请求认证
+      mode: basic                   ## 认证方式
       basicAuthUrls:                ## 认证的url
       basicIgnoreUrls:              ## 忽略认证的url（如果basicAuthUrls有值，则此配置被忽略）
       users:                        ## 用户配置（如果自己定义了UserDetailsService，则此配置被忽略）
@@ -435,12 +435,83 @@ spring:
 
 ### 1.6.2 AccessToken鉴权
 
-- 需要添加Jwt依赖（以下1.6.3同样）
+- 在spring-security的基础上，还需要添加Jwt依赖
 
 ```xml
 <dependency>
     <groupId>io.jsonwebtoken</groupId>
     <artifactId>jjwt</artifactId>
+</dependency>
+```
+
+- 对应如下默认配置
+
+```yaml
+spring:
+  access:
+    auth:
+      enable: true                       ## 请求是否进行认证
+      mode: accessToken                  ## 认证方式（需要自己配置）
+      tokenStore: header                 ## Token存储方式：header/cookie
+      tokenKey: Authorization            ## Token存储key
+      accessExpire: 86400                ## accessToken超时，默认一天
+      accessSecret: access@cowave.com    ## accessToken密钥
+      tokenAuthUrls:                     ## 认证的url
+      tokenIgnoreUrls:                   ## 忽略认证的url（如果tokenAuthUrls有值，则此配置被忽略）
+      basicAuthUrls:                     ## 使用basic认证的url（这些url会合并到tokenIgnoreUrls中）
+      users:                             ## 用户配置（如果自己定义了UserDetailsService，则此配置被忽略）
+        - username: cowave
+          password: Cowave@123
+          userNick: cowave
+          userId: 1
+          userCode: 1
+          userProperties:
+            p1: test
+          roles:
+            - sysAdmin
+          permissions:
+            - '*'
+          deptId: 1
+          deptCode: 1
+          deptName: cowave
+```
+
+- 鉴权流程：
+
+服务端不做任何存储，由客户端自己保证在AccessToken超时之前向服务端请求刷新
+
+![](https://github.com/cowave5/public/blob/master/img/accessToken.jpg)
+
+- 示例：
+
+如果作为鉴权服务提供Token的授权和刷新，可以简单如下实现：
+
+```java
+private final AuthenticationManager authenticationManager;
+
+private final BearerTokenService bearerTokenService;
+
+@GetMapping("/login")
+public Response<AccessToken> login(String account, String passwd) {
+    Authentication authentication =
+            authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(account, passwd));
+    return Response.success((AccessToken) authentication.getPrincipal());
+}
+
+@GetMapping("/refresh")
+public Response<String> refreshWithAccessToken() throws Exception {
+    return Response.success(bearerTokenService.simpleRefreshToken());
+}
+```
+
+### 1.6.3 RefreshToken鉴权
+
+- 在spring-security和Jwt的基础上，还需要添加Redis依赖（服务端需要存储）
+
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-redis</artifactId>
 </dependency>
 ```
 
@@ -450,44 +521,14 @@ spring:
 spring:
   access:
     auth:
-      enable: true                       ## 是否进行请求认证（默认）
-      mode: accessToken                  ## 认证方式（需要配置）
-      tokenStore: header                 ## Token存储方式（header/cookie）
+      enable: true                       ## 请求是否进行认证
+      mode: refreshToken                 ## 认证方式（需要自己配置）
+      tokenStore: header                 ## Token存储方式：header/cookie
       tokenKey: Authorization            ## Token存储key
-      accessExpire: 86400                ## accessToken超时(默认一天)
+      conflict: true                     ## 登录冲突检测，是否允许同一个账号存在多个登录
+      accessExpire: 86400                ## accessToken超时，默认一天
       accessSecret: access@cowave.com    ## accessToken密钥
-      tokenAuthUrls:                     ## 认证的url
-      tokenIgnoreUrls:                   ## 忽略认证的url（如果tokenAuthUrls有值，则此配置被忽略）
-      basicAuthUrls:                     ## 使用basic认证的url（这些url会合并到tokenIgnoreUrls中）
-      users:                             ## 用户配置（如果自己定义了UserDetailsService，则此配置被忽略）
-        - username: cowave
-          password: Cowave@123
-          roles:
-            - sysAdmin
-```
-
-- 鉴权流程：
-
-服务端不做任何存储，由客户端自己保证在AccessToken超时之前向服务端请求刷新
-
-![](https://github.com/cowave5/public/blob/master/img/accessToken.jpg)
-
-### 1.6.3 RefreshToken鉴权
-
-- 对应配置
-
-```yaml
-spring:
-  access:
-    auth:
-      enable: true                       ## 是否进行请求认证（默认）
-      mode: refreshToken                 ## 认证方式（需要配置）
-      tokenStore: header                 ## Token存储方式（header/cookie）
-      tokenKey: Authorization            ## Token存储key
-      conflict: true                     ## 登录冲突检测（是否允许同一个账号存在多个登录)
-      accessExpire: 86400                ## accessToken超时(默认一天)
-      accessSecret: access@cowave.com    ## accessToken密钥
-      refreshExpire: 604800              ## refreshExpire超时（默认7天）
+      refreshExpire: 604800              ## refreshExpire超时，默认7天
       refreshSecret: refresh@cowave.com. ## refreshExpire密钥
       tokenAuthUrls:                     ## 认证的url
       tokenIgnoreUrls:                   ## 忽略认证的url（如果tokenAuthUrls有值，则此配置被忽略）
@@ -495,8 +536,18 @@ spring:
       users:                             ## 用户配置（如果自己定义了UserDetailsService，则此配置被忽略）
         - username: cowave
           password: Cowave@123
+          userNick: cowave
+          userId: 1
+          userCode: 1
+          userProperties:
+            p1: test
           roles:
             - sysAdmin
+          permissions:
+            - '*'
+          deptId: 1
+          deptCode: 1
+          deptName: cowave
 ```
 
 - 鉴权流程：
@@ -510,6 +561,28 @@ RefreshToken的密钥由鉴权服务单独保存，AccessToken的密钥与资源
 > 资源服务在验证accessToken时，除了验证是否过期，还会验证客户端ip（鉴权服务在创建accessToken时会写入一些客户端信息，比如ip、设备标识或区域信息），如果不一致，资源服务会返回498，要求刷新accessToken；       
 >        
 > 鉴权服务在刷新refreshToken时，会比较id（创建时内置的一个随机id)，如果刷新时发现客户端refreshToken与服务端中的id不一致，那么证明此时的客户端与当初申请refreshToken的客户端不一致，鉴权服务会返回401，拒绝刷新；
+
+- 示例：
+
+类似的，如果作为鉴权服务提供Token的授权和刷新，可以如下实现：
+
+```java
+private final AuthenticationManager authenticationManager;
+
+private final BearerTokenService bearerTokenService;
+
+@GetMapping("/login")
+public Response<AccessToken> login(String account, String passwd) {
+    Authentication authentication =
+            authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(account, passwd));
+    return Response.success((AccessToken) authentication.getPrincipal());
+}
+
+@GetMapping("/refresh")
+public Response<AccessToken> refreshWithRefreshToken(String refreshJwt){
+    return Response.success(bearerTokenService.dualRefreshToken(refreshJwt));
+}
+```
 
 ### 1.6.4 操作权限 PreAuthorize
 
