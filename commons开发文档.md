@@ -108,7 +108,7 @@ Access.page();        // mybatis-plus分页对象
 Access.pageIndex();   // 分页参数 page
 Access.pageSize();    // 分页参数 pageSize
 Access.pageOffset();  // 分页offset
-Access.accessToken(); // AccessToken实例
+Access.userDetails(); // AccessUserDetails信息
 Access.userId();      // 用户id
 ... ...
 ```
@@ -492,10 +492,10 @@ private final AuthenticationManager authenticationManager;
 private final BearerTokenService bearerTokenService;
 
 @GetMapping("/login")
-public Response<AccessToken> login(String account, String passwd) {
+public Response<AccessUserDetails> login(String account, String passwd) {
     Authentication authentication =
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(account, passwd));
-    return Response.success((AccessToken) authentication.getPrincipal());
+    return Response.success((AccessUserDetails) authentication.getPrincipal());
 }
 
 @GetMapping("/refresh")
@@ -572,14 +572,14 @@ private final AuthenticationManager authenticationManager;
 private final BearerTokenService bearerTokenService;
 
 @GetMapping("/login")
-public Response<AccessToken> login(String account, String passwd) {
+public Response<AccessUserDetails> login(String account, String passwd) {
     Authentication authentication =
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(account, passwd));
-    return Response.success((AccessToken) authentication.getPrincipal());
+    return Response.success((AccessUserDetails) authentication.getPrincipal());
 }
 
 @GetMapping("/refresh")
-public Response<AccessToken> refresh(String refreshJwt){
+public Response<AccessUserDetails> refresh(String refreshJwt){
     return Response.success(bearerTokenService.dualRefreshToken(refreshJwt));
 }
 ```
