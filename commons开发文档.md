@@ -1438,46 +1438,41 @@ spring-fom是自定义的一个轻量任务管理，相对spring-scheduled做了
 
 ## 10.1. restTemplate
 
-restTemplate也是spring默认提供的Api，framework中默认声明了两个实例：
+restTemplate是spring默认提供的Api，framework中默认声明了一个实例，使用的apache-httpclient作为连接，默认忽略https证书
 
-```xml
-@Configuration
-public class RestConfiguration {
+- 对应默认配置：
 
-    @ConditionalOnMissingBean(name = "restTemplate")
-    @Primary
-    @Bean
-    public RestTemplate restTemplate(){
-        return new RestTemplate();
-    }
-
-    @Bean
-    public RestTemplate headerRestTemplate(RestTemplateBuilder builder, List<ClientHttpRequestInterceptor> interceptors) {
-        return builder.additionalInterceptors(interceptors).build();
-    }
-}
-```
-
-headerRestTemplate会尝试传递一些请求Header，包括：
-
-```text
-X-Request-ID    请求id
-Accept-Language 国际化语言
-Authorization   鉴权Token（如果存在的话）
-TX_XID          seata事务的id（如果存在的话）
+```yaml
+spring:
+  rest:
+    connectTimeout: 10000  # 连接超时
+    socketTimeout: 120000  # 响应超时
+    poolConnections: 100   # 连接池最大连接数
+    poolTimeout: 30000     # 连接池获取连接超时
+    retryMax: 3            # 重试最大次数
+    retryInterval: 1000    # 重试间隔
 ```
 
 ## 10.2. spring-feign
 
-spring-feign是自定义的一个服务调用声明，能够满足大多数调用场景（如果无法满足需求也可以引入其它客户端），具体使用见文档：https://github.com/cowave5/spring-feign/wiki
-
-需要声明一下依赖（关于自动配置在framework中已经写好了，与会传递请求Header）
+需要声明依赖（自动配置在framework中已经定义好了）
 
 ```xml
 <dependency>
     <groupId>com.cowave.commons</groupId>
     <artifactId>spring-feign</artifactId>
 </dependency>
+```
+
+spring-feign是自定义的一个服务调用声明，能够满足大多数调用场景（如果无法满足需求也可以自己引入其它客户端），具体使用见文档：https://github.com/cowave5/spring-feign/wiki
+
+另外，再framework中默认定义了RequestInterceptor，会尝试传递一些请求Header，包括：
+
+```text
+X-Request-ID    请求id
+Accept-Language 国际化语言
+Authorization   鉴权Token（如果存在的话）
+TX_XID          seata事务的id（如果存在的话）
 ```
 
 # 11. 服务注册
