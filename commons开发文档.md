@@ -1438,7 +1438,7 @@ spring-fom是自定义的一个轻量任务管理，相对spring-scheduled做了
 
 ## 10.1. restTemplate
 
-restTemplate是spring默认提供的Api，framework中默认声明了一个实例，使用的apache-httpclient作为连接，默认忽略https证书
+framework中默认定义了一个restTemplate实例，使用的apache-httpclient作为连接，对于https连接，默认忽略证书
 
 - 对应默认配置：
 
@@ -1455,7 +1455,9 @@ spring:
 
 ## 10.2. spring-feign
 
-需要声明依赖（自动配置在framework中已经定义好了）
+spring-feign是自定义的一个服务调用声明，能够满足大多数调用场景（如果无法满足需求也可以自己引入其它客户端），具体使用见文档：https://github.com/cowave5/spring-feign/wiki
+
+- 需要声明依赖（自动配置在framework中已经定义好了）
 
 ```xml
 <dependency>
@@ -1464,9 +1466,7 @@ spring:
 </dependency>
 ```
 
-spring-feign是自定义的一个服务调用声明，能够满足大多数调用场景（如果无法满足需求也可以自己引入其它客户端），具体使用见文档：https://github.com/cowave5/spring-feign/wiki
-
-另外，再framework中默认定义了RequestInterceptor，会尝试传递一些请求Header，包括：
+- 在framework中默认定义了RequestInterceptor，会尝试传递一些请求Header，包括：
 
 ```text
 X-Request-ID    请求id
