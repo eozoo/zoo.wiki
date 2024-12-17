@@ -70,12 +70,7 @@ commons默认提供的打包方式会将这些信息记录到打包内容中，�
 启动日志在默认的Banner下面会打印一行程序版本信息（构建时间 分支 提交id）
 
 ```text
-  ______    ______  ____    __    ____  ___   ____    ____  _______
- /      |  /  __  \ \   \  /  \  /   / /   \  \   \  /   / |   ____|
-|  .----  |  |  |  | \   \/    \/   / /  ^  \  \   \/   /  |  |__
-|  |      |  |  |  |  \            / /  /_\  \  \      /   |   __|
-|  `----  |  `--'  |   \    /\    / /  _____  \  \    /    |  |____
- \______|  \______/     \__/  \__/ /__/     \__\  \__/     |_______|
+...
 :: Spring Boot 2.7.0 :: demo-mvc 1.0.0 :: build(2024-11-06 20:37:00 master 60309e47d6fa47be1dc85735020a3518431ddbba)
 ...
 ```
@@ -737,6 +732,11 @@ public class LimitHelper {
 public @interface Operation {
 
     /**
+     * 操作模块
+     */
+    String module() default "";
+
+    /**
      * 操作类型
      */
     String type() default "";
@@ -756,15 +756,19 @@ public @interface Operation {
 
     /**
      * 操作处理，支持SPEL，可用参数：
-     * <p> 1.opHandler: 处理类
-     * <p> 2.方法入参
-     * <p> 3.resp: 返回值
-     * <p> 4.exception: 异常对象
-     * <p> 5.opInfo: 操作信息（类型 OperationInfo）
+     * <p> 1.方法入参
+     * <p> 2.resp: 返回值
+     * <p> 3.exception: 异常对象
+     * <p> 4.opInfo: 操作信息（类型 OperationInfo）
      * <p>
      * <p> 示例：xxxHandler.doSomething(opInfo, resp, exception, ...)
      */
-    String handleExpr() default "";
+    String expr() default "";
+
+    /**
+     * 处理标识
+     */
+    String flag() default "";
 
     /**
      * 是否异步处理
@@ -786,16 +790,16 @@ public interface OperationHandler {
 
 - 指定处理
 
-handleExpr支持通过SPEL表达式来描述处理，处理类可以是任何的springBean，其优先级会高于上面的OperationHandler
+expr支持通过SPEL表达式来描述处理，处理类可以是任何的springBean，其优先级会高于上面的OperationHandler
 
 ```java
-@Operation(type = "test", action = "get", desc = "获取：#{#id}", handleExpr = "#opHandler.xxx(#id, #opInfo, #resp, #exception)")
+@Operation(type = "test", action = "get", desc = "获取：#{#id}", expr = "#opHandler.xxx(#id, #opInfo, #resp, #exception)")
 @GetMapping("/get")
 public Response<String> get(String id) {
     return Response.success(testService.get(id));
 }
 
-@Operation(type = "test", action = "get", desc = "新增：#{#oplog.name}", handleExpr = "#opHandler.xxx(#oplog, #opInfo, #resp, #exception)")
+@Operation(type = "test", action = "get", desc = "新增：#{#oplog.name}", expr = "#opHandler.xxx(#oplog, #opInfo, #resp, #exception)")
 @PostMapping("/post")
 public Response<Void> post(@RequestBody Oplog oplog) {
     testService.post(oplog);
@@ -898,6 +902,17 @@ public SysConfig selectConfigById(Long configId){
     <groupId>com.alibaba</groupId> 
     <artifactId>druid-spring-boot-starter</artifactId>
 </dependency>
+```
+
+- 如果本身已经在事务中，如果要切换数据源，对于被调用的操作要指定下事务方式，否则会失败
+
+```text
+REQUIRED        无事务新建事务，有则加入这个事务（默认）；
+SUPPORTS        支持当前事务，无事务就以非事务方式执行；注意，如有外部存在事务，加入事务，无则省略；
+MANDATORY       支持当前事务，当前不存在事务，则抛出异常；
+REQUIRES_NEW    存在事务则挂起，重新创建新事物执行，直至事务提交或回滚，原来的事务才会恢复执行；（切换数据源要指定下）
+NOT_SUPPORTED   以非事务方式执行，如操作在一个事务中，事务挂起，操作完成后才会恢复事务的执行；
+NEVER           以非事务方式执行，存在事务则抛出异常；
 ```
 
 ## 2.3. 数据库方言
