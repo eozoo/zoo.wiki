@@ -1067,12 +1067,10 @@ private StringRedisTemplate commonStringRedisTemplate;
 为了方便操作Redis，framework在RedisHelper中收集了一些常用的操作（如果不能满足需求，也可以使用默认的的RedisTemplate），主要是设置了一下序列化，说明如下
 
 ```tex
-RedisTemplate<Object, Object> 和 RedisHelper 
-使用jackson，序列化时会将类型信息写入redis；
+RedisTemplate<Object, Object> 和 RedisHelper，使用jackson，序列化时会将类型信息写入redis；
 好处是读取时可以直接反序列化成接收类型，但是也限制了接收类型必须要与写入时类型完全一致；
 
-StringRedisTemplate 和 StringRedisHelper
-也使用jackson，序列化时不会将类型信息写入redis；
+StringRedisTemplate 和 StringRedisHelper，也是使用jackson，序列化时不会将类型信息写入redis；
 读取时默认只返回String，要读取成对象需要自己提供类型信息，不过好处是不再限制读取类型了；
 ```
 
