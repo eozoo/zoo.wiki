@@ -1068,10 +1068,10 @@ private StringRedisTemplate commonStringRedisTemplate;
 
 ```tex
 RedisTemplate<Object, Object> 和 RedisHelper 
-使用的jackson进行的序列话，支持任意类型的读写，但是只适用于Java，且写入和读取要保持相同的类型声明；
+使用jackson，序列化时会将类型信息写入redis，好处是读取时可以直接反序列化成接收类型，但是也限制了接收类型必须要与写入时类型完全一致；
 
 StringRedisTemplate 和 StringRedisHelper
-读写操作都是针对String类型（Helper中写入时会将对象转换成json，读取时如果要反序列化成目标对象，需要自己传入对应的class类型）
+也使用jackson，序列化时不会将类型信息写入redis，读取时默认是返回String，要读取成对象需要自己提供类型信息，不过好处是不再读取类型了；
 ```
 
 ## 3.1. 缓存操作 Cache
