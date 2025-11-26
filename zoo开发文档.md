@@ -1098,21 +1098,21 @@ spring缓存框架默认使用的caffeine，这里只是加了一层Redis作为�
 ```yaml
 spring:
   cache:
-  cache:
-    log-enable: false             ## 打印过程日志
+    l1Enable: true                ## 启用L1 本地缓存
+    l2Enable: true                ## 启用L2 Redis缓存
+    l2First: false                ## 是否优先使用L2缓存
     l1:
-      enable: true                ## 启用本地缓存
-      expire-after-access: -1     ## 访问后过期时间，单位秒
-      expire-after-write: -1      ## 写入后过期时间，单位秒
-      refresh-after-write: -1     ## 写入后刷新时间，单位秒
-      initial-capacity: -1        ## 初始化大小
-      maximum-size: -1            ## 最大缓存对象个数，超过此数量时之前放入的缓存将失效
+      expireAfterAccess: -1       ## 访问后过期时间，单位秒
+      expireAfterWrite: -1        ## 写入后过期时间，单位秒
+      refreshAfterWrite: -1       ## 写入后刷新时间，单位秒
+      initialCapacity: -1         ## 初始化大小
+      maximumSize: -1             ## 最大缓存对象个数，超过此数量时之前放入的缓存将失效
     l2:
-      test:                       
-        enable: true              ## 启用Redis缓存，区分配置（对应下面示例）
-        first: false              ## 优先获取Redis缓存
-        expire-after-access: 60   ## 访问后过期时间，单位秒
-        expire-after-write: 60    ## 写入后过期时间，单位秒
+      test:                       ## 区分key进行配置              
+        enable: true              ## 启用Redis缓存（生效高于l2Enable）
+        first: false              ## 是否优先使用Redis缓存（生效高于l2First）
+        expireAfterAccess: 60     ## 访问后过期时间，单位秒
+        expireAfterWrite: 60      ## 写入后过期时间，单位秒
 ```
 
 - 示例
