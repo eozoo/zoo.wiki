@@ -553,11 +553,11 @@ RefreshToken的密钥由鉴权服务单独保存，AccessToken的密钥与资源
 
 ![](https://github.com/cowave5/public/blob/master/img/token.jpg)
 
-> 对于配置conflict=true的处理：   
+> 构造Token信息时可以设置属性accessUnique：是否限制同一账号的登录设备
 >        
 > 资源服务在验证accessToken时，除了验证是否过期，还会验证客户端ip（鉴权服务在创建accessToken时会写入一些客户端信息，比如ip、设备标识或区域信息），如果不一致，资源服务会返回498，要求刷新accessToken；       
 >        
-> 鉴权服务在刷新refreshToken时，会比较id（创建时内置的一个随机id)，如果刷新时发现客户端refreshToken与服务端中的id不一致，那么证明此时的客户端与当初申请refreshToken的客户端不一致，鉴权服务会返回401，拒绝刷新；
+> 鉴权服务在刷新refreshToken时，会比较id（创建Token时生成的一个随机id)，如果刷新时发现客户端refreshToken与服务端中的id不一致，那么证明此时的客户端与当初申请refreshToken的客户端不一致，说明有其它设备刷新过Token，鉴权服务会返回401，拒绝刷新；
 
 - 示例：
 
@@ -577,7 +577,7 @@ public Response<AccessUserDetails> login(String account, String passwd) {
 
 @GetMapping("/refresh")
 public Response<AccessUserDetails> refresh(String refreshJwt){
-    return Response.success(bearerTokenService.dualRefreshToken(refreshJwt));
+    return Response.success(bearerTokenService.refreshAccessRefreshToken(refreshJwt));
 }
 ```
 
