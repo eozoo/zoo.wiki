@@ -801,7 +801,7 @@ public Response<String> get(String id) {
     return Response.success(testService.get(id));
 }
 
-@Operation(type = "test", action = "get", desc = "新增：#{#oplog.name}", expr = "#opHandler.xxx(#oplog, #opInfo, #resp, #exception)")
+@Operation(type = "test", action = "add", desc = "新增：#{#oplog.name}", expr = "#opHandler.xxx(#oplog, #opInfo, #resp, #exception)")
 @PostMapping("/post")
 public Response<Void> post(@RequestBody Oplog oplog) {
     testService.post(oplog);
@@ -988,7 +988,7 @@ spring:
 </dependency>
 ```
 
-dtm-client使用说明：https://github.com/cowave5/dtm/wiki/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E
+dtm-client使用说明：https://github.com/eozoo/dtm-client/wiki/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E
 
 > 官方文档：https://dtm.pub/guide/start.html
 
