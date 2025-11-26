@@ -498,7 +498,7 @@ public Response<AccessUserDetails> login(String account, String passwd) {
 
 @GetMapping("/refresh")
 public Response<String> refresh() throws Exception {
-    return Response.success(bearerTokenService.simpleRefreshToken());
+    return Response.success(bearerTokenService.refreshAccessToken());
 }
 ```
 
