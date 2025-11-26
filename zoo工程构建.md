@@ -361,7 +361,7 @@ spring:
     change-log: sql/changelog.yml
 ```
 
-参考示例：https://github.com/cowave5/sys/blob/master/sys-admin/src/main/resources/sql/changelog.yml
+参考示例：https://github.com/eozoo/hub/blob/master/hub-admin/hub-admin-app/src/main/resources/sql/changelog.yml
 
 ## 7. smart-doc.json
 
