@@ -1146,46 +1146,73 @@ public void evictCache(int id) {
 
 ```java
 public interface Dict {
-    Integer getDictOrder();              // 字典排序
     String getGroupCode();               // 字典分组
     String getTypeCode();                // 字典类型
     String getDictCode();                // 字典码
-    String getDictLabel();               // 字典名称
+    String getDictName();                // 字典名称
     Object getDictValue();               // 字典值
+    Integer getDictOrder();              // 字典排序
     void setDictValue(Object dictValue); // 设置字典值
+    String getValueType();               // 值类型
     String getValueParser();             // 值转换器
-    String getValueParam();              // 值转换器参数
 }
 ```
 
 - 缓存操作 DictHelper
 
 ```java    
-public void clear();                                        // 清空字典
-public void put(Dict dict);                                 // 存入字典缓存
-public <T extends Dict> List<T> getGroup(String groupCode); // 获取某个分组字典
-public <T extends Dict> List<T> getType(String typeCode);   // 获取某个类型字典
-public <T extends Dict> T getDict(String dictCode);         // 获取字典
-public String getDictLabel(String dictCode);                // 获取字典Label
-public <T> T getDictValue(String dictCode);                 // 获取字典值
-public void removeDict(String dictCode);                    // 删除字典
-public void removeType(String typeCode);                    // 删除类型
-public void removeGroup(String groupCode);                  // 删除分组
+public void clear(String... prefixes);                                          // 清空字典
+public void put(Dict dict, String... prefixes);                                 // 存入字典缓存
+public <T extends Dict> List<T> getGroup(String groupCode, String... prefixes); // 获取某个分组字典
+public <T extends Dict> List<T> getType(String typeCode, String... prefixes);   // 获取某个类型字典
+public <T extends Dict> T getDict(String dictCode, String... prefixes);         // 获取字典
+public String getDictName(String dictCode, String... prefixes);                 // 获取字典Label
+public <T> T getDictValue(String dictCode, String... prefixes);                 // 获取字典值
+public void removeDict(String dictCode, String... prefixes);                    // 删除字典
+public void removeType(String typeCode, String... prefixes);                    // 删除类型
+public void removeGroup(String groupCode, String... prefixes);                  // 删除分组
 ```
 
-- 字典值转换 DictValueParser
+- 字典值转换 CustomValueParser
 
-如果指定值转换器，使用时可以从缓存中直接获取到期望的类型
+可以指定值转换器，使用时从缓存中直接获取到期望的类型
 
 ```java
-public interface DictValueParser {
+public interface CustomValueParser {
 
     /**
      * 转换值
-     * @param value 字面值
-     * @param param 转换参数
      */
-    Object parse(String value, String param);
+    T parse(Object value);
+
+    static Object getValue(Object value, String valueType, String valueParser){
+        if(valueType == null || value == null) {
+            return value;
+        }
+        return switch (valueType) {
+            case "int32" -> Integer.valueOf(String.valueOf(value));
+            case "int64" -> Long.valueOf(String.valueOf(value));
+            case "bool" -> Boolean.valueOf(String.valueOf(value));
+            case "float" -> Float.valueOf(String.valueOf(value));
+            case "double" -> Double.valueOf(String.valueOf(value));
+            case "decimal" -> new BigDecimal(String.valueOf(value));
+            case "datetime" -> DateUtils.parse(String.valueOf(value));
+            case "custom" -> getCustomValue(value, valueParser);
+            default -> value;
+        };
+    }
+
+    static Object getCustomValue(Object value, String valueParser){
+        if(valueParser == null) {
+            return null;
+        }
+        try {
+            CustomValueParser parser = (CustomValueParser) Class.forName(valueParser).getDeclaredConstructor().newInstance();
+            return parser.parse(value);
+        } catch (Exception e) {
+            throw new HttpHintException(BAD_REQUEST, "{frame.parse.failed}", value);
+        }
+    }
 }
 ```
 
