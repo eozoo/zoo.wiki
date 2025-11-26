@@ -136,7 +136,7 @@ warn    只打印非200响应(附带请求信息)
 关于access.log的日志级别，可以如下设置：
 
 ```xml
-<logger name="com.cowave.commons.framework.access.AccessLogger" level="warn"/>
+<logger name="com.cowave.zoo.framework.access.AccessLogger" level="warn"/>
 ```
 
 ## 1.3. 请求响应 Response
@@ -981,7 +981,7 @@ spring:
 
 ```xml
 <dependency>
-    <groupId>com.cowave.commons</groupId>
+    <groupId>com.cowave.zoo</groupId>
     <artifactId>dtm-client</artifactId>
 </dependency>
 ```
@@ -1020,7 +1020,7 @@ seata是Java中提供的一款分布式事务解决方案，framework中并没�
 
 - 配置
 
-按照spring默认配置，如果需要连接两套Redis环境，另外约定了一组common配置（如果有更多环境，可以参照common进行实现）：
+按照spring默认配置，如果需要连接两套Redis环境，另外约定了一组zoo配置（如果有更多环境，可以参照zoo进行实现）：
 
 ```yaml
 spring:
@@ -1029,14 +1029,14 @@ spring:
     port: 6379
     database: 1
 
-common:
+zoo:
   redis:
     host: 10.64.4.74
     port: 6379
     database: 2
 ```
 
-使用时默认注入的是spring配置的环境，如果要操作common环境，注入时需要指定beanName，比如：
+使用时默认注入的是spring配置的环境，如果要操作zoo环境，注入时需要指定beanName，比如：
 
 ```java
 private final RedisTemplate<Object, Object> redisTemplate;
@@ -1045,21 +1045,21 @@ private final StringRedisTemplate stringRedisTemplate;
 private final RedisHelper redisHelper;
 private final StringRedisHelper stringRedisHelper;
 
-@Qualifier("commonRedisHelper")
+@Qualifier("zooRedisHelper")
 @Autowired
-private RedisHelper commonRedisHelper;
+private RedisHelper zooRedisHelper;
 
-@Qualifier("commonStringRedisHelper")
+@Qualifier("zooStringRedisHelper")
 @Autowired
-private StringRedisHelper commonStringRedisHelper;
+private StringRedisHelper zooStringRedisHelper;
 
-@Qualifier("commonRedisTemplate")
+@Qualifier("zooRedisTemplate")
 @Autowired
-private RedisTemplate<Object, Object> commonRedisTemplate;
+private RedisTemplate<Object, Object> zooRedisTemplate;
 
-@Qualifier("commonStringRedisTemplate")
+@Qualifier("zooStringRedisTemplate")
 @Autowired
-private StringRedisTemplate commonStringRedisTemplate;
+private StringRedisTemplate zooStringRedisTemplate;
 ```
 
 - RedisHelper操作
@@ -1258,7 +1258,7 @@ public @interface RedissonLock {
 
 - 配置
 
-按照spring默认配置，类似Redis，如果需要连接两套Kafka环境，也另外约定了一组common配置，比如：
+按照spring默认配置，类似Redis，如果需要连接两套Kafka环境，也另外约定了一组zoo配置，比如：
 
 ```yaml
 spring:
@@ -1266,7 +1266,7 @@ spring:
     bootstrap-servers: 127.0.0.1:9092,127.0.0.1:9093,127.0.0.1:9094
     ...
     
-common:
+zoo:
   kafka:
     bootstrap-servers: 127.0.0.1:9192,127.0.0.1:9193,127.0.0.1:9194
     ...
@@ -1277,14 +1277,14 @@ common:
 如果是作为produce发送消息，那么可以使用KafkaTemplate
 
 ```java
-@Resource(name = "commonKafkaTemplate")
+@Resource(name = "zooKafkaTemplate")
 private KafkaTemplate<String, Object> publicKafkaTemplate;
 ```
 
 如果是作为consumer接收消息，可以使用KafkaListener
 
 ```java
-@KafkaListener(topics = "testTopic", containerFactory = "commonKafkaListenerContainerFactory")
+@KafkaListener(topics = "testTopic", containerFactory = "zooKafkaListenerContainerFactory")
 public void consume(ConsumerRecord<?, ?> record) {
     // ...
 }
@@ -1436,16 +1436,16 @@ spring:
 
 spring默认提供的定时Api，比较常用，这里不多赘述；
 
-## 9.2. spring-fom
+## 9.2. schedule-fom
 
-spring-fom是自定义的一个轻量任务管理，相对spring-scheduled做了一些应用场景的扩展，具体使用文档见：https://github.com/cowave5/spring-fom/wiki
+schedule-fom是自定义的一个轻量任务管理，相对spring-scheduled做了一些应用场景的扩展，具体使用文档见：https://github.com/eozoo/schedule-fom
 
 需要声明一下依赖（关于自动配置在framework中已经设置好了）
 
 ```xml
 <dependency>
-    <groupId>com.cowave.commons</groupId>
-    <artifactId>spring-fom</artifactId>
+    <groupId>com.cowave.zoo</groupId>
+    <artifactId>schedule-fom</artifactId>
 </dependency>
 ```
 
@@ -1468,16 +1468,16 @@ spring:
     retryInterval: 1000    # 重试间隔
 ```
 
-## 10.2. spring-feign
+## 10.2. http-client
 
-spring-feign是自定义的一个服务调用声明，能够满足大多数调用场景（如果无法满足需求也可以自己引入其它客户端），具体使用见文档：https://github.com/cowave5/spring-feign/wiki
+http-client是自定义的一个服务调用声明，能够满足大多数调用场景（如果无法满足需求也可以自己引入其它客户端），具体使用见文档：https://github.com/eocoo/http-client
 
-- 需要声明依赖（自动配置在framework中已经定义好了）
+- 需要声明依赖（framework中默认已添加依赖）
 
 ```xml
 <dependency>
-    <groupId>com.cowave.commons</groupId>
-    <artifactId>spring-feign</artifactId>
+    <groupId>com.cowave.zoo</groupId>
+    <artifactId>http-client</artifactId>
 </dependency>
 ```
 
@@ -1713,8 +1713,8 @@ public static boolean containsPoint(GeoArea area, GeoPoint point);             /
 public static boolean containsArea(GeoArea src, GeoArea target);               // 区域是否包含区域
 ```
 
-# 15. commons-tools
+# 15. zoo-tools
 
-不要随意定义Util工具类，请优先使用commons-tools中收集的定义或收集的通用工具类，比如Hutool或apacha commons；
+不要随意定义Util工具类，请优先使用zoo-tools中收集的定义或收集的通用工具类，比如Hutool或apacha commons；
 
-如果希望在commons-tools中新增Util类，请注意限制一下依赖的scope，避免让别人引入不需要的依赖；
+如果希望在zoo-tools中新增Util类，请注意限制一下依赖的scope，避免让别人引入不需要的依赖；
