@@ -55,34 +55,34 @@
 
 - parent约定：
 
-如果是springboot应用，使用`commons-parent`作为parent
+如果是springboot应用，使用`zoo-parent`作为parent
 
 ```xml
 <parent>
     <groupId>com.cowave.zoo</groupId>
-    <artifactId>commons-parent</artifactId>
+    <artifactId>zoo-parent</artifactId>
     <version>2.7.6</version>
 </parent>
 ```
 
-如果是组件依赖包，使用`commons-dependencies`作为parent
+如果是组件依赖包，使用`zoo-dependencies`作为parent
 
 ```xml
 <parent>
     <groupId>com.cowave.zoo</groupId>
-    <artifactId>commons-dependencies</artifactId>
+    <artifactId>zoo-dependencies</artifactId>
     <version>2.7.6</version>
 </parent>
 ```
 
 - dependency约定：
 
-对于springboot项目应用，使用`commons-framework`作为依赖
+对于springboot项目应用，使用`zoo-framework`作为依赖
 
 ```xml
 <dependency>
     <groupId>com.cowave.zoo</groupId>
-    <artifactId>commons-framework</artifactId>
+    <artifactId>zoo-framework</artifactId>
 </dependency>
 ```
 
@@ -367,11 +367,11 @@ spring:
 
 对于接口文档，约定使用smart-doc管理，配置文件：src/main/resources/smart-doc.json
 
-参考示例：https://github.com/cowave5/sys/blob/master/sys-admin/src/main/resources/smart-doc.json
+参考示例：https://github.com/eozoo/hub/blob/master/hub-admin/hub-admin-app/src/main/resources/smart-doc.json
 
 ## 8. zoo.yml
 
-对于一些不用修改，但又需要显式配置的配置项，可以放到zoo.yml中，commons-framework会在应用启动时尝试加载；
+对于一些不用修改，但又需要显式配置的配置项，可以放到zoo.yml中，zoo-framework会在应用启动时尝试加载；
 
 目的是让config下的配置文件可以更简洁一些，约定文件路径：src/main/resources/META-INF/zoo.yml
 
