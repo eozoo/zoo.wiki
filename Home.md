@@ -12,7 +12,7 @@
 
 - 依赖关系
 
-![](https://github.com/cowave5/public/blob/master/img/commons.jpg)
+![](https://github.com/eozoo/resource/blob/main/src/zoo.png)
 
 - 其它说明
 
