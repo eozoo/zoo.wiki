@@ -422,8 +422,8 @@ spring:
     auth:
       enable: true                  ## 请求是否进行认证
       mode: basic                   ## 认证方式
-      basicAuthUrls:                ## 认证的url
-      basicIgnoreUrls:              ## 忽略认证的url（如果basicAuthUrls有值，则此配置被忽略）
+      authUrls:                     ## 需要认证的url（默认所有url）
+      ignoreUrls:                   ## 需要认证的url中进行忽略的
       users:                        ## 用户配置（如果自己定义了UserDetailsService，则此配置被忽略）
         - username: cowave
           password: Cowave@123
