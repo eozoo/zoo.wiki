@@ -1515,7 +1515,6 @@ http-client是自定义的一个服务调用声明，能够满足大多数调用
 ```text
 X-Request-ID    请求id
 Accept-Language 国际化语言
-Authorization   鉴权Token（如果存在的话）
 TX_XID          seata事务的id（如果存在的话）
 ```
 
