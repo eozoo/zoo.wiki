@@ -1,6 +1,6 @@
-> 希望在开发工作中，大家能够使用统一的风格，彼此形成一种默认的规范约定，减少后续不必要的沟通成本；
+> 希望在团队开发工作中，能够使用统一的风格，彼此形成一种默认的规范约定，减少后续不必要的沟通成本；
 
-# 工程结构
+# 默认工程结构
 
 ```text
 {artifactId}
@@ -59,9 +59,9 @@
 
 ```xml
 <parent>
-    <groupId>com.cowave.commons</groupId>
+    <groupId>com.cowave.zoo</groupId>
     <artifactId>commons-parent</artifactId>
-    <version>2.7.3</version>
+    <version>2.7.6</version>
 </parent>
 ```
 
@@ -69,9 +69,9 @@
 
 ```xml
 <parent>
-    <groupId>com.cowave.commons</groupId>
+    <groupId>com.cowave.zoo</groupId>
     <artifactId>commons-dependencies</artifactId>
-    <version>2.7.3</version>
+    <version>2.7.6</version>
 </parent>
 ```
 
@@ -81,7 +81,7 @@
 
 ```xml
 <dependency>
-    <groupId>com.cowave.commons</groupId>
+    <groupId>com.cowave.zoo</groupId>
     <artifactId>commons-framework</artifactId>
 </dependency>
 ```
@@ -237,15 +237,19 @@ jvm_option=-Xms256m -Xmx256m -XX:MetaspaceSize=128m -XX:+HeapDumpOnOutOfMemoryEr
 #### 启用加密包Agent(on/off)
 #java_agent=off
 
-####################################################################### Application
-#### 应用Http端口（脚本启动探测端口，docker启动用不到）
-#app_port=8080
+####################################################################### App
 #### 应用目录（默认/opt/cowave/$app_name，这里可以覆盖）
-#app_home=
-#### 应用名称（默认取pom.xml，这里可以覆盖）
-#app_name=
-#### 应用版本（默认取pom.xml，这里可以覆盖）
-#app_version=
+app_home=
+#### 应用名称（默认获取pom.xml中的<artifactId>，这里可以覆盖）
+app_name=
+#### 应用版本（默认取pom.xml中的<version>，这里可以覆盖）
+app_version=
+#### 环境Profile
+app_profile=
+
+####################################################################### Http
+#### run.sh start会使用这个端口进行探测，docker启动可以忽略
+#http_port=8080
 ```
 
 ### 3.2. setenv.sh
@@ -365,11 +369,11 @@ spring:
 
 参考示例：https://github.com/cowave5/sys/blob/master/sys-admin/src/main/resources/smart-doc.json
 
-## 8. common.yml
+## 8. zoo.yml
 
-对于一些不用修改，但又需要显式配置的配置项，可以放到common.yml中，commons-framework会在应用启动时尝试加载；
+对于一些不用修改，但又需要显式配置的配置项，可以放到zoo.yml中，commons-framework会在应用启动时尝试加载；
 
-目的是让config下的配置文件可以更简洁一些，约定文件路径：src/main/resources/META-INF/common.yml
+目的是让config下的配置文件可以更简洁一些，约定文件路径：src/main/resources/META-INF/zoo.yml
 
 ## 9. i18n
 
@@ -391,4 +395,4 @@ spring:
 
 对于外部服务的Feign调用，可以手动创建接口实例并声明为`@Primary`，这样就可以在测试中模拟接口响应了
 
-参考示例：https://github.com/cowave5/sys/tree/master/sys-admin/src/test
+参考示例：https://github.com/zoo/sys/tree/master/sys-admin/src/test
