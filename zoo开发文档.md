@@ -38,7 +38,7 @@ zoo默认提供的打包方式会将这些信息记录到打包内容中，可�
   "app.version": "1.0.0",
   "build.time": "2024-10-06 20:37:00",
   "git.branch": "master",
-  "git.build.host": "MacBook-Pro.local",
+  "git.build.host": "MacBook-Air.local",
   "git.build.time": "2024-10-06 20:36:54",
   "git.build.user.email": "shanhm1991@163.com",
   "git.build.user.name": "shanhm1991",
