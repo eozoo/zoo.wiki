@@ -1307,7 +1307,7 @@ zoo:
 
 ```java
 @Resource(name = "zooKafkaTemplate")
-private KafkaTemplate<String, Object> publicKafkaTemplate;
+private KafkaTemplate<String, Object> zooKafkaTemplate;
 ```
 
 如果是作为consumer接收消息，可以使用KafkaListener
