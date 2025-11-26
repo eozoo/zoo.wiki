@@ -385,30 +385,33 @@ framework中默认定义了如下三种认证方式，如果不能满足，也�
 
 ```java
 @ConditionalOnMissingBean(value = {SecurityFilterChain.class, WebSecurityConfigurerAdapter.class})
-@ConditionalOnProperty(name = "spring.access.auth.mode", havingValue = "basic", matchIfMissing = true)
-@Bean
-public SecurityFilterChain basicSecurityFilterChain(HttpSecurity httpSecurity) throws Exception {
-    // 允许跨域
-    httpSecurity.csrf().disable();
-    // 无状态会话
-    httpSecurity.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-    // 取消X-Frame-Options，允许嵌入到<iframe>
-    httpSecurity.headers().frameOptions().disable();
-    // username:password Base64编码
-    httpSecurity.httpBasic();
-    if (accessProperties.authEnable()) {
-        if (ArrayUtils.isNotEmpty(accessProperties.basicAuthUrls())) {
-            httpSecurity.authorizeRequests().antMatchers(accessProperties.basicAuthUrls()).authenticated().anyRequest().permitAll();
-        } else if (ArrayUtils.isNotEmpty(accessProperties.basicIgnoreUrls())) {
-            httpSecurity.authorizeRequests().antMatchers(accessProperties.basicIgnoreUrls()).permitAll().anyRequest().authenticated();
-        } else {
-            httpSecurity.authorizeRequests().anyRequest().authenticated();
+    @ConditionalOnProperty(name = "spring.access.auth.mode", havingValue = "basic", matchIfMissing = true)
+    @Bean
+    public SecurityFilterChain basicSecurityFilterChain(HttpSecurity httpSecurity) throws Exception {
+        if (ArrayUtils.isNotEmpty(accessProperties.authUrls())) {
+            httpSecurity.requestMatchers(requestMatchers ->
+                    requestMatchers.antMatchers(accessProperties.authUrls())
+            );
         }
-    } else {
-        httpSecurity.authorizeRequests().anyRequest().permitAll();
+        // 允许跨域
+        httpSecurity.csrf().disable();
+        // 无状态会话
+        httpSecurity.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
+        // 取消X-Frame-Options，允许嵌入到<iframe>
+        httpSecurity.headers().frameOptions().disable();
+        // username:password Base64编码
+        httpSecurity.httpBasic();
+        if (accessProperties.authEnable()) {
+            if (ArrayUtils.isNotEmpty(accessProperties.ignoreUrls())) {
+                httpSecurity.authorizeRequests().antMatchers(accessProperties.ignoreUrls()).permitAll().anyRequest().authenticated();
+            } else {
+                httpSecurity.authorizeRequests().anyRequest().authenticated();
+            }
+        } else {
+            httpSecurity.authorizeRequests().anyRequest().permitAll();
+        }
+        return httpSecurity.build();
     }
-    return httpSecurity.build();
-}
 ```
 
 - 对应如下默认配置
