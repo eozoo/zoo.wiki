@@ -395,4 +395,4 @@ spring:
 
 对于外部服务的Feign调用，可以手动创建接口实例并声明为`@Primary`，这样就可以在测试中模拟接口响应了
 
-参考示例：https://github.com/zoo/sys/tree/master/sys-admin/src/test
+参考示例：https://github.com/eozoo/hub/tree/master/hub-admin/hub-admin-app/src/test
