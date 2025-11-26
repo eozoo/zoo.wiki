@@ -454,9 +454,9 @@ spring:
       tokenKey: Authorization            ## Token存储key
       accessExpire: 86400                ## accessToken超时，默认一天
       accessSecret: access@cowave.com    ## accessToken密钥
-      tokenAuthUrls:                     ## 认证的url
-      tokenIgnoreUrls:                   ## 忽略认证的url（如果tokenAuthUrls有值，则此配置被忽略）
-      basicAuthUrls:                     ## 使用basic认证的url（这些url会合并到tokenIgnoreUrls中）
+      authUrls:                          ## 需要认证的url
+      ignoreUrls:                        ## 需要认证的url中进行忽略的
+      basicUrls:                         ## 保持basic认证的url（这些url会合并到ignoreUrls中）
       users:                             ## 用户配置（如果自己定义了UserDetailsService，则此配置被忽略）
         - username: cowave
           password: Cowave@123
