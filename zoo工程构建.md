@@ -31,7 +31,7 @@
    │        │     ├─application.yml
    │        │     ├─...
    │        └─META-INF
-   │           ├─common.yml                    ## 默认配置
+   │           ├─zoo.yml                    ## 默认配置
    │           └─i18n                          ## 国际化资源
    │              ├─...
    │
